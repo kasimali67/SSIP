@@ -23,7 +23,7 @@ export default function RootLayout({
       lang="en"
       className={`${muktaDevanagari.variable} ${muktaGujarati.variable}`}
     >
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen antialiased">
         <LanguageProvider>
           <DemoModeBanner />
           <TopNav />

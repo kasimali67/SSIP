@@ -4,25 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    color-scheme: dark;
+    --background: 229 84% 5%;
+    --foreground: 210 40% 96%;
+    --card: 229 60% 8%;
+    --card-foreground: 210 40% 96%;
+    --popover: 229 60% 8%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 217 33% 13%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 13%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 160 84% 39%;
     --radius: 0.5rem;
   }
 }
@@ -37,4 +38,35 @@
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
+}
+
+:root {
+  --ed-obsidian: #030712;
+  --ed-panel: rgba(15, 23, 42, 0.8);
+  --ed-border: rgba(30, 41, 59, 0.8);
+  --ed-emerald: #10b981;
+  --ed-cyan: #22d3ee;
+  --ed-text: #e2e8f0;
+  --ed-text-dim: #94a3b8;
+}
+
+html body {
+  margin: 0;
+  background-color: var(--ed-obsidian);
+  color: var(--ed-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.glass-panel {
+  background: var(--ed-panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--ed-border);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.05);
+}
+
+.glass-panel input:focus,
+.glass-panel input:focus-visible {
+  outline: none;
+  border-color: var(--ed-cyan);
+  box-shadow: 0 0 0 2px var(--ed-cyan);
 }
