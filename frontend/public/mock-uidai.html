@@ -43,6 +43,11 @@
 </head>
 <body class="min-h-screen bg-slate-100 font-sans antialiased">
 
+  <!-- DEMO SANDBOX banner -->
+  <div class="bg-red-600 px-4 py-2 text-center text-sm font-bold text-white">
+    DEMO SANDBOX — not a government service
+  </div>
+
   <!-- ① Tricolor accent stripe -->
   <div class="tricolor-stripe h-2 w-full"></div>
 
@@ -101,6 +106,9 @@
   <!-- ④ Main content -->
   <main class="mx-auto max-w-5xl px-4 py-10">
     <div class="flex flex-col items-center">
+
+      <!-- Automation status -->
+      <div id="automationStatus" class="mb-4 hidden rounded-lg bg-slate-800 px-4 py-2 text-sm text-emerald-300"></div>
 
       <!-- Form card -->
       <div class="w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-slate-900/10">
@@ -241,6 +249,15 @@
               <p class="text-xs text-slate-400">Characters are case-sensitive. Click ↺ to refresh.</p>
             </div>
 
+            <!-- Print acknowledgement -->
+            <button
+              type="button"
+              onclick="printReceipt()"
+              class="mt-2 w-full rounded-xl border-2 border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:border-navy hover:text-navy transition"
+            >
+              Print acknowledgement receipt
+            </button>
+
             <!-- Submit button -->
             <button
               type="submit"
@@ -331,6 +348,47 @@
       }
       alert('✓ Your demographic update request has been submitted.\nYou will receive an OTP on your registered mobile for confirmation.');
     });
+  </script>
+
+  <script>
+    (function () {
+      // Pre-fill from the chat session, dispatching input/change for listeners.
+      var raw = null;
+      try { raw = sessionStorage.getItem("enigmadoc.citizenPayload"); } catch (e) {}
+      if (raw) {
+        try {
+          var payload = JSON.parse(raw);
+          var setField = function (id, value) {
+            var el = document.getElementById(id);
+            if (el && value != null && value !== "") {
+              el.value = value;
+              el.dispatchEvent(new Event("input", { bubbles: true }));
+              el.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          };
+          setField("fullName", payload.fullName);
+          setField("dob", payload.dob);
+          setField("address", payload.address);
+        } catch (e) {}
+      }
+
+      var statusEl = document.getElementById("automationStatus");
+      var statusRaw = null;
+      try { statusRaw = sessionStorage.getItem("enigmadoc.workerStatus"); } catch (e) {}
+      if (statusRaw) {
+        try {
+          var status = JSON.parse(statusRaw);
+          if (statusEl) {
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = "Automation status: " + (status.status || status.error || "complete");
+          }
+        } catch (e) {}
+      }
+    })();
+
+    function printReceipt() {
+      window.print();
+    }
   </script>
 
 </body>
