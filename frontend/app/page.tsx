@@ -1,106 +1,60 @@
-"use client";
-
-import { useRef, useState } from "react";
-import { MessageSquare, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react";
-
-import { ChatInterface, type ChatHandle } from "@/components/chat/ChatInterface";
-import { LanguageSwitcher } from "@/components/civic/LanguageSwitcher";
-import { Button } from "@/components/ui/button";
-
-const QUICK_PROMPTS = [
-  "Update Aadhaar Address",
-  "Check Ration Card Eligibility",
-  "Track my application status",
-  "PAN card correction",
-];
+import { ChatInterface } from "@/components/chat/ChatInterface";
+import { GlassCard } from "@/components/enigma/GlassCard";
+import { TelemetryBar } from "@/components/enigma/TelemetryBar";
 
 export default function Home() {
-  const chatRef = useRef<ChatHandle>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [history, setHistory] = useState<string[]>(["Aadhaar address update"]);
-
-  function newChat() {
-    chatRef.current?.reset();
-    setHistory((items) => ["New chat", ...items]);
-  }
-
   return (
-    <div className="flex h-[calc(100dvh-3.5rem)] -mx-8 -my-8 overflow-hidden">
-      {sidebarOpen ? (
-        <aside className="flex w-72 shrink-0 flex-col border-r bg-[var(--civic-paper)]">
-          <div className="flex items-center justify-between border-b p-3">
-            <span className="font-semibold">History</span>
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(false)}
-              aria-label="Collapse sidebar"
-              className="rounded-md p-1 hover:bg-accent"
-            >
-              <PanelLeftClose className="h-5 w-5" />
-            </button>
-          </div>
+    <div className="min-h-screen bg-[var(--ed-obsidian)] text-[var(--ed-text)]">
+      <TelemetryBar />
 
-          <div className="p-3">
-            <Button
-              variant="outline"
-              className="w-full justify-start gap-2"
-              onClick={newChat}
-            >
-              <Plus className="h-4 w-4" />
-              New Chat
-            </Button>
-          </div>
+      <main className="mx-auto max-w-7xl px-4 py-8">
+        <section className="mb-8 text-center">
+          <h1 className="text-3xl font-bold tracking-tight">
+            EnigmaDoc AI Command Centre
+          </h1>
+          <p className="mt-2 text-[var(--ed-text-dim)]">
+            Document ingestion, multilingual assistance, and execution state for
+            the Stage 1 demo sandbox.
+          </p>
+        </section>
 
-          <nav className="flex-1 overflow-y-auto px-3">
-            <p className="px-1 text-xs uppercase text-muted-foreground">Recent</p>
-            <ul className="mt-1 space-y-1">
-              {history.map((item) => (
-                <li key={item}>
-                  <button
-                    type="button"
-                    className="flex w-full items-center gap-1 truncate rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{item}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-4 px-1 text-xs uppercase text-muted-foreground">
-              Quick prompts
+        <div className="grid gap-6 lg:grid-cols-3">
+          <GlassCard title="Document Ingestion">
+            <p className="text-sm text-[var(--ed-text-dim)]">
+              Drag-and-drop documents for OCR extraction, field verification,
+              and DigiLocker cross-check.
             </p>
-            <ul className="mt-1 space-y-1">
-              {QUICK_PROMPTS.map((prompt) => (
-                <li key={prompt}>
-                  <button
-                    type="button"
-                    onClick={() => chatRef.current?.quickPrompt(prompt)}
-                    className="w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent"
-                  >
-                    {prompt}
-                  </button>
-                </li>
-              ))}
+            <ul className="mt-4 space-y-2 text-sm text-[var(--ed-text-dim)]">
+              <li>· In-memory OCR preprocessing</li>
+              <li>· Confidence-scored editable fields</li>
+              <li>· Last-4 ID masking</li>
             </ul>
-          </nav>
+          </GlassCard>
 
-          <div className="border-t p-3">
-            <LanguageSwitcher />
+          <div className="flex flex-col gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--ed-text-dim)]">
+              Assistant
+            </h2>
+            <ChatInterface />
           </div>
-        </aside>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setSidebarOpen(true)}
-          aria-label="Open sidebar"
-          className="m-2 shrink-0 rounded-md border p-2 hover:bg-accent"
-        >
-          <PanelLeftOpen className="h-5 w-5" />
-        </button>
-      )}
 
-      <ChatInterface ref={chatRef} />
+          <GlassCard title="Execution State">
+            <p className="text-sm text-[var(--ed-text-dim)]">
+              Latest automation worker status and portal bridge telemetry.
+            </p>
+            <div className="mt-4 space-y-2 font-mono text-xs text-[var(--ed-text-dim)]">
+              <div className="rounded-lg border border-[var(--ed-border)] p-3">
+                <span className="text-[var(--ed-emerald)]">●</span> worker:
+                awaiting_human
+              </div>
+              <div className="rounded-lg border border-[var(--ed-border)] p-3">
+                <span className="text-[var(--ed-emerald)]">●</span> portal:
+                /mock-uidai.html
+              </div>
+            </div>
+          </GlassCard>
+        </div>
+      </main>
     </div>
   );
 }

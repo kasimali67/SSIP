@@ -89,15 +89,6 @@ function mockReply(text: string): string {
   return `I can help with "${text}". Upload a document and I will walk you through verification step by step.`;
 }
 
-function Telemetry({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-slate-700/60 bg-slate-900/60 px-3 py-1 font-mono text-xs text-slate-300">
-      <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-      {label}
-    </span>
-  );
-}
-
 interface SpeechRecognitionEventLike {
   results: ArrayLike<ArrayLike<{ transcript: string }>>;
 }
@@ -440,13 +431,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
   }
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-800/60 px-4 py-2">
-        <Telemetry label="AI CORE ONLINE" />
-        <Telemetry label="SECURE SSUP PIPELINE" />
-        <Telemetry label="ENCRYPTION: ACTIVE" />
-      </div>
-
+    <div className="glass-panel flex h-[70vh] min-w-0 flex-col overflow-hidden">
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.map((message) => {
           if (message.role === "user") {
