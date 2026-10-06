@@ -38,7 +38,11 @@ export class ApiError extends Error {
 }
 
 async function authHeaders(): Promise<Record<string, string>> {
-  const { data } = await getSupabaseClient().auth.getSession();
+  const client = getSupabaseClient();
+  if (!client) {
+    return {};
+  }
+  const { data } = await client.auth.getSession();
   const token = data.session?.access_token;
   return token ? { Authorization: `Bearer ${token}` } : {};
 }

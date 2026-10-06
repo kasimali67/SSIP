@@ -28,8 +28,17 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
+    const client = getSupabaseClient();
+    if (!client) {
+      setLoading(false);
+      setError(
+        "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+      );
+      return;
+    }
+
     const { error: signInError } =
-      await getSupabaseClient().auth.signInWithPassword({ email, password });
+      await client.auth.signInWithPassword({ email, password });
 
     setLoading(false);
 

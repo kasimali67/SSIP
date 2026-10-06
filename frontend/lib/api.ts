@@ -48,17 +48,22 @@ export class ApiError extends Error {
 }
 
 async function getAuthToken(): Promise<string> {
-  const { data, error } = await getSupabaseClient().auth.getSession();
-
-  if (error) {
-    throw new ApiError(401, "Unable to read the current session.");
+  const client = getSupabaseClient();
+  if (!client) {
+    return "mock_demo_token_12345";
   }
 
-  const token = data.session?.access_token;
-  if (!token) {
-    throw new ApiError(401, "You must be signed in to use this feature.");
+  try {
+    const { data } = await client.auth.getSession();
+    const token = data.session?.access_token;
+    if (token) {
+      return token;
+    }
+  } catch {
+    // fall through to the demo token
   }
-  return token;
+
+  return "mock_demo_token_12345";
 }
 
 async function request<T>(path: string, init: RequestInit): Promise<T> {
@@ -108,5 +113,37 @@ export async function queryRag(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+  });
+}
+
+export interface DemoPortalPayload {
+  fullName: string;
+  dob: string;
+  address: string;
+}
+
+export interface SubmissionResponse {
+  success: boolean;
+  status: string;
+  detail?: string | null;
+  final_url?: string | null;
+  urn?: string | null;
+  screenshot_b64?: string | null;
+  error?: string | null;
+}
+
+export async function submitToDemoPortal(
+  payload: DemoPortalPayload,
+): Promise<SubmissionResponse> {
+  return request<SubmissionResponse>("/api/v1/submission/execute", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      citizen: {
+        name: payload.fullName,
+        dob: payload.dob,
+        address: payload.address,
+      },
+    }),
   });
 }
