@@ -1,3 +1,6 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -8,11 +11,27 @@ from app.config import get_settings
 from app.routes.ocr import router as ocr_router
 from app.routes.rag import router as rag_router
 from app.routes.verification import router as verification_router
-from app.routes.submission import router as submission_router
+
+logger = logging.getLogger(__name__)
+
+try:
+    from app.routes.submission import router as submission_router
+except ImportError as exc:  # pragma: no cover - defensive; playwright is lazy
+    logger.warning("Submission router not registered: %s", exc)
+    submission_router = None
 
 settings = get_settings()
 
-app = FastAPI(title="SSIP GovTech Platform API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    from app.services.submission import shutdown_playwright_executor
+
+    shutdown_playwright_executor()
+
+
+app = FastAPI(title="SSIP GovTech Platform API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,7 +44,8 @@ app.add_middleware(
 app.include_router(ocr_router)
 app.include_router(rag_router)
 app.include_router(verification_router)
-app.include_router(submission_router)
+if submission_router is not None:
+    app.include_router(submission_router)
 
 
 @app.exception_handler(HTTPException)
