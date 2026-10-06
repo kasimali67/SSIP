@@ -14,7 +14,6 @@ class CitizenPayload(BaseModel):
         description="Date of birth as a string (e.g. 15/08/1985 or 1985-08-15).",
     )
     address: str = Field(default="", max_length=500)
-    # The UID is intentionally accepted but never logged in plain text.
     aadhaar_last4: str | None = Field(
         default=None,
         pattern=r"^\d{4}$",
@@ -26,7 +25,6 @@ class SubmissionRequest(BaseModel):
     """Full request body for POST /api/v1/submission/execute."""
 
     citizen: CitizenPayload
-    # Optional: portal URL override for testing different environments.
     portal_url: str = Field(
         default="http://localhost:3000/mock-uidai.html",
         description="Target portal URL that Playwright will open.",
@@ -37,6 +35,9 @@ class SubmissionResult(BaseModel):
     """Outcome returned to the chat after the Playwright worker completes."""
 
     success: bool
-    urn: str | None = None          # Update Request Number scraped from portal
-    screenshot_b64: str | None = None  # Base-64 PNG of final page state
+    status: str = "completed"
+    detail: str | None = None
+    final_url: str | None = None
+    urn: str | None = None
+    screenshot_b64: str | None = None
     error: str | None = None

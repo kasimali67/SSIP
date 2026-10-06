@@ -1,55 +1,74 @@
 """Submission automation route.
 
 POST /api/v1/submission/execute
-    Receives verified citizen data from the chat interface and triggers
-    the Playwright worker to auto-fill and submit the mock UIDAI portal.
+    Receives verified citizen data and drives the mock UIDAI portal up to the
+    human-in-the-loop CAPTCHA/OTP step, then returns status "awaiting_human".
 """
 from __future__ import annotations
 
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
+from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.core.security import CurrentUser, get_current_user
 from app.schemas.submission import SubmissionRequest, SubmissionResult
-from app.services.submission import run_submission
+from app.services.submission import (
+    PlaywrightUnavailableError,
+    check_chromium,
+    playwright_package_installed,
+    run_submission,
+)
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/submission", tags=["submission"])
 
+_FIX_HINT = "Run: pip install playwright==1.63.0 && python -m playwright install chromium"
 
-@router.post(
-    "/execute",
-    response_model=SubmissionResult,
-    summary="Execute automated portal submission",
-    description=(
-        "Triggers the Playwright worker to navigate to the configured portal, "
-        "pre-fill the demographic form with the verified citizen data, bypass "
-        "the demo captcha, click Submit, and return the generated URN."
-    ),
-)
+
+def _unavailable(exc: PlaywrightUnavailableError) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={
+            "error": "playwright_unavailable",
+            "reason": str(exc),
+            "fix": _FIX_HINT,
+        },
+        headers={"Retry-After": "60"},
+    )
+
+
+@router.post("/execute", response_model=SubmissionResult)
 async def execute_submission(
     body: SubmissionRequest,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-) -> SubmissionResult:
-    """Drive the browser worker and return the submission outcome."""
-    logger.info(
-        "Submission requested by user=%s portal=%s",
-        user.id,
-        body.portal_url,
-    )
+):
+    try:
+        return await run_in_threadpool(run_submission, body.citizen, body.portal_url)
+    except PlaywrightUnavailableError as exc:
+        logger.warning("Submission unavailable: %s", exc)
+        return _unavailable(exc)
 
-    result = await run_submission(
-        citizen=body.citizen,
-        portal_url=body.portal_url,
-    )
 
-    if not result.success:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=result.error or "Submission worker returned no error detail.",
+@router.get("/health")
+async def submission_health(launch: bool = False):
+    if not playwright_package_installed():
+        return _unavailable(
+            PlaywrightUnavailableError(
+                "The playwright package is not installed. " + _FIX_HINT
+            )
         )
 
-    return result
+    if not launch:
+        return {"status": "ok"}
+
+    try:
+        version = await run_in_threadpool(check_chromium)
+    except PlaywrightUnavailableError as exc:
+        logger.warning("Chromium unavailable: %s", exc)
+        return _unavailable(exc)
+
+    return {"chromium": "ok", "version": version}
