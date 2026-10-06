@@ -1,1 +1,8 @@
 .pytest_cache/
+.playwright-browsers/
+.pip-cache/
+.tmp/
+uvicorn*.log
+.env
+.env.*
+!.env.example
