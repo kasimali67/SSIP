@@ -1,6 +1,7 @@
 """POST /api/rag/query - multilingual wrapper around the existing English RAG engine."""
 from __future__ import annotations
 
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -15,6 +16,8 @@ from app.services.i18n import answer_in_language, get_translator
 from app.services.llm_client import LLMUnavailable
 from app.services.profiles import ensure_profile
 from app.services.rag_engine import answer_question
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/rag", tags=["rag"])
 
@@ -35,9 +38,8 @@ async def query_rag(
             strategy=settings.rag_output_strategy,
         )
     except LLMUnavailable as exc:
-        raise HTTPException(
-            status.HTTP_502_BAD_GATEWAY, "The assistant is temporarily unavailable."
-        ) from exc
+        logger.error("Gemini API Error: %s", exc)
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
     await ensure_profile(session, user)
     session.add(

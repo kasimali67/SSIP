@@ -23,7 +23,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { submitToDemoPortal } from "@/lib/api";
+import { queryRag } from "@/lib/api";
 
 export type OcrFields = {
   name: string;
@@ -32,7 +32,7 @@ export type OcrFields = {
 };
 
 export type BotContent =
-  | { type: "text"; text: string }
+  | { type: "text"; text: string; sources?: string[] }
   | { type: "uploadPrompt" }
   | { type: "ocrResult" }
   | { type: "digilocker" }
@@ -64,11 +64,15 @@ const OTP_LENGTH = 6;
 
 const DEMO_ADDRESS = "12, Gandhi Nagar, Ahmedabad, Gujarat - 380001";
 
-const GLASS_CARD =
-  "max-w-[85%] rounded-2xl border border-slate-800/80 bg-slate-900/70 shadow-2xl backdrop-blur-2xl border-t-2 border-t-emerald-500/80";
+const CARD =
+  "max-w-[85%] rounded-2xl border border-slate-200 bg-white shadow-sm border-t-4 border-t-blue-600";
 
 function id(): string {
-  return crypto.randomUUID();
+  // Try to use crypto if available, otherwise fallback to Math.random
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return Math.random().toString(36).substring(2, 15);
 }
 
 function initialMessages(): ChatMessage[] {
@@ -78,15 +82,10 @@ function initialMessages(): ChatMessage[] {
       role: "bot",
       content: {
         type: "text",
-        text: "Hi! I can help you update your Aadhaar address or check your ration card eligibility. Upload a document to get started.",
+        text: "Hi! Ask me about a government service, for example \u201cWhat documents do I need for a new PAN card?\u201d",
       },
     },
-    { id: id(), role: "bot", content: { type: "uploadPrompt" } },
   ];
-}
-
-function mockReply(text: string): string {
-  return `I can help with "${text}". Upload a document and I will walk you through verification step by step.`;
 }
 
 interface SpeechRecognitionEventLike {
@@ -150,10 +149,10 @@ function UploadPrompt({ onFile }: { onFile: (file: File) => void }) {
         }}
         onDragOver={(event) => event.preventDefault()}
         onDrop={handleDrop}
-        className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/50 p-6 text-center hover:border-emerald-500/60"
+        className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-center hover:border-blue-600"
       >
         <UploadCloud className="h-7 w-7 text-slate-500" />
-        <p className="text-sm font-medium text-slate-300">
+        <p className="text-sm font-medium text-slate-700">
           Drop a document here or click to upload
         </p>
         <p className="text-xs text-slate-500">PNG, JPG or PDF</p>
@@ -177,8 +176,8 @@ function OcrResultCard({ onConfirm }: { onConfirm: () => void }) {
   }
 
   return (
-    <div className={`${GLASS_CARD} space-y-3 px-4 py-3`}>
-      <p className="text-sm font-medium text-slate-300">
+    <div className={`${CARD} space-y-3 px-4 py-3`}>
+      <p className="text-sm font-medium text-slate-700">
         I read these details from your document. Check and correct them.
       </p>
       {(Object.keys(fields) as Array<keyof OcrFields>).map((key) => {
@@ -193,8 +192,8 @@ function OcrResultCard({ onConfirm }: { onConfirm: () => void }) {
               <span
                 className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs tracking-wider ${
                   low
-                    ? "border-amber-500/30 bg-amber-950/50 text-amber-400"
-                    : "border-emerald-500/30 bg-emerald-950/50 text-emerald-400"
+                    ? "border-amber-400 bg-amber-50 text-amber-700"
+                    : "border-emerald-600 bg-emerald-50 text-emerald-700"
                 }`}
               >
                 {low ? <TriangleAlert className="h-3 w-3" /> : null}
@@ -207,8 +206,8 @@ function OcrResultCard({ onConfirm }: { onConfirm: () => void }) {
               onChange={(event) => updateField(key, event.target.value)}
               className={
                 low
-                  ? "border-amber-500/40 bg-slate-950/50 text-slate-100"
-                  : "bg-slate-950/50 text-slate-100"
+                  ? "border-amber-400 bg-white text-slate-900"
+                  : "bg-white text-slate-900"
               }
             />
           </div>
@@ -216,7 +215,7 @@ function OcrResultCard({ onConfirm }: { onConfirm: () => void }) {
       })}
       <Button
         type="button"
-        className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 font-medium text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all hover:from-emerald-500 hover:to-teal-600"
+        className="w-full rounded-xl bg-blue-600 font-medium text-white transition-all hover:bg-blue-700"
         onClick={onConfirm}
       >
         Confirm
@@ -251,12 +250,12 @@ function DigiLockerCard({
   }
 
   return (
-    <div className={`${GLASS_CARD} space-y-3 px-4 py-3`}>
+    <div className={`${CARD} space-y-3 px-4 py-3`}>
       <div className="flex items-center gap-2">
-        <ShieldCheck className="h-5 w-5 text-emerald-400" />
-        <p className="text-sm font-medium text-slate-200">DigiLocker verification</p>
+        <ShieldCheck className="h-5 w-5 text-blue-600" />
+        <p className="text-sm font-medium text-slate-800">DigiLocker verification</p>
       </div>
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-slate-600">
         Enter the 6-digit OTP shown in your DigiLocker app.
       </p>
       <div className="flex justify-center gap-2">
@@ -271,14 +270,14 @@ function DigiLockerCard({
             maxLength={1}
             onChange={(event) => setDigit(index, event.target.value)}
             onKeyDown={(event) => handleKeyDown(index, event)}
-            className="h-14 w-12 rounded-lg border-slate-700 bg-slate-950/60 text-center text-xl font-bold text-emerald-300 focus:ring-emerald-500"
+            className="h-14 w-12 rounded-lg border-slate-300 bg-white text-center text-xl font-bold text-slate-900 focus:ring-blue-600"
           />
         ))}
       </div>
       <div className="flex gap-2">
         <Button
           type="button"
-          className="flex-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 font-medium text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all hover:from-emerald-500 hover:to-teal-600"
+          className="flex-1 rounded-xl bg-blue-600 font-medium text-white transition-all hover:bg-blue-700"
           disabled={!ready}
           onClick={onMatch}
         >
@@ -287,7 +286,7 @@ function DigiLockerCard({
         <Button
           type="button"
           variant="outline"
-          className="flex-1 rounded-xl border-slate-700 text-slate-300 hover:bg-slate-800"
+          className="flex-1 rounded-xl border-slate-300 text-slate-600 hover:bg-slate-100"
           disabled={!ready}
           onClick={onMismatch}
         >
@@ -300,12 +299,12 @@ function DigiLockerCard({
 
 function ReceiptCard({ urn }: { urn: string }) {
   return (
-    <div className={`${GLASS_CARD} flex items-start gap-3 px-4 py-4`}>
-      <CircleCheck className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" />
+    <div className={`${CARD} flex items-start gap-3 px-4 py-4`}>
+      <CircleCheck className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" />
       <div>
-        <p className="font-semibold text-emerald-300">Request submitted</p>
-        <p className="mt-1 text-sm text-slate-400">Your update request number is:</p>
-        <p className="mt-1 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-2 py-1 font-mono tracking-wider text-emerald-400">
+        <p className="font-semibold text-emerald-700">Request submitted</p>
+        <p className="mt-1 text-sm text-slate-500">Your update request number is:</p>
+        <p className="mt-1 rounded-md border border-emerald-600 bg-emerald-50 px-2 py-1 font-mono tracking-wider text-emerald-700">
           {urn}
         </p>
       </div>
@@ -320,6 +319,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
   const [listening, setListening] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -334,6 +334,30 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
     setMessages((current) => [...current, { id: id(), role: "bot", content }]);
   }, []);
 
+  const ask = useCallback(
+    async (question: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await queryRag(question, "en");
+        appendBot({
+          type: "text",
+          text: response.answer,
+          sources: response.sources,
+        });
+      } catch (cause) {
+        setError(
+          cause instanceof Error
+            ? cause.message
+            : "The assistant is unavailable right now. Try again in a minute.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [appendBot],
+  );
+
   useImperativeHandle(
     ref,
     () => ({
@@ -343,15 +367,15 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
       },
       quickPrompt: (text: string) => {
         appendUser(text);
-        appendBot({ type: "text", text: mockReply(text) });
+        void ask(text);
       },
     }),
-    [appendUser, appendBot],
+    [appendUser, ask],
   );
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, loading]);
 
   function handleFile(file: File) {
     appendUser(`Attached: ${file.name}`);
@@ -364,35 +388,13 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
       return;
     }
     appendUser(trimmed);
-    appendBot({ type: "text", text: mockReply(trimmed) });
     setInput("");
+    void ask(trimmed);
   }
 
-  async function handleSubmit() {
-    const payload = {
-      fullName: MOCK_OCR.name,
-      dob: MOCK_OCR.dob,
-      address: DEMO_ADDRESS,
-    };
-    window.sessionStorage.setItem(
-      "enigmadoc.citizenPayload",
-      JSON.stringify(payload),
-    );
-    try {
-      const result = await submitToDemoPortal(payload);
-      window.sessionStorage.setItem(
-        "enigmadoc.workerStatus",
-        JSON.stringify(result),
-      );
-    } catch (cause) {
-      window.sessionStorage.setItem(
-        "enigmadoc.workerStatus",
-        JSON.stringify({
-          error: cause instanceof Error ? cause.message : "Submission failed",
-        }),
-      );
-    }
-    window.location.assign("/mock-uidai.html");
+  function handleDigilockerMatch() {
+    const demoUrn = `DEMO-2026-${Math.random().toString(16).slice(2, 6).toUpperCase()}`;
+    appendBot({ type: "receipt", urn: demoUrn });
   }
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -437,7 +439,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
           if (message.role === "user") {
             return (
               <div key={message.id} className="flex justify-end">
-                <div className="max-w-[75%] rounded-2xl rounded-tr-sm border border-indigo-400/30 bg-indigo-600/60 px-4 py-2 text-sm text-white shadow-2xl backdrop-blur-xl">
+                <div className="max-w-[75%] rounded-2xl rounded-tr-sm bg-blue-600 px-4 py-2 text-sm text-white shadow-sm">
                   {message.text}
                 </div>
               </div>
@@ -447,8 +449,15 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
           if (message.content.type === "text") {
             return (
               <div key={message.id} className="flex justify-start">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-800/80 bg-slate-900/70 px-4 py-3 text-sm text-slate-200 shadow-2xl backdrop-blur-2xl">
-                  <p>{message.content.text}</p>
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm">
+                  <p className="whitespace-pre-wrap">{message.content.text}</p>
+                  {message.content.sources && message.content.sources.length > 0 ? (
+                    <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2 text-xs text-slate-500">
+                      {message.content.sources.map((source) => (
+                        <li key={source}>Source: {source}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               </div>
             );
@@ -457,7 +466,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
           if (message.content.type === "uploadPrompt") {
             return (
               <div key={message.id} className="flex justify-start">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-800/80 bg-slate-900/70 px-4 py-3 shadow-2xl backdrop-blur-2xl">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm">
                   <UploadPrompt onFile={handleFile} />
                 </div>
               </div>
@@ -476,7 +485,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
             return (
               <div key={message.id} className="flex justify-start">
                 <DigiLockerCard
-                  onMatch={handleSubmit}
+                  onMatch={handleDigilockerMatch}
                   onMismatch={() =>
                     appendBot({
                       type: "text",
@@ -494,6 +503,15 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
             </div>
           );
         })}
+
+        {loading ? (
+          <div className="flex justify-start">
+            <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">
+              Thinking…
+            </div>
+          </div>
+        ) : null}
+
         <div ref={endRef} />
       </div>
 
@@ -502,7 +520,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
       ) : null}
 
       <div className="sticky bottom-0 z-10 pb-2 pt-2">
-        <div className="mx-4 mb-4 flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-900/90 p-2 shadow-2xl focus-within:border-emerald-500/80">
+        <div className="mx-4 mb-4 flex items-center gap-1 rounded-full border border-slate-300 bg-white p-2 shadow-sm focus-within:border-blue-600">
           <Button
             type="button"
             variant="ghost"
@@ -510,7 +528,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
             aria-label="Attach a document"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Paperclip className="h-5 w-5 text-slate-400" />
+            <Paperclip className="h-5 w-5 text-slate-500" />
           </Button>
           <input
             ref={fileInputRef}
@@ -528,7 +546,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
               }
             }}
             placeholder="Ask about a government service…"
-            className="flex-1 rounded-full border-0 bg-transparent text-slate-100 shadow-none placeholder:text-slate-500 focus-visible:ring-0"
+            className="flex-1 rounded-full border-0 bg-transparent text-slate-900 shadow-none placeholder:text-slate-400 focus-visible:ring-0"
           />
           <Button
             type="button"
@@ -546,7 +564,7 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
             aria-label="Send"
             disabled={input.trim().length === 0}
             onClick={handleSend}
-            className="rounded-full bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all hover:from-emerald-500 hover:to-teal-600"
+            className="rounded-full bg-blue-600 text-white transition-all hover:bg-blue-700"
           >
             <Send className="h-5 w-5" />
           </Button>

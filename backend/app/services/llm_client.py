@@ -1,69 +1,110 @@
-"""Thin client for any OpenAI-compatible chat endpoint (OpenRouter by default).
+"""Native Gemini client via the official google-genai SDK.
 
-Retries transient failures with backoff and raises LLMUnavailable so callers
-can fall back to deterministic logic. Prompt and response text are never logged.
+Retries transient failures with backoff and raises typed LLMUnavailable /
+LLMEmptyResponse so callers can fall back to deterministic logic. Prompt and
+response text are never logged.
 """
 from __future__ import annotations
 
 import asyncio
 import json
-import re
+import logging
 from typing import Any
-
-import httpx
 
 from app.core.config import get_settings
 
-_RETRYABLE_STATUS = {429, 500, 502, 503, 504}
-_FENCE = re.compile(r"^```(?:json)?\s*|\s*```$")
+logger = logging.getLogger(__name__)
+
+_RETRIES = 2
+_BACKOFF_BASE = 0.5
+
+_TERMINAL_FINISH_REASONS = {
+    "SAFETY",
+    "MAX_TOKENS",
+    "OTHER",
+    "RECITATION",
+    "BLOCKLIST",
+    "PROHIBITED_CONTENT",
+    "NO_CANDIDATES",
+}
 
 
 class LLMUnavailable(RuntimeError):
     """Raised when the LLM cannot produce a usable answer."""
 
 
-async def _chat(messages: list[dict[str, str]], *, json_mode: bool, retries: int = 2) -> str:
-    settings = get_settings()
-    if not settings.llm_api_key:
-        raise LLMUnavailable("llm_not_configured")
-
-    payload: dict[str, Any] = {"model": settings.llm_model, "temperature": 0, "messages": messages}
-    if json_mode:
-        payload["response_format"] = {"type": "json_object"}
-
-    last_error = "unknown"
-    async with httpx.AsyncClient(timeout=settings.llm_timeout_seconds) as client:
-        for attempt in range(retries + 1):
-            try:
-                response = await client.post(
-                    f"{settings.llm_base_url.rstrip('/')}/chat/completions",
-                    headers={"Authorization": f"Bearer {settings.llm_api_key}"},
-                    json=payload,
-                )
-                if response.status_code in _RETRYABLE_STATUS:
-                    last_error = f"http_{response.status_code}"
-                elif response.is_error:
-                    raise LLMUnavailable(f"http_{response.status_code}")
-                else:
-                    return str(response.json()["choices"][0]["message"]["content"])
-            except (httpx.TimeoutException, httpx.TransportError) as exc:
-                last_error = type(exc).__name__
-            except (KeyError, IndexError, ValueError) as exc:
-                raise LLMUnavailable("malformed_response") from exc
-            await asyncio.sleep(0.5 * 2**attempt)
-    raise LLMUnavailable(last_error)
+class LLMEmptyResponse(LLMUnavailable):
+    """Raised when Gemini returns no usable text (block, truncation, etc.)."""
 
 
-async def chat_json(system: str, user: str) -> dict[str, Any]:
-    raw = await _chat([{"role": "system", "content": system}, {"role": "user", "content": user}], json_mode=True)
+def _finish_reason_name(response: Any) -> str:
     try:
-        parsed = json.loads(_FENCE.sub("", raw.strip()))
-    except json.JSONDecodeError as exc:
-        raise LLMUnavailable("invalid_json") from exc
-    if not isinstance(parsed, dict):
-        raise LLMUnavailable("json_not_object")
-    return parsed
+        reason = response.candidates[0].finish_reason
+        return str(getattr(reason, "name", reason)).upper()
+    except (IndexError, AttributeError):
+        return "NO_CANDIDATES"
+
+
+async def _generate(*, system: str, user: str, json_mode: bool) -> str:
+    from google import genai
+    from google.genai import types
+
+    settings = get_settings()
+    if not settings.gemini_api_key:
+        raise LLMUnavailable("gemini_not_configured")
+
+    client = genai.Client(api_key=settings.gemini_api_key)
+    config = types.GenerateContentConfig(
+        temperature=0.2,
+        max_output_tokens=1024,
+        system_instruction=system,
+    )
+    if json_mode:
+        config.response_mime_type = "application/json"
+
+    last_reason = "unknown"
+    for attempt in range(_RETRIES + 1):
+        try:
+            response = await client.aio.models.generate_content(
+                model=settings.gemini_model,
+                contents=user,
+                config=config,
+            )
+        except Exception as exc:
+            logger.error("Gemini API Error: %s", exc)
+            last_reason = f"{type(exc).__name__}: {exc}"
+            if attempt < _RETRIES:
+                await asyncio.sleep(_BACKOFF_BASE * 2**attempt)
+                continue
+            raise LLMUnavailable(f"Gemini API Error: {last_reason}") from exc
+
+        reason = _finish_reason_name(response)
+        if reason in _TERMINAL_FINISH_REASONS:
+            raise LLMEmptyResponse(f"gemini_{reason.lower()}")
+
+        text = (response.text or "").strip()
+        if not text:
+            raise LLMEmptyResponse("gemini_empty_text")
+        return text
+
+    raise LLMUnavailable(f"Gemini API Error: {last_reason}")
 
 
 async def chat_text(system: str, user: str) -> str:
-    return await _chat([{"role": "system", "content": system}, {"role": "user", "content": user}], json_mode=False)
+    return await _generate(system=system, user=user, json_mode=False)
+
+
+async def chat_json(system: str, user: str) -> dict[str, Any]:
+    raw = await _generate(system=system, user=user, json_mode=True)
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`")
+        if cleaned.lower().startswith("json"):
+            cleaned = cleaned[4:].strip()
+    try:
+        parsed = json.loads(cleaned)
+    except json.JSONDecodeError as exc:
+        raise LLMUnavailable("gemini_invalid_json") from exc
+    if not isinstance(parsed, dict):
+        raise LLMUnavailable("gemini_json_not_object")
+    return parsed

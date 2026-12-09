@@ -60,6 +60,10 @@ class Settings(BaseSettings):
     llm_model: str = "deepseek/deepseek-chat"
     llm_timeout_seconds: float = 20.0
 
+    # Gemini (native google-genai client)
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.8-flash"
+
     # Translation / transliteration (Sarvam AI)
     sarvam_api_key: str = ""
     sarvam_translate_url: str = "https://api.sarvam.ai/translate"
