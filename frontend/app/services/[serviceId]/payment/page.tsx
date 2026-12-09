@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, CreditCard, Landmark, Smartphone, ShieldCheck, Loader2 } from "lucide-react";
@@ -22,10 +22,17 @@ export default function PaymentPage() {
   const params      = useParams<{ serviceId: string }>();
   const router      = useRouter();
   const service     = getService(params.serviceId);
-  const application = getApplication();
 
   const [method, setMethod] = useState<MethodId>("UPI");
   const [paying, setPaying] = useState(false);
+
+  // sessionStorage exists only in the browser; reading it during render made the
+  // server HTML differ from the first client render (hydration error), so the
+  // applicant name is loaded after mount.
+  const [applicantName, setApplicantName] = useState("Applicant");
+  useEffect(() => {
+    setApplicantName(getApplication().fields.fullName ?? "Applicant");
+  }, []);
 
   if (!service) {
     return (
@@ -35,13 +42,12 @@ export default function PaymentPage() {
     );
   }
 
-  const serviceId    = service.id;
-  const applicantName = application.fields.fullName ?? "Applicant";
+  const serviceId = service.id;
 
   const pay = () => {
     setPaying(true);
     window.setTimeout(() => {
-      saveApplication({ ...application, serviceId, paymentStatus: "paid", step: 4 });
+      saveApplication({ ...getApplication(), serviceId, paymentStatus: "paid", step: 4 });
       router.push(`/services/${serviceId}/processing`);
     }, 1500);
   };
