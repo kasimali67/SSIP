@@ -66,3 +66,56 @@ Lint and type check were re-run after the two fixes and were still clean.
 - The global demo banner does not yet say "no money is charged".
 - 12 local commits on `main` (plus this branch) are not on GitHub. Nothing has been pushed.
 - `Tasks.md` still has every box unchecked.
+
+---
+
+## 2026-12-09 — Phase 0.5: design mockup and approved visual direction
+
+### What was done
+- Updated the "Known problems" list in `CLAUDE.md` with the Phase 0 findings: the "1 Issue" overlay is fixed; `TelemetryBar` and `GlassCard` are unused code and the live interface is a light slate/blue theme; the concrete payment and receipt page risks are listed; duplicate headers, the nested `<main>`, the sticky bar covering content, the 491 px page width at 390 px and the out-of-date `verify_ui.py` were added.
+- Built a static design mockup, `docs/design/mockup.html` (plain HTML and CSS, Mukta / Mukta Vaani from Google Fonts, lucide icons). It shows five 390 px phone screens in Gujarati (language picker, landing, upload with camera, chat answer with source chips, document checklist) and a 1440 px desktop landing page in English. A toggle at the top switched between two colour directions: A (deep teal + marigold) and B (deep indigo + marigold). A second toggle changes the text size (A / A+ / A++).
+- Every screen in the mockup carries a demo banner ("Demo / sandbox, not a government website, no money is charged"). All personal data is specimen data ("SPECIMEN PATEL", ID "XXXX XXXX 4321"). No real logos or emblems are used.
+- Direction A (deep teal #0F5F5C + marigold #E3A21A) was reviewed and approved on 2026-12-09. The exact colours, radii, shadows and type scale were written into `CLAUDE.md` under "Approved design tokens".
+- Changes made after the review: the desktop hero now shows a phone frame with the chat-answer screen instead of three floating cards (which overlapped), with a faint marigold glow and a 5 % opacity pattern of Gujarati and Devanagari letters behind it; each desktop service card shows how many documents are needed; the phone demo banner is one line; the checklist numbers were corrected ("3 જરૂરીમાંથી 2 તૈયાર", 1 required document left, 1 optional) and the optional item is now visible without scrolling.
+- The document counts on the service cards (PAN 3, ration card 4, Aadhaar update 2, voter ID 3) are taken from the current checklist files in `backend/data/checklists/`. Those files are still short demo checklists (known problem 4), so the counts will change when the knowledge base is rebuilt.
+- No application code was changed in this phase.
+
+### Checks on the mockup (run 2026-12-09, `docs/design/check_mockup.py`, headless Chromium)
+| Check | Default text size | A++ text size |
+|---|---|---|
+| Text below WCAG AA contrast | 0 | 0 |
+| Lowest text contrast | 5.32:1 | 5.32:1 |
+| Horizontal overflow or clipped text in 390 px phones | none | none |
+| Phone buttons smaller than 48 px | none | none |
+| Mukta Vaani (Gujarati) and Mukta (Hindi) loaded | yes | yes |
+| Icons not rendered | 0 of 108 | 0 of 108 |
+
+Key colour pairs for direction A: white on teal 7.47:1, teal on background 7.09:1, ink on background 17.06:1, muted text on background 5.66:1. Marigold on white is 2.22:1, so marigold is not used for text.
+
+Problems the checks found and that were fixed: source and suggestion chips were 40 px tall (now 48 px); at A++ the language pill overflowed the header by 4 px and the one-line banner was clipped by 5 px (the pill now shows "ગુજ", and the banner wraps instead of clipping); at A++ the two-line chat header overflowed the fixed-height app bar (it now has a minimum height); the list cards touched the card above them because of a CSS margin reset.
+
+### How to demo
+Open `docs/design/mockup.html` in a browser (internet connection needed for fonts and icons). Use the buttons at the top to switch between directions A and B and the three text sizes.
+
+### Screenshots
+`docs/screenshots/mockup/` (direction A only): `mockup-A-overview.png`, `mockup-A-phone-1-language-390.png` to `mockup-A-phone-5-checklist-390.png` (at 2× pixel density), `mockup-A-desktop-landing-1440.png` and `mockup-A-textsize-A++-overview.png`.
+
+### Test results (run 2026-12-09)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 17 passed, 2 warnings, 6.05 s |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success |
+
+The application was not re-screenshotted in English, Hindi and Gujarati in this phase because no application code changed; the Phase 0 baseline screenshots still describe the app.
+
+### Files changed in this phase
+- `CLAUDE.md` (known problems updated; approved design tokens added)
+- `docs/design/mockup.html` (new), `docs/design/check_mockup.py` (new)
+- `docs/screenshots/mockup/*.png` (new)
+- `docs/SSIP_PROGRESS_LOG.md`
+
+### Open issues
+- All known problems listed in `CLAUDE.md` remain open except the fixed "1 Issue" overlay. Applying the approved design to the app starts in Phase 1.
+- The mockup loads fonts and icons from Google Fonts and unpkg, so it needs an internet connection. The app will bundle its own fonts and lucide-react icons.
