@@ -1,0 +1,68 @@
+# EnigmaDoc: SSIP 2.0 PoC Progress Log
+
+Project: "Blended RAG + Document Intelligence for Multilingual Government Form Automation" (SSIP 2.0 Proof of Concept, KPGU, sanctioned 8 June 2026).
+
+Each entry records what was built, how to demo it, and what is still open. Numbers in this log come only from commands that were actually run on the stated date.
+
+---
+
+## 2026-12-09 — Phase 0: safety net, audit and baseline
+
+### What was done
+- Created the working branch `premium-redesign` from `main`. All uncommitted work that was sitting on `main` was committed there as one snapshot commit (`6e666c3`). `main` itself was not changed.
+- Added `CLAUDE.md` (the project brief and working rules) to the repository root.
+- Added `design-refs/` to `.gitignore` for private reference material. The folder does not exist yet.
+- Stopped tracking `frontend/tsconfig.tsbuildinfo`. It was already listed in `.gitignore` but had been committed earlier, so every build changed it.
+- Found and fixed the error behind the Next.js "1 Issue" indicator (see below).
+- Took baseline screenshots of every route at 390 px and 1440 px wide.
+- Audited the mock pages for real brand names and official-looking wording (no changes made yet).
+
+### Current state of the product (honest summary)
+- **Works:** backend test suite (17 tests), FastAPI server starts and `/health` responds, Next.js app builds and all 9 routes render. The 5-step demo journey (service, details, payment, processing, receipt) runs end to end in the browser. The Playwright submission worker only allows `localhost:3000` / `127.0.0.1:3000` as targets.
+- **Sandbox / simulated:** DigiLocker verification (sandbox adapter with sample records), the payment step (no money moves, nothing is sent anywhere), the "government portal" (`public/mock-gov-portal.html`, a local page), the reference ID and receipt.
+- **Not yet working as described in the brief:**
+  - The chat on the service page starts from hard-coded sample document fields (`MOCK_OCR` in `components/chat/ChatInterface.tsx`) instead of the real document-reading endpoint.
+  - The chat always asks questions in English (`queryRag(question, "en")`), and voice input is fixed to `en-IN`, so Hindi and Gujarati are not used from the chat. The floating assistant (`RagAssistant.tsx`) does pass the chosen language.
+  - The knowledge base is 5 short checklist files (458 words in total). Four of them give the fee as "Demo fee ₹50". Two files cover ration cards.
+  - Embeddings are English-only (`bge-small-en-v1.5`).
+  - No accuracy or latency evaluation has been run yet. There are no evaluation numbers.
+  - On a 390 px phone screen every page is 491 px wide: the top header and language switcher overflow by 101 px.
+
+### The "1 Issue" fix
+- Cause: the payment page and the receipt page read the saved application from the browser's session storage (and the receipt read the current time) while rendering. The server cannot see session storage, so it rendered an empty application while the browser rendered the saved one. React reported this as a hydration error, shown by Next.js as "1 Issue". It appeared when either page was opened or reloaded directly with an application in progress; it did not appear during normal click-through.
+- Fix: both pages now read session storage (and the receipt reads the time) after the page has loaded in the browser. Files: `frontend/app/services/[serviceId]/payment/page.tsx`, `frontend/app/services/[serviceId]/receipt/page.tsx`.
+- Checked by: a headless Playwright run of the whole journey, including a reload of the receipt page, and a direct load of every route with saved application data. The indicator no longer shows an issue on any route.
+
+### Files changed in this phase
+- `CLAUDE.md` (new), `.gitignore`, `docs/SSIP_PROGRESS_LOG.md` (new), `docs/screenshots/baseline/*.png` (new)
+- `frontend/app/services/[serviceId]/payment/page.tsx`, `frontend/app/services/[serviceId]/receipt/page.tsx`
+- `frontend/tsconfig.tsbuildinfo` (removed from version control, file kept locally)
+
+### How to demo
+1. `cd backend; .venv\Scripts\python -m uvicorn app.main:app --port 8000`
+2. `cd frontend; npm run dev`, then open http://localhost:3000
+3. Choose "New PAN Card", press "Proceed to Payment", press "Pay ₹50 via UPI" (simulated), wait for the processing screen, then reload the receipt page: no "Issue" indicator appears.
+
+### Screenshots
+`docs/screenshots/baseline/` contains `<route>-390.png` and `<route>-1440.png` for: home, login, upload, verify, digilocker-consent, service-pan-apply, payment, processing, receipt. Payment, processing and receipt were captured with a fake specimen application ("SPECIMEN TEST USER", reference "DEMO-2026-SPEC"). The DigiLocker consent page needs a link from the verify flow, so its baseline shows the "This link is not valid" state.
+
+### Test results (run 2026-12-09)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 17 passed, 4 warnings (library deprecation and Windows symlink warnings), 84.5 s |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success: compiled, 9 app routes plus `/_not-found` |
+
+Lint and type check were re-run after the two fixes and were still clean.
+
+### Open issues found in this phase
+- Mobile header overflow on every route (101 px at 390 px wide).
+- On the service page at 390 px, the sticky "Proceed to Payment" button covers the "Verified Existing Details" heading.
+- The service page renders its own `<main>` and header inside the layout's `<main>` and header, so there are two headers on screen ("SSIP GovTech" and the page's own). The home page also has two headers ("SSIP GovTech" and "EnigmaDoc AI").
+- `backend/scripts/verify_ui.py` is out of date: it expects the old dark theme and the text "DEMO SANDBOX" on the home page, and now fails.
+- `components/enigma/TelemetryBar.tsx` and `GlassCard.tsx` are not used by any page (dead code).
+- Mock and payment pages use real brand and authority names and some official-sounding wording (full list in the Phase 0 report; to be fixed in a later phase).
+- The global demo banner does not yet say "no money is charged".
+- 12 local commits on `main` (plus this branch) are not on GitHub. Nothing has been pushed.
+- `Tasks.md` still has every box unchecked.
