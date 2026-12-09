@@ -34,3 +34,6 @@ claude_update/
 *.tsbuildinfo
 tsconfig.tsbuildinfo
 *.scratch.md
+
+# Private design reference material (never commit)
+design-refs/
