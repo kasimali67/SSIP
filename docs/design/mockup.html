@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EnigmaDoc · Phase 0.5 design mockup (static, specimen data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Mukta+Vaani:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ------------------------------------------------------------------
+   TOKENS. Directions A and B share everything except --primary-*.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-2: #F4F2EC;          /* sunken / inset areas */
+  --ink: #0E1726;
+  --muted: #5B6475;
+  --line: #E7E4DD;
+  --line-strong: #D6D1C6;
+
+  --accent: #E3A21A;             /* marigold: fills, borders, never text */
+  --accent-soft: #FCF3DC;
+  --accent-line: #F0DDA8;
+  --accent-ink: #7A4F00;         /* text/icons on accent-soft */
+
+  --danger: #B42318;
+  --danger-soft: #FDECEA;
+
+  --radius-sm: 10px;
+  --radius: 16px;                /* rounded-2xl */
+  --radius-lg: 24px;
+
+  --shadow-1: 0 1px 2px rgba(14,23,38,.05), 0 1px 3px rgba(14,23,38,.06);
+  --shadow-2: 0 2px 4px rgba(14,23,38,.04), 0 12px 32px -4px rgba(14,23,38,.10);
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+[data-dir="A"] {
+  --primary: #0F5F5C;
+  --primary-hover: #0B4B49;
+  --primary-soft: #E7F1EF;
+  --primary-line: #C5DEDA;
+}
+[data-dir="B"] {
+  --primary: #1E3A8A;
+  --primary-hover: #172F72;
+  --primary-soft: #EBEFF9;
+  --primary-line: #CBD5EE;
+}
+
+/* ------------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+html[data-size="1"] { font-size: 112.5%; }
+html[data-size="2"] { font-size: 125%; }
+body {
+  margin: 0;
+  font-family: "Mukta", system-ui, sans-serif;
+  font-size: 1.125rem;            /* 18px */
+  line-height: 1.55;
+  color: var(--ink);
+  background: #ECEAE4;           /* mockup canvas only, not an app colour */
+  -webkit-font-smoothing: antialiased;
+}
+[lang="gu"], [lang="gu"] * { font-family: "Mukta Vaani", "Mukta", system-ui, sans-serif; }
+[lang="hi"], [lang="hi"] * { font-family: "Mukta", system-ui, sans-serif; }
+[lang="en"] [lang="gu"], [lang="en"] [lang="gu"] * { font-family: "Mukta Vaani", "Mukta", sans-serif; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 12px; }
+svg.lucide { width: 1.25em; height: 1.25em; flex: none; stroke-width: 1.75; }
+
+/* ------------------------------------------------------------------
+   MOCKUP CANVAS (not part of the app design)
+   ------------------------------------------------------------------ */
+.toolbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center;
+  padding: 16px 40px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.toolbar h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+.toolbar .note { color: var(--muted); font-size: 1rem; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.seg button {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 10px; background: transparent; font-weight: 600; font-size: 1rem;
+}
+.seg button[aria-pressed="true"] { background: #fff; box-shadow: var(--shadow-1); }
+.swatch { width: 18px; height: 18px; border-radius: 6px; display: inline-block; }
+.canvas { padding: 40px; }
+.row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.frame-wrap { margin: 0; }
+.frame-wrap figcaption { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 0 0 12px 4px; }
+.section-label { font-size: 1rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 56px 0 16px; }
+
+.phone {
+  width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative;
+  box-shadow: 0 0 0 8px #1C2230, 0 0 0 9px #3A4252, 0 30px 60px -20px rgba(14,23,38,.35);
+  background: var(--bg);
+}
+.desk {
+  width: 1440px; border-radius: 14px; overflow: hidden; background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -24px rgba(14,23,38,.30);
+}
+.browserbar { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; background: #EFEDE7; border-bottom: 1px solid var(--line-strong); }
+.browserbar .dots { display: flex; gap: 8px; }
+.browserbar .dots i { width: 12px; height: 12px; border-radius: 50%; background: #CFCAC0; display: block; }
+.browserbar .url { flex: 1; max-width: 520px; margin: 0 auto; height: 28px; border-radius: 8px; background: #fff; color: var(--muted); font-size: .875rem; display: flex; align-items: center; padding: 0 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame-wrap { animation: rise .25s var(--ease) both; }
+  .frame-wrap:nth-child(2) { animation-delay: .04s; } .frame-wrap:nth-child(3) { animation-delay: .08s; }
+  .frame-wrap:nth-child(4) { animation-delay: .12s; } .frame-wrap:nth-child(5) { animation-delay: .16s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+/* ------------------------------------------------------------------
+   APP: SCREEN SHELL
+   ------------------------------------------------------------------ */
+.screen { container-type: inline-size; height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+.statusbar { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-size: .9375rem; font-weight: 600; }
+.statusbar span:last-child { display: flex; gap: 6px; }
+.statusbar svg.lucide { width: 16px; height: 16px; }
+
+.demo {
+  flex: none; display: flex; gap: 8px; align-items: flex-start;
+  padding: 8px 16px; background: var(--accent-soft); border-block: 1px solid var(--accent-line);
+  color: var(--ink); font-size: .9375rem; line-height: 1.4; font-weight: 500;
+}
+.demo svg.lucide { color: var(--accent-ink); margin-top: 1px; }
+.desk > .screen > .demo { justify-content: center; font-size: 1rem; padding: 8px 24px; }
+.phone .demo { align-items: center; }   /* one line at default size; wraps (never clips) at A+ / A++ */
+.phone .demo svg.lucide { margin-top: 0; }
+
+.appbar { flex: none; min-height: 64px; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; margin-right: auto; }
+.brand .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); display: grid; place-items: center; }
+.iconbtn {
+  min-width: 48px; height: 48px; display: inline-grid; place-items: center; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: 1rem; padding: 0 10px;
+}
+.langpill {
+  height: 48px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 10px;
+  border-radius: 999px; border: 1px solid var(--primary-line); background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 1rem;
+}
+
+.content { flex: 1; overflow: hidden auto; padding: 24px 16px 120px; scrollbar-width: none; }
+.content::-webkit-scrollbar { display: none; }
+.bottombar {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 12px 16px 28px;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------------
+   APP: TYPE
+   ------------------------------------------------------------------ */
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 600; font-size: .9375rem; }
+.h1 { font-size: clamp(1.875rem, 1.1rem + 3.6cqi, 3.75rem); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; }
+.h2 { font-size: clamp(1.5rem, 1.2rem + 1.4cqi, 2.25rem); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.lead { font-size: clamp(1.125rem, 1rem + .6cqi, 1.375rem); color: var(--muted); line-height: 1.55; }
+.muted { color: var(--muted); }
+.small { font-size: 1rem; }
+.stack-8 > * + * { margin-top: 8px; } .stack-16 > * + * { margin-top: 16px; } .stack-24 > * + * { margin-top: 24px; } .stack-32 > * + * { margin-top: 32px; }
+
+/* ------------------------------------------------------------------
+   APP: COMPONENTS
+   ------------------------------------------------------------------ */
+.btn {
+  min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 0 24px; border-radius: 14px; border: 1px solid transparent; font-weight: 700; font-size: 1.125rem;
+  transition: transform .15s var(--ease), background-color .15s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-1); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-block { flex: 1; }
+.btn-sm { min-height: 48px; padding: 0 16px; font-size: 1rem; border-radius: 12px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); }
+.card-raised { box-shadow: var(--shadow-2); }
+.pad { padding: 16px; } .pad-24 { padding: 24px; }
+
+.list { list-style: none; margin-bottom: 0; padding: 0; }   /* top margin comes from the parent stack */
+.row-item { display: flex; align-items: center; gap: 16px; padding: 16px; min-height: 72px; }
+.row-item + .row-item { border-top: 1px solid var(--line); }
+.tile { width: 48px; height: 48px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.tile svg.lucide { width: 24px; height: 24px; }
+.row-item .grow { flex: 1; min-width: 0; }
+.row-item .title { font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.row-item .sub { color: var(--muted); font-size: 1rem; line-height: 1.4; }
+.chev { color: var(--muted); }
+
+.steps { display: grid; gap: 8px; }
+.step { display: flex; gap: 12px; align-items: flex-start; }
+.step .num { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line-strong); font-weight: 700; font-size: 1rem; color: var(--primary); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 14px;
+  border-radius: 999px; border: 1px solid var(--primary-line); background: var(--primary-soft); color: var(--primary);
+  font-weight: 600; font-size: .9375rem; line-height: 1.3; text-align: left;
+}
+.chip .ref { font-weight: 800; }
+.chip-plain { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+
+.progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.segs i { height: 6px; border-radius: 999px; background: var(--line-strong); display: block; }
+.segs i.on { background: var(--primary); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.badge-done { background: var(--primary-soft); color: var(--primary); }
+.badge-need { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-line); }
+.badge-opt { background: var(--surface-2); color: var(--muted); }
+
+/* language picker */
+.langcard { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px; min-height: 80px; text-align: left; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
+.langcard .glyph { width: 52px; height: 52px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--surface-2); font-weight: 800; font-size: 1.375rem; }
+.langcard .name { font-weight: 700; font-size: 1.25rem; line-height: 1.3; }
+.langcard .sample { color: var(--muted); font-size: 1rem; }
+.langcard .radio { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-strong); flex: none; display: grid; place-items: center; }
+.langcard[aria-checked="true"] { border: 2px solid var(--primary); padding: 15px; }
+.langcard[aria-checked="true"] .glyph { background: var(--primary-soft); color: var(--primary); }
+.langcard[aria-checked="true"] .radio { border-color: var(--primary); background: var(--primary); }
+
+/* camera */
+.viewfinder { position: relative; border-radius: 20px; background: #18202E; aspect-ratio: 4 / 3.3; overflow: hidden; display: grid; place-items: center; }
+.viewfinder .hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 6px 14px; border-radius: 999px; background: rgba(14,23,38,.72); color: #fff; font-size: .9375rem; font-weight: 600; }
+.corner { position: absolute; width: 36px; height: 36px; border: 4px solid var(--accent); }
+.corner.tl { top: 52px; left: 22px; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
+.corner.tr { top: 52px; right: 22px; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; }
+.corner.bl { bottom: 22px; left: 22px; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; }
+.corner.br { bottom: 22px; right: 22px; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
+.tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tip { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 12px 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.tip svg.lucide { color: var(--primary); width: 22px; height: 22px; }
+.note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--primary-soft); color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.note svg.lucide { color: var(--primary); margin-top: 2px; }
+
+/* chat */
+.chathead { display: flex; align-items: center; gap: 12px; }
+.bubble-user { margin-left: 48px; padding: 12px 16px; border-radius: 20px 20px 6px 20px; background: var(--primary); color: #fff; font-size: 1.125rem; line-height: 1.5; }
+.answer { border-radius: 6px 20px 20px 20px; }
+.answer-label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary); font-size: 1rem; }
+.answer ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.answer li { display: flex; gap: 10px; align-items: flex-start; }
+.answer li svg.lucide { color: var(--primary); margin-top: 3px; }
+.answer sup { font-weight: 800; color: var(--primary); font-size: .75em; margin-left: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions { display: flex; gap: 4px; border-top: 1px solid var(--line); margin: 16px -16px -16px; padding: 4px 8px; }
+.ghost { min-height: 48px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: .9375rem; border-radius: 10px; }
+.composer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 16px 28px; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+.composer .field { flex: 1; min-height: 52px; display: flex; align-items: center; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--muted); font-size: 1.0625rem; }
+.round { width: 52px; height: 52px; border-radius: 50%; border: 0; display: grid; place-items: center; flex: none; }
+.round.mic { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-line); }
+.round.send { background: var(--primary); color: #fff; }
+
+/* checklist */
+.check-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; }
+.ck { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.4; }
+.ck .badge { margin-top: 4px; }
+.check-item + .check-item { border-top: 1px solid var(--line); }
+.status { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; margin-top: 2px; }
+.status.done { background: var(--primary); color: #fff; }
+.status.need { background: var(--accent); color: var(--ink); }
+.status.opt { border: 2px dashed var(--line-strong); color: var(--muted); }
+.status svg.lucide { width: 18px; height: 18px; stroke-width: 2.25; }
+.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* desktop */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.dnav { height: 80px; display: flex; align-items: center; gap: 32px; }
+.dnav nav { display: flex; gap: 8px; margin-right: auto; }
+.dnav nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.0625rem; padding: 10px 12px; border-radius: 10px; }
+.dnav nav a:hover { background: var(--surface-2); }
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; padding: 72px 0 96px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: 1rem; font-weight: 500; }
+.trust span { display: inline-flex; align-items: center; gap: 8px; }
+.trust svg.lucide { color: var(--primary); }
+.hero-band { position: relative; overflow: hidden; }
+.glyphs {
+  position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-start; padding: 8px;
+  font-family: "Mukta Vaani", "Mukta", sans-serif; font-weight: 700; font-size: 44px; line-height: 72px; color: var(--primary); opacity: .05;
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, #000 30%, transparent 75%);
+  pointer-events: none; user-select: none;
+}
+.glyphs span { width: 72px; text-align: center; }
+.hero-band .hero { position: relative; padding: 56px 0 72px; }
+.hero-phone { position: relative; display: grid; place-items: center; }
+.hero-phone .glow { position: absolute; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(227,162,26,.20) 0%, rgba(227,162,26,.08) 40%, transparent 70%); }
+.hero-phone .phone { box-shadow: 0 0 0 8px #1C2230, 0 0 0 9px #3A4252, 0 48px 96px -32px rgba(15,95,92,.40), 0 24px 48px -24px rgba(14,23,38,.30); }
+.field-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 1rem; }
+.field-row b { font-weight: 700; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.doccount { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: 1rem; font-weight: 600; }
+.doccount svg.lucide { color: var(--primary); }
+.dsection { padding: 80px 0; border-top: 1px solid var(--line); }
+.dfoot { padding: 40px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
+</style>
+</head>
+<body data-dir="A">
+
+<!-- ================= MOCKUP TOOLBAR (not part of the app) ================= -->
+<header class="toolbar" aria-label="Mockup controls">
+  <h1>EnigmaDoc · design mockup</h1>
+  <div class="seg" role="group" aria-label="Colour direction">
+    <button type="button" data-set-dir="A" aria-pressed="true"><span class="swatch" style="background:#0F5F5C"></span><span class="swatch" style="background:#E3A21A"></span>A · Deep teal + marigold</button>
+    <button type="button" data-set-dir="B" aria-pressed="false"><span class="swatch" style="background:#1E3A8A"></span><span class="swatch" style="background:#E3A21A"></span>B · Deep indigo + marigold</button>
+  </div>
+  <div class="seg" role="group" aria-label="Text size">
+    <button type="button" data-set-size="0" aria-pressed="true">A</button>
+    <button type="button" data-set-size="1" aria-pressed="false">A+</button>
+    <button type="button" data-set-size="2" aria-pressed="false">A++</button>
+  </div>
+  <p class="note">Static mockup for approval. Specimen data only. Not the app, not a government website.</p>
+</header>
+
+<main class="canvas">
+<div class="section-label">Phone · 390 px · Gujarati</div>
+<div class="row">
+
+<!-- ======================= 1. LANGUAGE PICKER ======================= -->
+<figure class="frame-wrap"><figcaption>1 · Language picker</figcaption>
+<div class="phone"><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <div class="brand" lang="en"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>EnigmaDoc</div>
+    <button class="iconbtn" aria-label="અક્ષરનું કદ બદલો">A+</button>
+  </div>
+  <div class="content stack-24">
+    <svg viewBox="0 0 358 132" width="100%" height="132" aria-hidden="true">
+      <rect x="40" y="26" width="104" height="72" rx="20" style="fill:var(--primary-soft);stroke:var(--primary-line)"/>
+      <path d="M68 98 l-8 16 l24 -16z" style="fill:var(--primary-soft);stroke:var(--primary-line)"/>
+      <text x="92" y="74" text-anchor="middle" font-family="Mukta Vaani" font-weight="800" font-size="34" style="fill:var(--primary)">અ</text>
+      <rect x="132" y="10" width="96" height="66" rx="20" style="fill:var(--primary)"/>
+      <text x="180" y="54" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="32" fill="#fff">अ</text>
+      <rect x="216" y="38" width="100" height="70" rx="20" fill="#fff" style="stroke:var(--line-strong)"/>
+      <path d="M290 108 l8 16 l-22 -16z" fill="#fff" style="stroke:var(--line-strong)"/>
+      <text x="266" y="84" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="32" style="fill:var(--ink)">A</text>
+      <circle cx="320" cy="30" r="9" style="fill:var(--accent)"/>
+    </svg>
+    <div class="stack-8">
+      <h2 class="h1">તમારી ભાષા પસંદ કરો</h2>
+      <p class="lead"><span lang="hi">अपनी भाषा चुनें</span> · <span lang="en">Choose your language</span></p>
+    </div>
+    <div class="stack-16" role="radiogroup" aria-label="ભાષા">
+      <button class="langcard" role="radio" aria-checked="true"><span class="glyph">ગુ</span><span><span class="name">ગુજરાતી</span><br><span class="sample">આપણી ભાષામાં સરળ મદદ</span></span><span class="radio"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      <button class="langcard" role="radio" aria-checked="false" lang="hi"><span class="glyph">हि</span><span><span class="name">हिन्दी</span><br><span class="sample">अपनी भाषा में आसान मदद</span></span><span class="radio"></span></button>
+      <button class="langcard" role="radio" aria-checked="false" lang="en"><span class="glyph">En</span><span><span class="name">English</span><br><span class="sample">Simple help in English</span></span><span class="radio"></span></button>
+    </div>
+    <p class="muted small" style="display:flex;gap:8px;align-items:center"><i data-lucide="globe"></i>તમે પછી ગમે ત્યારે ભાષા બદલી શકો છો.</p>
+  </div>
+  <div class="bottombar"><button class="btn btn-primary btn-block">આગળ વધો <i data-lucide="arrow-right"></i></button></div>
+</div></div>
+</figure>
+
+<!-- ======================= 2. LANDING ======================= -->
+<figure class="frame-wrap"><figcaption>2 · Landing</figcaption>
+<div class="phone"><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <div class="brand" lang="en"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>EnigmaDoc</div>
+    <button class="iconbtn" aria-label="અક્ષરનું કદ બદલો">A+</button>
+    <button class="langpill" aria-label="ભાષા: ગુજરાતી"><i data-lucide="languages"></i>ગુજ<i data-lucide="chevron-down"></i></button>
+  </div>
+  <div class="content stack-32">
+    <div class="stack-16">
+      <span class="eyebrow"><i data-lucide="sparkles"></i>નાગરિક સેવાઓ માટે સહાયક</span>
+      <h1 class="h1">સરકારી અરજી, હવે સરળ. તમારી ભાષામાં.</h1>
+      <p class="lead">દસ્તાવેજનો ફોટો લો. અમે તેને વાંચીશું, રેકોર્ડ સાથે ચકાસીશું અને અરજી તૈયાર કરવામાં મદદ કરીશું.</p>
+    </div>
+    <div class="card pad stack-16">
+      <h2 class="h3">કેવી રીતે કામ કરે છે</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><span>અમે તમારો દસ્તાવેજ વાંચીએ છીએ</span></div>
+        <div class="step"><span class="num">2</span><span>રેકોર્ડ સાથે ચકાસણી</span></div>
+        <div class="step"><span class="num">3</span><span>સત્તાવાર નિયમોમાંથી જવાબ</span></div>
+      </div>
+    </div>
+    <div class="stack-16">
+      <h2 class="h2">સેવા પસંદ કરો</h2>
+      <ul class="list card">
+        <li class="row-item"><span class="tile"><i data-lucide="id-card"></i></span><span class="grow"><span class="title">નવું PAN કાર્ડ</span><br><span class="sub">નવી અરજી</span></span><i data-lucide="chevron-right" class="chev"></i></li>
+        <li class="row-item"><span class="tile"><i data-lucide="wheat"></i></span><span class="grow"><span class="title">રેશન કાર્ડ</span><br><span class="sub">પરિવારના સભ્યનું નામ ઉમેરો</span></span><i data-lucide="chevron-right" class="chev"></i></li>
+        <li class="row-item"><span class="tile"><i data-lucide="map-pin"></i></span><span class="grow"><span class="title">આધાર વિગતો અપડેટ</span><br><span class="sub">સરનામું બદલો</span></span><i data-lucide="chevron-right" class="chev"></i></li>
+        <li class="row-item"><span class="tile"><i data-lucide="vote"></i></span><span class="grow"><span class="title">મતદાર ઓળખપત્ર</span><br><span class="sub">નવી નોંધણી</span></span><i data-lucide="chevron-right" class="chev"></i></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottombar">
+    <button class="btn btn-secondary" aria-label="પ્રશ્ન પૂછો" style="padding:0 18px"><i data-lucide="message-circle"></i></button>
+    <button class="btn btn-primary btn-block"><i data-lucide="camera"></i>દસ્તાવેજ અપલોડ કરો</button>
+  </div>
+</div></div>
+</figure>
+
+<!-- ======================= 3. UPLOAD WITH CAMERA ======================= -->
+<figure class="frame-wrap"><figcaption>3 · Upload with camera</figcaption>
+<div class="phone"><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <button class="iconbtn" aria-label="પાછા જાઓ" style="border:0"><i data-lucide="arrow-left"></i></button>
+    <div style="margin-right:auto;font-weight:700;font-size:1.0625rem;line-height:1.25">રેશન કાર્ડ<br><span class="muted" style="font-weight:500;font-size:.9375rem">પગલું 2 / 4</span></div>
+    <button class="langpill" aria-label="ભાષા: ગુજરાતી"><i data-lucide="languages"></i>ગુજ<i data-lucide="chevron-down"></i></button>
+  </div>
+  <div class="content stack-24" style="padding-top:16px">
+    <div class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="stack-8">
+      <h1 class="h2">ઓળખના પુરાવાનો ફોટો લો</h1>
+      <p class="muted">કાર્ડ સપાટ રાખો. અમે વિગતો આપમેળે ભરીશું.</p>
+    </div>
+    <div class="viewfinder" role="img" aria-label="કૅમેરા પૂર્વાવલોકન: નમૂના ઓળખપત્ર">
+      <span class="hint">કાર્ડને ફ્રેમમાં રાખો</span>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <svg viewBox="0 0 280 176" width="268" style="margin-top:34px;transform:rotate(-2deg)" aria-hidden="true">
+        <rect width="280" height="176" rx="14" fill="#F7F5EF"/>
+        <rect width="280" height="36" rx="14" style="fill:var(--primary-soft)"/><rect y="22" width="280" height="14" style="fill:var(--primary-soft)"/>
+        <text x="16" y="24" font-family="Mukta" font-weight="800" font-size="13" style="fill:var(--primary)" letter-spacing="1">SPECIMEN · નમૂનો · ID CARD</text>
+        <rect x="16" y="52" width="64" height="78" rx="8" fill="#E2DED4"/>
+        <circle cx="48" cy="80" r="13" fill="#C9C3B6"/><path d="M26 124c3-14 12-20 22-20s19 6 22 20z" fill="#C9C3B6"/>
+        <text x="96" y="66" font-family="Mukta" font-size="10" fill="#5B6475">NAME / નામ</text>
+        <text x="96" y="82" font-family="Mukta" font-weight="700" font-size="14" fill="#0E1726">SPECIMEN PATEL</text>
+        <text x="96" y="102" font-family="Mukta" font-size="10" fill="#5B6475">DOB</text>
+        <text x="96" y="117" font-family="Mukta" font-weight="700" font-size="13" fill="#0E1726">01/01/1990</text>
+        <text x="16" y="156" font-family="Mukta" font-weight="700" font-size="16" fill="#0E1726" letter-spacing="2">XXXX XXXX 4321</text>
+        <text x="160" y="140" font-family="Mukta" font-weight="800" font-size="30" fill="#0E1726" opacity=".07" transform="rotate(-18 160 140)">SPECIMEN</text>
+      </svg>
+    </div>
+    <div class="tips">
+      <div class="tip"><i data-lucide="sun"></i>સારો પ્રકાશ</div>
+      <div class="tip"><i data-lucide="scan"></i>ચારેય ખૂણા</div>
+      <div class="tip"><i data-lucide="sparkle"></i>ચમક વગર</div>
+    </div>
+    <div class="note"><i data-lucide="lock"></i><span>તમારો ID નંબર ફક્ત છેલ્લા 4 અંક સાથે બતાવીશું.</span></div>
+  </div>
+  <div class="bottombar">
+    <button class="btn btn-secondary"><i data-lucide="upload"></i>ફાઇલ</button>
+    <button class="btn btn-primary btn-block"><i data-lucide="camera"></i>ફોટો લો</button>
+  </div>
+</div></div>
+</figure>
+
+<!-- ======================= 4. CHAT ANSWER ======================= -->
+<figure class="frame-wrap"><figcaption>4 · Chat answer with sources</figcaption>
+<div class="phone"><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <button class="iconbtn" aria-label="પાછા જાઓ" style="border:0"><i data-lucide="arrow-left"></i></button>
+    <div style="margin-right:auto;font-weight:700;font-size:1.0625rem;line-height:1.25">પ્રશ્ન પૂછો<br><span class="muted" style="font-weight:500;font-size:.9375rem">જવાબ ફક્ત સત્તાવાર નિયમોમાંથી</span></div>
+    <button class="langpill" aria-label="ભાષા: ગુજરાતી"><i data-lucide="languages"></i>ગુજ<i data-lucide="chevron-down"></i></button>
+  </div>
+  <div class="content stack-16" style="padding-bottom:110px">
+    <p class="bubble-user">રેશન કાર્ડમાં બાળકનું નામ ઉમેરવા કયા દસ્તાવેજ જોઈએ?</p>
+    <div class="card pad answer">
+      <div class="answer-label"><i data-lucide="book-open-check"></i>સત્તાવાર નિયમોમાંથી જવાબ</div>
+      <p style="margin-top:8px">સામાન્ય રીતે આ દસ્તાવેજ જોઈએ:</p>
+      <ul>
+        <li><i data-lucide="check"></i><span>બાળકનું જન્મ પ્રમાણપત્ર<sup>1</sup></span></li>
+        <li><i data-lucide="check"></i><span>હાલનું રેશન કાર્ડ<sup>1</sup></span></li>
+        <li><i data-lucide="check"></i><span>માતા કે પિતાનો ઓળખનો પુરાવો<sup>2</sup></span></li>
+      </ul>
+      <p class="muted small" style="margin-top:12px">સ્ત્રોત</p>
+      <div class="chips" style="margin-top:8px">
+        <button class="chip"><span class="ref">1</span><i data-lucide="file-text"></i>રેશન કાર્ડ: સભ્ય ઉમેરવો</button>
+        <button class="chip"><span class="ref">2</span><i data-lucide="file-text"></i>માન્ય ઓળખના પુરાવા</button>
+      </div>
+      <div class="actions">
+        <button class="ghost"><i data-lucide="volume-2"></i>સાંભળો</button>
+        <button class="ghost"><i data-lucide="thumbs-up"></i>ઉપયોગી</button>
+        <button class="ghost" style="margin-left:auto"><i data-lucide="list-checks"></i>યાદી બનાવો</button>
+      </div>
+    </div>
+    <div class="stack-8">
+      <p class="muted small">આ પણ પૂછી શકો</p>
+      <div class="chips">
+        <button class="chip chip-plain">ફી કેટલી છે?</button>
+        <button class="chip chip-plain">કેટલા દિવસ લાગે?</button>
+      </div>
+    </div>
+  </div>
+  <div class="composer">
+    <div class="field">પ્રશ્ન લખો અથવા બોલો…</div>
+    <button class="round mic" aria-label="બોલીને પૂછો"><i data-lucide="mic"></i></button>
+    <button class="round send" aria-label="મોકલો"><i data-lucide="send-horizontal"></i></button>
+  </div>
+</div></div>
+</figure>
+
+<!-- ======================= 5. DOCUMENT CHECKLIST ======================= -->
+<figure class="frame-wrap"><figcaption>5 · Document checklist</figcaption>
+<div class="phone"><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <button class="iconbtn" aria-label="પાછા જાઓ" style="border:0"><i data-lucide="arrow-left"></i></button>
+    <div style="margin-right:auto;font-weight:700;font-size:1.0625rem;line-height:1.25">રેશન કાર્ડ<br><span class="muted" style="font-weight:500;font-size:.9375rem">સભ્યનું નામ ઉમેરવું</span></div>
+    <button class="langpill" aria-label="ભાષા: ગુજરાતી"><i data-lucide="languages"></i>ગુજ<i data-lucide="chevron-down"></i></button>
+  </div>
+  <div class="content stack-16">
+    <h1 class="h2">તમારી દસ્તાવેજ યાદી</h1>
+    <div class="card pad stack-8">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b>3 જરૂરીમાંથી 2 તૈયાર</b><span class="muted small">67%</span></div>
+      <div class="progress" role="progressbar" aria-label="જરૂરી દસ્તાવેજ" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3"><i style="width:66.7%"></i></div>
+      <p class="muted small">બાકીનો 1 જરૂરી દસ્તાવેજ ઉમેરો. 1 વૈકલ્પિક છે.</p>
+    </div>
+    <ul class="list card">
+      <li class="check-item"><span class="status done"><i data-lucide="check"></i></span><div class="ck"><b>ઓળખનો પુરાવો</b><span class="muted small">વાંચ્યું · રેકોર્ડ સાથે મેળ ખાય છે</span><span class="badge badge-done mono">SPECIMEN · XXXX 4321</span></div></li>
+      <li class="check-item"><span class="status done"><i data-lucide="check"></i></span><div class="ck"><b>હાલનું રેશન કાર્ડ</b><span class="muted small">વાંચ્યું · વિગતો ભરાઈ ગઈ</span></div></li>
+      <li class="check-item"><span class="status need"><i data-lucide="circle-alert"></i></span><div class="ck"><b>બાળકનું જન્મ પ્રમાણપત્ર</b><span class="badge badge-need">જરૂરી · બાકી</span></div></li>
+      <li class="check-item"><span class="status opt"><i data-lucide="minus"></i></span><div class="ck"><b>સરનામાનો પુરાવો</b><span class="muted small">ફક્ત જો સરનામું બદલાયું હોય</span><span class="badge badge-opt">વૈકલ્પિક</span></div></li>
+    </ul>
+  </div>
+  <div class="bottombar"><button class="btn btn-primary btn-block"><i data-lucide="camera"></i>જન્મ પ્રમાણપત્ર ઉમેરો</button></div>
+</div></div>
+</figure>
+
+</div><!-- /row -->
+
+<!-- ======================= 6. DESKTOP LANDING ======================= -->
+<div class="section-label">Desktop · 1440 px · English</div>
+<figure class="frame-wrap"><figcaption>6 · Desktop landing</figcaption>
+<div class="desk">
+  <div class="browserbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">localhost:3000</span></div>
+  <div class="screen" lang="en" style="height:auto">
+    <div class="demo" role="note"><i data-lucide="flask-conical"></i><span><b>Demo / sandbox.</b> Not a government website. No money is charged. All data shown is specimen data.</span></div>
+    <header style="background:var(--surface);border-bottom:1px solid var(--line)">
+      <div class="wrap dnav">
+        <div class="brand" style="margin-right:16px"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>EnigmaDoc</div>
+        <nav aria-label="Main"><a href="#">Services</a><a href="#">How it works</a><a href="#">Track application</a></nav>
+        <div class="seg" role="group" aria-label="Text size" style="background:var(--surface)"><button aria-pressed="true">A</button><button aria-pressed="false">A+</button><button aria-pressed="false">A++</button></div>
+        <button class="langpill" aria-label="Language: English"><i data-lucide="languages"></i>English<i data-lucide="chevron-down"></i></button>
+      </div>
+    </header>
+
+    <div class="hero-band">
+      <div class="glyphs" aria-hidden="true"></div>
+      <div class="wrap">
+      <section class="hero">
+        <div class="stack-24">
+          <span class="eyebrow"><i data-lucide="sparkles"></i>A helper for citizen services</span>
+          <h1 class="h1">Government forms, made simple. In your language.</h1>
+          <p class="lead">Take a photo of your document. We read it, check it with records and help you prepare the application, in Gujarati, Hindi or English.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary"><i data-lucide="camera"></i>Upload a document</button>
+            <button class="btn btn-secondary"><i data-lucide="message-circle"></i>Ask a question</button>
+          </div>
+          <div class="trust">
+            <span><i data-lucide="book-open-check"></i>Answers from official rules</span>
+            <span><i data-lucide="shield-check"></i>Checked with records (sandbox)</span>
+            <span><i data-lucide="lock"></i>ID numbers show only the last 4 digits</span>
+          </div>
+        </div>
+        <div class="hero-phone">
+          <div class="glow" aria-hidden="true"></div>
+<div class="phone" aria-hidden="true" inert><div class="screen" lang="gu">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="demo" role="note"><i data-lucide="flask-conical"></i><span>ડેમો · સરકારી વેબસાઇટ નથી · કોઈ પૈસા લેવાતા નથી</span></div>
+  <div class="appbar">
+    <button class="iconbtn" aria-label="પાછા જાઓ" style="border:0"><i data-lucide="arrow-left"></i></button>
+    <div style="margin-right:auto;font-weight:700;font-size:1.0625rem;line-height:1.25">પ્રશ્ન પૂછો<br><span class="muted" style="font-weight:500;font-size:.9375rem">જવાબ ફક્ત સત્તાવાર નિયમોમાંથી</span></div>
+    <button class="langpill" aria-label="ભાષા: ગુજરાતી"><i data-lucide="languages"></i>ગુજ<i data-lucide="chevron-down"></i></button>
+  </div>
+  <div class="content stack-16" style="padding-bottom:110px">
+    <p class="bubble-user">રેશન કાર્ડમાં બાળકનું નામ ઉમેરવા કયા દસ્તાવેજ જોઈએ?</p>
+    <div class="card pad answer">
+      <div class="answer-label"><i data-lucide="book-open-check"></i>સત્તાવાર નિયમોમાંથી જવાબ</div>
+      <p style="margin-top:8px">સામાન્ય રીતે આ દસ્તાવેજ જોઈએ:</p>
+      <ul>
+        <li><i data-lucide="check"></i><span>બાળકનું જન્મ પ્રમાણપત્ર<sup>1</sup></span></li>
+        <li><i data-lucide="check"></i><span>હાલનું રેશન કાર્ડ<sup>1</sup></span></li>
+        <li><i data-lucide="check"></i><span>માતા કે પિતાનો ઓળખનો પુરાવો<sup>2</sup></span></li>
+      </ul>
+      <p class="muted small" style="margin-top:12px">સ્ત્રોત</p>
+      <div class="chips" style="margin-top:8px">
+        <button class="chip"><span class="ref">1</span><i data-lucide="file-text"></i>રેશન કાર્ડ: સભ્ય ઉમેરવો</button>
+        <button class="chip"><span class="ref">2</span><i data-lucide="file-text"></i>માન્ય ઓળખના પુરાવા</button>
+      </div>
+      <div class="actions">
+        <button class="ghost"><i data-lucide="volume-2"></i>સાંભળો</button>
+        <button class="ghost"><i data-lucide="thumbs-up"></i>ઉપયોગી</button>
+        <button class="ghost" style="margin-left:auto"><i data-lucide="list-checks"></i>યાદી બનાવો</button>
+      </div>
+    </div>
+    <div class="stack-8">
+      <p class="muted small">આ પણ પૂછી શકો</p>
+      <div class="chips">
+        <button class="chip chip-plain">ફી કેટલી છે?</button>
+        <button class="chip chip-plain">કેટલા દિવસ લાગે?</button>
+      </div>
+    </div>
+  </div>
+  <div class="composer">
+    <div class="field">પ્રશ્ન લખો અથવા બોલો…</div>
+    <button class="round mic" aria-label="બોલીને પૂછો"><i data-lucide="mic"></i></button>
+    <button class="round send" aria-label="મોકલો"><i data-lucide="send-horizontal"></i></button>
+  </div>
+</div></div>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <section class="dsection" style="background:var(--surface)">
+      <div class="wrap stack-32">
+        <div class="stack-8"><h2 class="h2">How it works</h2><p class="lead">Three steps. You stay in control at every step.</p></div>
+        <div class="grid3">
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="camera"></i></span><h3 class="h3">1 · We read your document</h3><p class="muted">Take a photo or choose a file. We fill in the details for you to check.</p></div>
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="shield-check"></i></span><h3 class="h3">2 · Check with records</h3><p class="muted">We compare your details with records in a sandbox and show what matches.</p></div>
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="book-open-check"></i></span><h3 class="h3">3 · Answer from official rules</h3><p class="muted">Ask anything. Every answer shows the rule it came from.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dsection">
+      <div class="wrap stack-32">
+        <h2 class="h2">Choose a service</h2>
+        <div class="grid4">
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="id-card"></i></span><div><h3 class="h3">New PAN card</h3><p class="muted small">New application</p></div><span class="doccount"><i data-lucide="file-text"></i>3 documents needed</span><span class="muted small" style="display:flex;align-items:center;gap:6px;color:var(--primary);font-weight:700">Start <i data-lucide="arrow-right"></i></span></div>
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="wheat"></i></span><div><h3 class="h3">Ration card</h3><p class="muted small">New application</p></div><span class="doccount"><i data-lucide="file-text"></i>4 documents needed</span><span class="muted small" style="display:flex;align-items:center;gap:6px;color:var(--primary);font-weight:700">Start <i data-lucide="arrow-right"></i></span></div>
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="map-pin"></i></span><div><h3 class="h3">Aadhaar details update</h3><p class="muted small">Change your address</p></div><span class="doccount"><i data-lucide="file-text"></i>2 documents needed</span><span class="muted small" style="display:flex;align-items:center;gap:6px;color:var(--primary);font-weight:700">Start <i data-lucide="arrow-right"></i></span></div>
+          <div class="card pad-24 stack-16"><span class="tile"><i data-lucide="vote"></i></span><div><h3 class="h3">Voter ID</h3><p class="muted small">New registration</p></div><span class="doccount"><i data-lucide="file-text"></i>3 documents needed</span><span class="muted small" style="display:flex;align-items:center;gap:6px;color:var(--primary);font-weight:700">Start <i data-lucide="arrow-right"></i></span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dfoot"><div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <span>EnigmaDoc is an SSIP 2.0 proof of concept at KPGU.</span>
+      <span>Demo / sandbox. Not a government website. No money is charged.</span>
+    </div></footer>
+  </div>
+</div>
+</figure>
+</main>
+
+<script>
+  (function () {
+    var g = document.querySelector(".glyphs");
+    if (g) { var set = "અકગજતપમરસહवकगजतपमरसहAE".split(""); for (var i = 0; i < 280; i++) { var sp = document.createElement("span"); sp.textContent = set[(i * 7) % set.length]; g.appendChild(sp); } }
+    if (window.lucide) lucide.createIcons();
+    var params = new URLSearchParams(location.search);
+    function setDir(d) {
+      document.body.dataset.dir = d;
+      document.querySelectorAll("[data-set-dir]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setDir === d)); });
+    }
+    function setSize(s) {
+      document.documentElement.dataset.size = s;
+      document.querySelectorAll("[data-set-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setSize === s)); });
+    }
+    document.querySelectorAll("[data-set-dir]").forEach(function (b) { b.addEventListener("click", function () { setDir(b.dataset.setDir); }); });
+    document.querySelectorAll("[data-set-size]").forEach(function (b) { b.addEventListener("click", function () { setSize(b.dataset.setSize); }); });
+    setDir(params.get("dir") === "B" ? "B" : "A");
+    setSize(params.get("size") || "0");
+  })();
+</script>
+</body>
+</html>
