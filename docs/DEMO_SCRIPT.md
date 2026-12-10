@@ -1,0 +1,79 @@
+# EnigmaDoc demo script
+
+## Round 1 (5 minutes)
+
+Rehearsed on 2026-12-10 with `backend/scripts/demo_rehearsal.py`: every step below passed
+online and with the AI providers switched off. Machine time for the whole story was 36.9 s
+online and 19.0 s offline (`docs/screenshots/demo/online/rehearsal.json`, `.../offline/rehearsal.json`),
+so the 5 minutes are almost all talking. Step screenshots: `docs/screenshots/demo/online/`.
+
+### The day before
+1. Run `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Rebuild` once **with internet**. The first start downloads the language model (240 MB on disk) into `backend/data/models/`. After that the demo also works offline.
+2. Check the printed report: `Saved answers : 10`, `Knowledge chunks : 7`.
+3. Open http://localhost:3000, go through the story once, then press **Reset demo** at the bottom of any page.
+4. Stop with `scripts\stop-demo.ps1`.
+
+### Just before you present
+- With internet: `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Restart`
+- If Gemini is rate-limited that day (answers show the "backup service" tag, see "If something fails"): add `-GroqFirst`.
+- No internet, or the network is unreliable: add `-Offline`. Answers then come from the saved demo answers, and the app says so on each answer.
+- Use a phone-sized browser window (F12 → device toolbar → 390 px), or the real desktop layout if the projector is large. Text size: **A+** in the header if the room is big.
+- Press **Reset demo** so the story starts at the language picker.
+
+### The story (clicks and what to say)
+
+| Time | Click | Say |
+|---|---|---|
+| 0:00–0:30 | The language picker opens. Tap **ગુજરાતી**, then **આગળ વધો**. | "Many citizens in Gujarat are more comfortable in Gujarati or Hindi than English. The first thing EnigmaDoc asks is your language, and every screen follows it." |
+| 0:30–0:50 | Home page. Point at the yellow band at the top. | "This is a proof of concept. The band on every screen says it: a demo, not a government website, no money is charged. All data you will see is specimen data." |
+| 0:50–1:50 | **સેવાઓ** → **રેશન કાર્ડ**. In the chat on the right (below on a phone) tap **નમૂના દસ્તાવેજથી અજમાવો** (Try with a sample document). | "A citizen photographs an ID card. We use a SPECIMEN card made for this demo. The app reads the name, date of birth and the last 4 digits of the ID number. Only the last 4 digits are ever shown. Each field has a confidence: a yellow field means 'please check this'." |
+| | Tap **પુષ્ટિ કરો** (Confirm). | "The citizen confirms or corrects the fields, and they are filled into the application form automatically." |
+| 1:50–2:20 | In the record-check card type any 6 digits, tap **મેળનું અનુકરણ (ડેમો)** (Simulate match). | "Next, the details are checked against official records. Real DigiLocker access needs government partner registration, so this is a sandbox with sample records, and it is labelled as one." |
+| 2:20–2:50 | Tap **દસ્તાવેજ યાદી જુઓ** (See document checklist). Tick **Proof of address**. Point at Print and WhatsApp. | "Before going to the office, the citizen gets a checklist of what to carry, in their language. Ticks stay on the phone. They can print it or send it on WhatsApp to a family member." |
+| 2:50–3:20 | Header: **પ્રશ્ન પૂછો** (Ask a question). Tap the chip **રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?** | "Now questions. The answer comes only from the official procedure text we hold, in Gujarati, and the chips at the bottom show exactly which documents it used." |
+| 3:20–3:45 | Language pill (top right) → **हिन्दी**. Tap the chip **राशन कार्ड के नवीनीकरण में कितना समय लगता है?** | "Same app in Hindi: fifteen to thirty working days, with its source." |
+| 3:45–4:10 | Language pill → **English**. Tap the chip **How do I add a family member to my ration card?** Tap **Read aloud** if the laptop has a voice. | "And English. Read aloud helps citizens who find reading hard." |
+| 4:10–4:35 | Type `Who won the cricket world cup in 2011?` and press Enter. | "When the official rules do not contain the answer, EnigmaDoc says so instead of guessing. That matters more for a government service than a clever answer." |
+| 4:35–5:00 | Scroll to the footer. | "What you saw: document reading, answers in three languages from official text with sources, a checklist, and honest labels for everything that is a sandbox. Round 2 adds an eligibility helper, PDF pre-fill, an application tracker, voice in Indian languages and measured accuracy." |
+
+Note for step 2:50: the knowledge base is still the round 1 demo text, so the answer may mention "Demo fee ₹50". Say so if asked: Phase 7 replaces these files with official public pages.
+
+### If something fails
+
+| What you see | What to do | What to say |
+|---|---|---|
+| An answer shows the grey tag **"Answered by the backup service"** | Nothing; carry on. | "The main AI service is busy, so the backup service answered. That is the fallback chain working." |
+| Answers take more than about 10 s, or most answers use the backup | After the talk, restart with `-GroqFirst` (Groq first, Gemini second). | — |
+| A card "The assistant could not answer right now…" with **Retry** | Press Retry once. If it repeats: `scripts\start-demo.ps1 -Offline -Restart` (about 20 s), then continue. | "The internet here is unreliable, so I am switching to the saved answers. The app labels each one as a saved demo result." |
+| Answers show **"Saved demo result"** | Nothing; this is expected with `-Offline` or when every provider is down. | "This answer was recorded live earlier and is replayed because the AI service is unreachable. The app never hides that." |
+| Offline: a typed question returns an error | Use the chips. Only the 9 chip questions have saved answers; the cricket question works without any AI. | — |
+| The document read gives a wrong or empty field | Correct it in the field (it is editable), then Confirm. | "This is why every field shows its confidence and the citizen confirms it." |
+| The document read shows "Specimen details (demo): your photo could not be read right now." | Carry on: every reader failed and the built-in demo result was used. | "All readers failed, so the app shows the built-in demo result, and says so." |
+| Anything looks stuck | Reload the page, or press **Reset demo** in the footer. | — |
+| The servers do not start | `scripts\stop-demo.ps1`, then `scripts\start-demo.ps1 -Restart`. Logs: `.tmp\demo-backend.log`, `.tmp\demo-frontend.log`. Backup: show the screenshots in `docs/screenshots/demo/online/`. | — |
+
+### Likely faculty questions (short, honest answers)
+
+1. **What is real and what is sandbox?**
+   - Real: document reading (Gemini vision, with local Tesseract as backup), answers from the stored procedure text with sources, the three languages, the checklist, read aloud and voice input in the browser.
+   - Sandbox: the record check (DigiLocker needs government partner registration), the payment and receipt pages (no money moves), and the knowledge base. It is 5 short demo checklists today; official public pages come in Phase 7.
+   - All personal data is specimen data.
+2. **Which models, and why?**
+   - Answers: Google Gemini (`gemini-3.8-flash`, retrying on `gemini-3.5-flash`), then Groq (`openai/gpt-oss-120b`), then saved answers. Free tiers, fast, multilingual, and the chain means one outage does not stop the service. On 2026-12-10 Gemini's free tier returned "429 too many requests" after a few calls and Groq answered; the app showed that each time.
+   - Search: a multilingual embedding model (`paraphrase-multilingual-MiniLM-L12-v2`) that runs on the laptop. A Gujarati question finds the right English rule without translation, and it works offline.
+   - Document reading: Gemini vision, then Tesseract.
+3. **What about privacy?**
+   - The app shows only the last 4 digits of an ID number. When the text AI structures what Tesseract read, ID numbers are replaced by [ID] first. Gemini vision does see the whole photo.
+   - The photo is not stored. The log keeps only confidence values and which reader was used, never the question text or the document.
+   - Read details stay in the browser tab (session storage) and disappear when it closes.
+   - When online, the photo is sent to Google's Gemini service to be read. A production version would need a data-processing agreement, or an on-device or India-hosted reader.
+   - No real person's data was used.
+4. **How is the grant money used?** *[Fill in from the sanction letter before the review; no figures are stored in this repository.]* Honest current state: round 1 runs entirely on free tiers and on the laptop. Nothing has been spent on APIs so far.
+5. **What comes in round 2?**
+   - Eligibility helper, answer feedback, PDF pre-fill of a specimen form, an application tracker, an installable app that works offline, streaming answers, Sarvam voice in Indian languages, Supabase login and database, and an Impact page with measured results.
+   - A real knowledge base from official public pages.
+   - Setup steps: `docs/ROUND2_SETUP.md`.
+6. **How accurate is it?**
+   - There are no accuracy numbers yet, and we do not quote any.
+   - Phase 8 measures it: about 100 questions in English, Hindi and Gujarati (about 15% deliberately unanswerable, to test refusals), and document reading on 50 synthetic SPECIMEN cards. Results will be saved with the run date and shown on the Impact page.
+   - What we checked so far: the demo questions retrieve the right documents, and the off-topic question is refused (2026-12-10, `docs/demo/recording-2026-12-10.json`).
