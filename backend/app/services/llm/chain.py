@@ -5,7 +5,7 @@ Every result says which provider answered and whether a fallback was used.
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
+from collections.abc import AsyncIterator, Sequence
 from typing import Any
 
 from app.core.config import LLMProvider as ProviderName
@@ -56,6 +56,37 @@ class LLMChain:
                 reasons.append(str(exc))
                 continue
             return LLMResult(text=text, provider=provider.name, fallback_used=position > 0)
+        raise LLMUnavailable("all_llm_providers_failed: " + ", ".join(reasons))
+
+    async def stream(self, *, system: str, user: str) -> AsyncIterator[LLMResult]:
+        """Yields pieces of the answer as LLMResult(text=piece, provider, fallback_used).
+
+        A provider that fails before sending any text is skipped, like in generate(); once
+        text has been sent, a failure is raised (the citizen already sees part of an answer,
+        so switching provider mid-answer would mix two answers). Providers without stream()
+        send their whole answer as one piece."""
+        reasons: list[str] = []
+        for position, provider in enumerate(self._providers):
+            if not provider.configured:
+                reasons.append(f"{provider.name}:not_configured")
+                continue
+            sent_any = False
+            try:
+                stream_fn = getattr(provider, "stream", None)
+                if stream_fn is None:
+                    text = await provider.generate(system=system, user=user)
+                    yield LLMResult(text=text, provider=provider.name, fallback_used=position > 0)
+                    return
+                async for piece in stream_fn(system=system, user=user):
+                    sent_any = True
+                    yield LLMResult(text=piece, provider=provider.name, fallback_used=position > 0)
+                return
+            except LLMUnavailable as exc:
+                if sent_any:
+                    raise
+                logger.warning("llm_chain_stream_provider_failed provider=%s reason=%s", provider.name, exc,
+                               extra={"provider": provider.name, "reason": str(exc)})
+                reasons.append(str(exc))
         raise LLMUnavailable("all_llm_providers_failed: " + ", ".join(reasons))
 
     async def generate_json(

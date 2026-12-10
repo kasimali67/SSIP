@@ -159,6 +159,88 @@ export async function queryRag(
   });
 }
 
+/** The stream could not be opened (feature off, old backend, proxy): use /api/rag/query instead. */
+class StreamUnavailable extends Error {}
+
+function parseSseBlock(block: string): { event: string; data: string } | null {
+  let event = "message";
+  const data: string[] = [];
+  for (const line of block.split("\n")) {
+    if (line.startsWith("event:")) event = line.slice(6).trim();
+    else if (line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""));
+  }
+  return data.length > 0 ? { event, data: data.join("\n") } : null;
+}
+
+/**
+ * POST /api/rag/stream (feature `streaming`): calls onDelta with the text so far, resolves
+ * with the final answer. Throws StreamUnavailable when the stream cannot be opened.
+ */
+async function streamRag(question: string, language: string, onDelta: (textSoFar: string) => void): Promise<RagQueryResponse> {
+  const token = await getAuthToken();
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/rag/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ question, language }),
+    });
+  } catch {
+    throw new StreamUnavailable("network");
+  }
+  if (!response.ok || !response.body || !(response.headers.get("content-type") ?? "").includes("text/event-stream")) {
+    throw new StreamUnavailable(`status ${response.status}`);
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let text = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done });
+    let boundary = buffer.indexOf("\n\n");
+    while (boundary !== -1) {
+      const parsed = parseSseBlock(buffer.slice(0, boundary));
+      buffer = buffer.slice(boundary + 2);
+      boundary = buffer.indexOf("\n\n");
+      if (!parsed) continue;
+      const payload: unknown = JSON.parse(parsed.data);
+      if (parsed.event === "delta") {
+        text += (payload as { text?: string }).text ?? "";
+        onDelta(text);
+      } else if (parsed.event === "done") {
+        return payload as RagQueryResponse;
+      } else if (parsed.event === "error") {
+        const body = payload as Partial<ApiErrorBody>;
+        throw new ApiError(body.code ?? 503, body.message ?? "The answer service failed.", body.details);
+      }
+    }
+    if (done) break;
+  }
+  throw new ApiError(503, "The answer stopped part way. Please ask again.");
+}
+
+/**
+ * One question, in the chosen language. With `streaming` on, the answer appears piece by
+ * piece (onDelta); if the stream cannot be opened it falls back to /api/rag/query, which
+ * keeps the saved demo answers working.
+ */
+export async function askQuestion(
+  question: string,
+  language: string,
+  options: { streaming: boolean; onDelta?: (textSoFar: string) => void },
+): Promise<RagQueryResponse> {
+  if (options.streaming) {
+    try {
+      return await streamRag(question, language, options.onDelta ?? (() => {}));
+    } catch (error) {
+      if (!(error instanceof StreamUnavailable)) throw error;
+    }
+  }
+  return queryRag(question, language);
+}
+
 export type ImageQualityIssue = "blurry" | "too_dark" | "too_bright";
 
 export interface ImageQualityResponse {

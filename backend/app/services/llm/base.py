@@ -5,6 +5,7 @@ Prompt and response text are never logged by any provider.
 from __future__ import annotations
 
 import json
+from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -44,6 +45,12 @@ class LLMProvider(Protocol):
         json_mode: bool = False,
         image: ImageInput | None = None,
     ) -> str: ...
+
+
+class StreamingLLMProvider(LLMProvider, Protocol):
+    """A provider that can also yield the answer in pieces (Phase 6 streaming)."""
+
+    def stream(self, *, system: str, user: str) -> AsyncIterator[str]: ...
 
 
 def parse_json_object(raw: str, provider: str) -> dict[str, Any]:

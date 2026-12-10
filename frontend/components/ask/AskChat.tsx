@@ -4,13 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Mic, MicOff, SendHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { AnswerCard, toAnswerData, type AnswerData } from "@/components/answer/AnswerCard";
+import { AnswerCard, renderAnswerText, toAnswerData, type AnswerData } from "@/components/answer/AnswerCard";
 import { Chip } from "@/components/common/Chip";
 import { IconTile } from "@/components/common/IconTile";
 import { ErrorState } from "@/components/common/States";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { queryRag } from "@/lib/api";
+import { askQuestion } from "@/lib/api";
+import { useFeature } from "@/lib/features";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
 import { fadeUp } from "@/lib/motion";
@@ -22,8 +23,9 @@ type Message = { id: string; role: "user"; text: string } | { id: string; role: 
 const SUGGESTIONS: TranslationKey[] = ["ask.suggest.1", "ask.suggest.2", "ask.suggest.3"];
 
 /**
- * Ask a question: POST /api/rag/query with the chosen UI language, so Hindi and
- * Gujarati questions go through the multilingual pipeline. Answers show their sources,
+ * Ask a question in the chosen UI language, so Hindi and Gujarati questions go through the
+ * multilingual pipeline. With `streaming` on (round 2) the answer appears as it is written
+ * (POST /api/rag/stream), with a fallback to POST /api/rag/query. Answers show their sources,
  * a tag when a backup or saved answer was used, and "Read aloud".
  */
 export function AskChat() {
@@ -32,12 +34,15 @@ export function AskChat() {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+  // Text received so far while an answer streams in (feature `streaming`).
+  const [partial, setPartial] = useState<string | null>(null);
+  const streaming = useFeature("streaming");
   const voice = useVoiceInput(lang, setQuestion);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, loading]);
+  }, [messages, loading, partial]);
 
   async function ask(text: string) {
     const trimmed = text.trim();
@@ -47,11 +52,12 @@ export function AskChat() {
     setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", text: trimmed }]);
     setLoading(true);
     try {
-      const response = await queryRag(trimmed, lang);
+      const response = await askQuestion(trimmed, lang, { streaming, onDelta: setPartial });
       setMessages((current) => [...current, { id: crypto.randomUUID(), role: "answer", answer: toAnswerData(response, lang) }]);
     } catch {
       setFailed(trimmed);
     } finally {
+      setPartial(null);
       setLoading(false);
     }
   }
@@ -92,7 +98,17 @@ export function AskChat() {
         </AnimatePresence>
       </ol>
 
-      {loading ? (
+      {loading && partial ? (
+        <Card className="rounded-[6px_20px_20px_20px] p-4 md:p-5" aria-busy="true">
+          <span role="status" className="text-small font-semibold text-primary">
+            {t("ask.thinking")}
+          </span>
+          <p lang={lang} className="mt-2 whitespace-pre-wrap text-body text-ink">
+            {renderAnswerText(partial)}
+            <span aria-hidden className="ml-0.5 inline-block h-5 w-1.5 translate-y-1 rounded-full bg-primary/60 motion-safe:animate-pulse" />
+          </p>
+        </Card>
+      ) : loading ? (
         <Card className="flex flex-col gap-2.5 rounded-[6px_20px_20px_20px] p-4" aria-busy="true">
           <span role="status" className="text-small font-semibold text-primary">
             {t("ask.thinking")}

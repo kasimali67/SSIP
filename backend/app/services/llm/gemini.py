@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import AsyncIterator
 from typing import Any
 
 from app.core.config import Settings
@@ -61,6 +62,61 @@ class GeminiProvider:
 
             self._client = genai.Client(api_key=self._settings.gemini_api_key)
         return self._client
+
+    def _config(self, system: str, json_mode: bool) -> Any:
+        from google.genai import types
+
+        config = types.GenerateContentConfig(temperature=0.2, max_output_tokens=2048, system_instruction=system)
+        if self._settings.gemini_thinking_level:
+            config.thinking_config = types.ThinkingConfig(thinking_level=self._settings.gemini_thinking_level)
+        if json_mode:
+            config.response_mime_type = "application/json"
+        return config
+
+    async def stream(self, *, system: str, user: str) -> AsyncIterator[str]:
+        """Text in pieces via `client.aio.models.generate_content_stream` (google-genai; usage
+        `async for chunk in await ...`, checked in the installed SDK 2026-12-10). The fallback
+        model is tried only if the first one fails before sending any text; each piece must
+        arrive within LLM_TIMEOUT_SECONDS."""
+        if not self.configured:
+            raise LLMUnavailable("gemini_not_configured")
+        config = self._config(system, False)
+        client = self._get_client()
+        timeout = self._settings.llm_timeout_seconds
+        last_reason = "unknown"
+        models = list(dict.fromkeys(self._attempt_models()))  # each model once
+        for model in models:
+            sent_any = False
+            try:
+                iterator = (await asyncio.wait_for(
+                    client.aio.models.generate_content_stream(model=model, contents=user, config=config), timeout=timeout
+                )).__aiter__()
+                while True:
+                    try:
+                        chunk = await asyncio.wait_for(iterator.__anext__(), timeout=timeout)
+                    except StopAsyncIteration:
+                        break
+                    reason = _finish_reason_name(chunk) if getattr(chunk, "candidates", None) else ""
+                    if reason in _TERMINAL_FINISH_REASONS and reason != "NO_CANDIDATES":
+                        raise LLMEmptyResponse(f"gemini_{reason.lower()}")
+                    piece = getattr(chunk, "text", None) or ""
+                    if piece:
+                        sent_any = True
+                        yield piece
+            except LLMUnavailable:
+                raise
+            except Exception as exc:  # noqa: BLE001 - SDK/network errors
+                code = getattr(exc, "code", None)
+                last_reason = type(exc).__name__ + (f":{code}" if isinstance(code, int) else "")
+                logger.warning("gemini_stream_error model=%s reason=%s", model, last_reason,
+                               extra={"reason": last_reason, "model": model})
+                if sent_any:
+                    raise LLMUnavailable(f"gemini_stream_interrupted:{last_reason}") from exc
+                continue
+            if not sent_any:
+                raise LLMEmptyResponse("gemini_empty_stream")
+            return
+        raise LLMUnavailable(f"gemini_error:{last_reason}")
 
     async def generate(
         self,

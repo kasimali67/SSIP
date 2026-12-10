@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import json
 import logging
+from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
@@ -97,6 +99,39 @@ class OpenAICompatibleProvider:
                 if attempt < self._settings.llm_retries:
                     await asyncio.sleep(_BACKOFF_BASE * 2**attempt)
         raise LLMUnavailable(f"{self.name}_error:{last_reason}")
+
+    async def stream(self, *, system: str, user: str) -> AsyncIterator[str]:
+        """Server-sent chat-completion chunks ("stream": true, lines "data: {...}" ending with
+        "data: [DONE]"; the documented OpenAI-compatible format that Groq follows). One attempt:
+        once text has been sent to the citizen a retry would repeat it."""
+        if not self.configured:
+            raise LLMUnavailable(f"{self.name}_not_configured")
+        payload = {**self._payload(system, user, False, None), "stream": True}
+        headers = {"Authorization": f"Bearer {self._api_key}"}
+        sent_any = False
+        try:
+            async with httpx.AsyncClient(timeout=self._settings.llm_timeout_seconds, transport=self._transport) as client:
+                async with client.stream("POST", f"{self._base_url}/chat/completions", json=payload, headers=headers) as response:
+                    if response.status_code != 200:
+                        raise LLMUnavailable(f"{self.name}_error:http_{response.status_code}")
+                    async for line in response.aiter_lines():
+                        if not line.startswith("data:"):
+                            continue
+                        data = line[5:].strip()
+                        if data == "[DONE]":
+                            break
+                        try:
+                            choice = json.loads(data)["choices"][0]
+                        except (ValueError, KeyError, IndexError, TypeError) as exc:
+                            raise LLMUnavailable(f"{self.name}_bad_stream") from exc
+                        piece = (choice.get("delta") or {}).get("content") or ""
+                        if piece:
+                            sent_any = True
+                            yield piece
+        except httpx.HTTPError as exc:
+            raise LLMUnavailable(f"{self.name}_error:{type(exc).__name__}") from exc
+        if not sent_any:
+            raise LLMEmptyResponse(f"{self.name}_empty_stream")
 
     def _text_from(self, response: httpx.Response) -> str:
         try:

@@ -7,13 +7,14 @@ the retrieved context; with no relevant chunk the LLM is not called at all.
 """
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from typing import Any
 
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import get_settings
 from app.services.embeddings import get_embedding
-from app.services.llm import LLMResult
+from app.services.llm import LLMResult, build_llm_chain
 from app.services.llm_client import chat_text_result
 from app.services.retrieval import RetrievedChunk, get_retriever
 
@@ -68,9 +69,7 @@ async def similarity_search(
 
 
 async def _call_llm(question: str, contexts: list[str], system_prompt: str) -> LLMResult:
-    joined = "\n\n---\n\n".join(contexts)
-    user = f"Context:\n{joined}\n\nQuestion: {question}"
-    return await chat_text_result(system_prompt, user)
+    return await chat_text_result(system_prompt, _user_prompt(question, contexts))
 
 
 def _source_details(relevant: list[Any]) -> list[dict[str, str]]:
@@ -87,34 +86,27 @@ def _source_details(relevant: list[Any]) -> list[dict[str, str]]:
     return details
 
 
-async def answer_question(
-    question: str,
-    system_prompt: str | None = None,
-) -> dict[str, Any]:
+async def _retrieve(question: str) -> tuple[list[Any], list[Any]]:
     embedding = await run_in_threadpool(get_embedding, question)
     settings = get_settings()
     matches = await similarity_search(embedding, settings.rag_top_k)
-    relevant = select_relevant(matches, max_cosine_distance(), settings.rag_relative_margin)
+    return matches, select_relevant(matches, max_cosine_distance(), settings.rag_relative_margin)
 
-    if not relevant:
-        return {
-            "answer": NO_INFO_MESSAGE,
-            "sources": [],
-            "source_details": [],
-            "chunks_used": 0,
-            "found": False,
-            "provider": "none",
-            "fallback_used": False,
-        }
 
-    reply = await _call_llm(
-        question,
-        [match[0] for match in with_same_source_context(matches, relevant)],
-        system_prompt or DEFAULT_SYSTEM_PROMPT,
-    )
-    result = reply if isinstance(reply, LLMResult) else LLMResult(text=str(reply), provider="unknown")
+def _no_match_result() -> dict[str, Any]:
+    return {
+        "answer": NO_INFO_MESSAGE,
+        "sources": [],
+        "source_details": [],
+        "chunks_used": 0,
+        "found": False,
+        "provider": "none",
+        "fallback_used": False,
+    }
 
-    if is_not_found_reply(result.text):
+
+def _final_result(text: str, relevant: list[Any], provider: str, fallback_used: bool) -> dict[str, Any]:
+    if is_not_found_reply(text):
         # The model read the official text and found no answer: nothing to cite.
         return {
             "answer": NO_INFO_MESSAGE,
@@ -122,17 +114,69 @@ async def answer_question(
             "source_details": [],
             "chunks_used": len(relevant),
             "found": False,
-            "provider": result.provider,
-            "fallback_used": result.fallback_used,
+            "provider": provider,
+            "fallback_used": fallback_used,
         }
-
     details = _source_details(relevant)
     return {
-        "answer": result.text,
+        "answer": text,
         "sources": [detail["id"] for detail in details],
         "source_details": details,
         "chunks_used": len(relevant),
         "found": True,
-        "provider": result.provider,
-        "fallback_used": result.fallback_used,
+        "provider": provider,
+        "fallback_used": fallback_used,
     }
+
+
+def _user_prompt(question: str, contexts: list[str]) -> str:
+    joined = "\n\n---\n\n".join(contexts)
+    return f"Context:\n{joined}\n\nQuestion: {question}"
+
+
+async def answer_question(
+    question: str,
+    system_prompt: str | None = None,
+) -> dict[str, Any]:
+    matches, relevant = await _retrieve(question)
+    if not relevant:
+        return _no_match_result()
+
+    reply = await _call_llm(
+        question,
+        [match[0] for match in with_same_source_context(matches, relevant)],
+        system_prompt or DEFAULT_SYSTEM_PROMPT,
+    )
+    result = reply if isinstance(reply, LLMResult) else LLMResult(text=str(reply), provider="unknown")
+    return _final_result(result.text, relevant, result.provider, result.fallback_used)
+
+
+# Longest text that could still turn out to be the NOT_FOUND marker ("NOT_FOUND." plus spaces).
+_HOLD_BACK = len(NOT_FOUND_MARKER) + 4
+
+
+async def stream_answer(question: str, system_prompt: str) -> AsyncIterator[dict[str, Any]]:
+    """Events {"type": "delta", "text"} then one {"type": "done", "result"} (same dict as
+    answer_question). The first characters are held back until they cannot be the NOT_FOUND
+    marker, so a "not in the rules" reply is never shown as text. LLMUnavailable (before any
+    text), RetrievalUnavailable and EmbeddingsUnavailable propagate to the caller."""
+    matches, relevant = await _retrieve(question)
+    if not relevant:
+        yield {"type": "done", "result": _no_match_result()}
+        return
+    user = _user_prompt(question, [match[0] for match in with_same_source_context(matches, relevant)])
+    text = ""
+    released = 0
+    provider, fallback_used = "unknown", False
+    async for piece in build_llm_chain(get_settings()).stream(system=system_prompt, user=user):
+        provider, fallback_used = piece.provider, piece.fallback_used
+        text += piece.text
+        if released == 0 and len(text.strip()) <= _HOLD_BACK and NOT_FOUND_MARKER.startswith(text.strip().strip(".!*` ").upper()):
+            continue  # could still be NOT_FOUND
+        if released < len(text):
+            yield {"type": "delta", "text": text[released:]}
+            released = len(text)
+    result = _final_result(text.strip(), relevant, provider, fallback_used)
+    if result["found"] and released < len(text):
+        yield {"type": "delta", "text": text[released:]}
+    yield {"type": "done", "result": result}
