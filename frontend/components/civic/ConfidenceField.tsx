@@ -1,10 +1,12 @@
 "use client";
 
 import { TriangleAlert } from "lucide-react";
-import { Input } from "@/components/ui/input";
+
 import { BilingualText } from "@/components/civic/BilingualText";
-import { useLanguage } from "@/lib/LanguageContext";
+import { Input } from "@/components/ui/input";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
+import { useLanguage } from "@/lib/LanguageContext";
+import { cn } from "@/lib/utils";
 
 const LOW_CONFIDENCE = 0.75;
 
@@ -17,33 +19,30 @@ type Props = {
   inputMode?: "text" | "numeric";
 };
 
-/** Every OCR field stays editable; low-confidence fields are flagged in orange with words, not just colour. */
+/** Every field we read stays editable; unclear ones are flagged with words, not just colour. */
 export function ConfidenceField({ id, labelKey, value, confidence, onChange, inputMode = "text" }: Props) {
   const { t } = useLanguage();
   const low = confidence < LOW_CONFIDENCE;
   const warningId = `${id}-warning`;
+  const qualityId = `${id}-quality`;
   return (
-    <div
-      className={`rounded-2xl border-2 p-4 ${
-        low ? "border-[var(--civic-review)] bg-orange-50" : "border-slate-300 bg-[var(--civic-paper)]"
-      }`}
-    >
+    <div className={cn("flex flex-col gap-2 rounded-card border p-4", low ? "border-accent-line bg-accent-soft" : "border-line bg-surface")}>
       <BilingualText as="label" htmlFor={id} k={labelKey} />
       <Input
         id={id}
         value={value}
         inputMode={inputMode}
         onChange={(event) => onChange(event.target.value)}
-        aria-describedby={low ? warningId : undefined}
-        className="mt-2 h-14 rounded-xl border-2 border-slate-500 bg-white px-4 text-lg text-[var(--civic-text)]"
+        aria-describedby={low ? `${warningId} ${qualityId}` : qualityId}
+        aria-invalid={low || undefined}
       />
-      {low && (
-        <p id={warningId} className="mt-2 flex items-start gap-2 text-base font-medium text-orange-950">
-          <TriangleAlert aria-hidden className="mt-1 h-5 w-5 shrink-0 text-[var(--civic-review)]" />
+      {low ? (
+        <p id={warningId} className="flex items-start gap-2 text-small font-medium text-accent-ink">
+          <TriangleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
           {t("status.lowConfidence")}
         </p>
-      )}
-      <p className="mt-1 text-sm text-[var(--civic-text-muted)]">
+      ) : null}
+      <p id={qualityId} className="text-caption text-muted">
         {t("fields.readQuality")}: {Math.round(confidence * 100)}%
       </p>
     </div>

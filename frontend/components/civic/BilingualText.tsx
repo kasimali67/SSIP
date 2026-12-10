@@ -1,8 +1,10 @@
 "use client";
 
 import type { ElementType } from "react";
-import { useLanguage } from "@/lib/LanguageContext";
+
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
+import { useLanguage } from "@/lib/LanguageContext";
+import { cn } from "@/lib/utils";
 
 type Props = {
   k: TranslationKey;
@@ -12,19 +14,19 @@ type Props = {
 };
 
 /**
- * Regional label first, English underneath. Many users read one script
- * better than the other, and CSC operators often work in English.
+ * Label in the chosen language, with a smaller English line under it when the
+ * page is in Hindi or Gujarati (many CSC operators work in English).
  */
-export function BilingualText({ k, as: Tag = "span", htmlFor, className = "" }: Props) {
+export function BilingualText({ k, as: Tag = "span", htmlFor, className }: Props) {
   const { lang, t, tEn } = useLanguage();
   return (
-    <Tag htmlFor={htmlFor} className={`flex flex-col ${className}`}>
-      <span className="text-lg font-semibold text-[var(--civic-text)]">{t(k)}</span>
-      {lang !== "en" && (
-        <span lang="en" className="text-sm text-[var(--civic-text-muted)]">
+    <Tag htmlFor={htmlFor} className={cn("flex flex-col", className)}>
+      <span className="text-body font-semibold text-ink">{t(k)}</span>
+      {lang !== "en" ? (
+        <span lang="en" className="text-caption text-muted">
           {tEn(k)}
         </span>
-      )}
+      ) : null}
     </Tag>
   );
 }
