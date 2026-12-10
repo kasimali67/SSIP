@@ -14,8 +14,20 @@ class RagQueryRequest(BaseModel):
     language: Language = Language.EN
 
 
+class SourceRef(BaseModel):
+    id: str
+    title: str
+    url: str = ""
+
+
 class RagQueryResponse(BaseModel):
     answer: str
     sources: list[str]
     language: Language
     translation_status: Literal["success", "skipped", "failed"]
+    # Which provider answered: "gemini", "groq", "openai_compatible", "saved_demo",
+    # or "none" when no official text matched (the LLM was not called).
+    provider: str = "unknown"
+    fallback_used: bool = False
+    found: bool = True
+    source_details: list[SourceRef] = Field(default_factory=list)

@@ -4,10 +4,11 @@ pydantic
 pydantic-settings
 sqlalchemy[asyncio]
 asyncpg
+aiosqlite
 pgvector
 alembic
 supabase
-python-jose[cryptography]
+numpy
 pre-commit
 opencv-python-headless
 google-cloud-vision

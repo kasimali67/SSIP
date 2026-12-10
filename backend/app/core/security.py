@@ -1,5 +1,6 @@
 """Auth adapter.
 
+Unset AUTH_MODE follows the profile: full with SUPABASE_URL -> supabase, else mock.
 AUTH_MODE=mock     -> fixed local user (blocked in production by config guard)
 AUTH_MODE=supabase -> verifies Supabase JWTs. Asymmetric signing keys are
                       verified via the project's JWKS endpoint; legacy HS256
@@ -59,7 +60,7 @@ def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> CurrentUser:
-    if settings.auth_mode is AuthMode.MOCK:
+    if settings.effective_auth_mode is AuthMode.MOCK:
         return CurrentUser(id=settings.mock_user_id, role="citizen", is_mock=True)
 
     if credentials is None or credentials.scheme.lower() != "bearer":

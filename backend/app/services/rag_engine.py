@@ -1,15 +1,23 @@
+"""Retrieval-augmented answers: multilingual embedding -> retriever -> LLM chain.
+
+The question is embedded as asked (Gujarati, Hindi or English): the embedding model is
+multilingual, so no translation is needed before retrieval. The retriever comes from the
+profile factory (local numpy index in demo, pgvector in full). The LLM answers only from
+the retrieved context; with no relevant chunk the LLM is not called at all.
+"""
+from __future__ import annotations
+
 from typing import Any
 
-from sqlalchemy import select
 from starlette.concurrency import run_in_threadpool
 
-from app.db import get_session_factory
-from app.models.document_chunk import DocumentChunk
+from app.core.config import get_settings
 from app.services.embeddings import get_embedding
-from app.services.llm_client import chat_text
+from app.services.llm import LLMResult
+from app.services.llm_client import chat_text_result
+from app.services.retrieval import RetrievedChunk, get_retriever
 
 DEFAULT_MATCH_COUNT = 5
-MAX_COSINE_DISTANCE = 0.6
 NO_INFO_MESSAGE = (
     "No information is available in the indexed checklists to answer this question."
 )
@@ -20,29 +28,35 @@ DEFAULT_SYSTEM_PROMPT = (
 )
 
 
+def max_cosine_distance() -> float:
+    return get_settings().rag_max_distance
+
+
 async def similarity_search(
     query_embedding: list[float],
     match_count: int = DEFAULT_MATCH_COUNT,
-) -> list[tuple[str, str, float]]:
-    distance = DocumentChunk.embedding.cosine_distance(query_embedding)
-    statement = (
-        select(
-            DocumentChunk.content,
-            DocumentChunk.source,
-            distance.label("distance"),
-        )
-        .order_by(distance)
-        .limit(match_count)
-    )
-    async with get_session_factory()() as session:
-        rows = (await session.execute(statement)).all()
-    return [(row.content, row.source, float(row.distance)) for row in rows]
+) -> list[RetrievedChunk]:
+    return await get_retriever().search(query_embedding, match_count)
 
 
-async def _call_llm(question: str, contexts: list[str], system_prompt: str) -> str:
+async def _call_llm(question: str, contexts: list[str], system_prompt: str) -> LLMResult:
     joined = "\n\n---\n\n".join(contexts)
     user = f"Context:\n{joined}\n\nQuestion: {question}"
-    return await chat_text(system_prompt, user)
+    return await chat_text_result(system_prompt, user)
+
+
+def _source_details(relevant: list[Any]) -> list[dict[str, str]]:
+    details: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for match in relevant:
+        source = str(match[1])
+        if source in seen:
+            continue
+        seen.add(source)
+        title = match[3] if len(match) > 3 and match[3] else source
+        url = match[4] if len(match) > 4 else ""
+        details.append({"id": source, "title": str(title), "url": str(url)})
+    return details
 
 
 async def answer_question(
@@ -50,21 +64,35 @@ async def answer_question(
     system_prompt: str | None = None,
 ) -> dict[str, Any]:
     embedding = await run_in_threadpool(get_embedding, question)
-    matches = await similarity_search(embedding)
-    relevant = [match for match in matches if match[2] <= MAX_COSINE_DISTANCE]
+    matches = await similarity_search(embedding, get_settings().rag_top_k)
+    limit = max_cosine_distance()
+    relevant = [match for match in matches if match[2] <= limit]
 
     if not relevant:
-        return {"answer": NO_INFO_MESSAGE, "sources": [], "chunks_used": 0}
+        return {
+            "answer": NO_INFO_MESSAGE,
+            "sources": [],
+            "source_details": [],
+            "chunks_used": 0,
+            "found": False,
+            "provider": "none",
+            "fallback_used": False,
+        }
 
-    answer = await _call_llm(
+    reply = await _call_llm(
         question,
         [match[0] for match in relevant],
         system_prompt or DEFAULT_SYSTEM_PROMPT,
     )
+    result = reply if isinstance(reply, LLMResult) else LLMResult(text=str(reply), provider="unknown")
 
-    sources: list[str] = []
-    for _, source, _ in relevant:
-        if source not in sources:
-            sources.append(source)
-
-    return {"answer": answer, "sources": sources, "chunks_used": len(relevant)}
+    details = _source_details(relevant)
+    return {
+        "answer": result.text,
+        "sources": [detail["id"] for detail in details],
+        "source_details": details,
+        "chunks_used": len(relevant),
+        "found": True,
+        "provider": result.provider,
+        "fallback_used": result.fallback_used,
+    }

@@ -111,16 +111,16 @@ class Settings(BaseSettings):
     db_ssl_required: bool = False
     db_transaction_pooler: bool = False  # True only for Supabase port 6543
 
-    # Auth
-    auth_mode: AuthMode = AuthMode.MOCK
+    # Auth. Unset: full profile with SUPABASE_URL -> supabase, otherwise mock.
+    auth_mode: AuthMode | None = None
     mock_user_id: str = "00000000-0000-4000-8000-000000000001"
     supabase_url: str = ""
     supabase_key: str = ""
     supabase_jwt_secret: str = ""  # legacy HS256 projects only
 
-    # OCR (ordered fallback chain)
-    ocr_provider_chain: list[str] = ["google_vision", "tesseract"]
-    ocr_timeout_seconds: float = 12.0
+    # OCR (ordered fallback chain). Unset: the profile default (see effective_ocr_chain).
+    ocr_provider_chain: list[str] | None = None
+    ocr_timeout_seconds: float = 20.0
     google_application_credentials: str = ""
     tesseract_cmd: str = ""
     tesseract_langs: str = "eng+hin+guj"
@@ -129,10 +129,25 @@ class Settings(BaseSettings):
     llm_primary: LLMProvider = LLMProvider.GEMINI
     llm_fallback: LLMProvider = LLMProvider.GROQ
     llm_timeout_seconds: float = 20.0
+    llm_retries: int = 1  # extra attempts per provider on transient errors
 
     # Gemini (native google-genai client)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
+    gemini_vision_model: str = ""  # empty -> GEMINI_MODEL
+
+    # Retrieval. Multilingual 384-d model (same dimension as the pgvector column).
+    embeddings_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    embeddings_cache_dir: str = "data/models"  # git-ignored; keeps the demo working offline
+    rag_top_k: int = 5
+    rag_max_distance: float = 0.75  # cosine distance; chunks further away are ignored
+    kb_dir: str = "data/kb"
+    checklists_dir: str = "data/checklists"
+    index_dir: str = "data/index"
+
+    # Saved demo outputs: used when every LLM provider fails (or there is no internet).
+    demo_cache_dir: str = "data/demo_cache"
+    demo_cache_record: bool = False  # true -> successful live answers are written to the cache
 
     # Groq (OpenAI-compatible; base URL from console.groq.com/docs/openai)
     groq_api_key: str = ""
@@ -150,7 +165,16 @@ class Settings(BaseSettings):
     sarvam_transliterate_url: str = "https://api.sarvam.ai/transliterate"
     sarvam_translate_model: str = "mayura:v1"
     sarvam_translate_mode: str = "formal"
-    rag_output_strategy: str = "translate"  # "translate" | "native"
+    # Speech (full profile). Models from docs.sarvam.ai, checked 2026-12-10.
+    sarvam_stt_url: str = "https://api.sarvam.ai/speech-to-text"
+    sarvam_stt_model: str = "saaras:v4"
+    sarvam_tts_url: str = "https://api.sarvam.ai/text-to-speech"
+    sarvam_tts_model: str = "bulbul:v3"
+    sarvam_tts_speaker: str = "shubh"
+    # "translate": answer in English, then Sarvam translates. "native": the LLM answers
+    # directly in the user's language (LLM-direct). Unset: demo -> native,
+    # full -> translate when a Sarvam key is set, otherwise native.
+    rag_output_strategy: str | None = None
 
     # DigiLocker
     digilocker_mode: DigiLockerMode = DigiLockerMode.SANDBOX
@@ -166,28 +190,62 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def _guard_environment(self) -> Settings:
         if self.app_env is AppEnv.PRODUCTION:
-            if self.auth_mode is AuthMode.MOCK:
+            if self.app_profile is AppProfile.DEMO:
+                raise ValueError("APP_PROFILE=demo is forbidden when APP_ENV=production")
+            if self.effective_auth_mode is AuthMode.MOCK:
                 raise ValueError("AUTH_MODE=mock is forbidden when APP_ENV=production")
             if self.digilocker_mode is DigiLockerMode.SANDBOX:
                 raise ValueError("DIGILOCKER_MODE=sandbox is forbidden when APP_ENV=production")
-            if "demo_fixture" in self.ocr_provider_chain:
+            if "demo_fixture" in self.effective_ocr_chain:
                 raise ValueError("The demo_fixture OCR provider is forbidden in production")
-            if self.app_profile is AppProfile.DEMO:
-                raise ValueError("APP_PROFILE=demo is forbidden when APP_ENV=production")
         if self.app_profile is AppProfile.FULL and not self.database_url:
             raise ValueError("DATABASE_URL is required when APP_PROFILE=full")
         if self.auth_mode is AuthMode.SUPABASE and not self.supabase_url:
             raise ValueError("SUPABASE_URL is required when AUTH_MODE=supabase")
-        if self.rag_output_strategy not in {"translate", "native"}:
+        if self.rag_output_strategy not in {None, "translate", "native"}:
             raise ValueError("RAG_OUTPUT_STRATEGY must be 'translate' or 'native'")
         return self
+
+    @property
+    def effective_auth_mode(self) -> AuthMode:
+        """Explicit AUTH_MODE wins; otherwise Supabase in the full profile once SUPABASE_URL is set."""
+        if self.auth_mode is not None:
+            return self.auth_mode
+        if self.app_profile is AppProfile.FULL and self.supabase_url:
+            return AuthMode.SUPABASE
+        return AuthMode.MOCK
+
+    @property
+    def effective_ocr_chain(self) -> list[str]:
+        """Explicit OCR_PROVIDER_CHAIN wins; otherwise the profile default from CLAUDE.md."""
+        if self.ocr_provider_chain is not None:
+            return list(self.ocr_provider_chain)
+        chain = ["gemini_vision", "tesseract"]
+        if self.app_profile is AppProfile.FULL:
+            chain.insert(0, "google_vision")
+        if self.app_env is not AppEnv.PRODUCTION:
+            chain.append("demo_fixture")
+        return chain
+
+    @property
+    def effective_rag_strategy(self) -> str:
+        """"translate" needs a Sarvam key; without one it falls back to LLM-direct ("native")."""
+        if not self.sarvam_api_key:
+            return "native"
+        if self.rag_output_strategy is not None:
+            return self.rag_output_strategy
+        return "translate" if self.app_profile is AppProfile.FULL else "native"
+
+    def backend_path(self, relative: str) -> Path:
+        path = Path(relative)
+        return path if path.is_absolute() else BACKEND_ROOT / path
 
     @property
     def shows_demo_data(self) -> bool:
         """True whenever any response could contain simulated data."""
         return (
             self.digilocker_mode is DigiLockerMode.SANDBOX
-            or "demo_fixture" in self.ocr_provider_chain
+            or "demo_fixture" in self.effective_ocr_chain
             or self.app_profile is AppProfile.DEMO
         )
 
@@ -210,13 +268,14 @@ class Settings(BaseSettings):
 
     @property
     def effective_database_url(self) -> str:
-        """URL the engine should use for the active profile (wired into app.db in Phase 2)."""
+        """URL the engine uses for the active profile."""
         if self.app_profile is AppProfile.FULL or self.database_url.startswith("sqlite"):
             return self.database_url
-        path = Path(self.sqlite_path)
-        if not path.is_absolute():
-            path = BACKEND_ROOT / path
-        return f"sqlite+aiosqlite:///{path.as_posix()}"
+        return f"sqlite+aiosqlite:///{self.backend_path(self.sqlite_path).as_posix()}"
+
+    @property
+    def uses_sqlite(self) -> bool:
+        return self.effective_database_url.startswith("sqlite")
 
 
 @lru_cache

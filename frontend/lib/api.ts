@@ -9,6 +9,10 @@ export interface OcrExtractResponse {
   name: OcrField;
   dob: OcrField;
   id_number: OcrField;
+  gender?: OcrField;
+  ocr_provider?: string;
+  extraction_method?: "llm" | "rules";
+  is_demo?: boolean;
   audit_logged?: boolean;
 }
 
@@ -17,9 +21,30 @@ export interface RagQueryRequest {
   language?: string;
 }
 
+export interface SourceRef {
+  id: string;
+  title: string;
+  url: string;
+}
+
+/** Which provider answered. "saved_demo" = replayed saved demo result; "none" = no official text matched. */
+export type AnswerProvider =
+  | "gemini"
+  | "groq"
+  | "openai_compatible"
+  | "saved_demo"
+  | "none"
+  | "unknown";
+
 export interface RagQueryResponse {
   answer: string;
   sources: string[];
+  language?: "en" | "hi" | "gu";
+  translation_status?: "success" | "skipped" | "failed";
+  provider?: AnswerProvider;
+  fallback_used?: boolean;
+  found?: boolean;
+  source_details?: SourceRef[];
 }
 
 interface ApiErrorBody {

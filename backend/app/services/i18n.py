@@ -1,20 +1,22 @@
 """Multilingual layer: translation, transliteration, and the RAG language policy.
 
-Why queries are translated *before* retrieval: the embedding model
-(BAAI/bge-small-en-v1.5) is English-only. A Gujarati or Hindi question embedded
-directly retrieves poorly, so the question is translated to English, retrieval
-runs in English, and only the answer is localized.
+Retrieval needs no query translation: the embedding model is multilingual
+(paraphrase-multilingual-MiniLM-L12-v2), so a Gujarati or Hindi question is embedded
+as asked. The question also goes to the LLM in the citizen's own words.
 
-RAG_OUTPUT_STRATEGY:
-  translate (default) -> generate in English, translate with Sarvam Mayura
-  native              -> instruct the LLM to answer directly in the target language
+Effective strategy (Settings.effective_rag_strategy):
+  native    -> "LLM-direct": the LLM answers directly in the user's language from the
+               English context (demo profile; full profile without a Sarvam key)
+  translate -> the LLM answers in English, Sarvam Mayura translates the answer (full
+               profile). If Sarvam fails, the LLM is asked again in native mode and the
+               answer is marked fallback_used.
 """
 from __future__ import annotations
 
 import logging
 import re
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Literal, Protocol
 
@@ -51,6 +53,8 @@ class Translator(Protocol):
 class PassthroughTranslator:
     """Used when no translation key is configured. Never raises."""
 
+    name = "llm_direct"
+
     async def translate(self, text: str, source: Language, target: Language) -> TranslationResult:
         return TranslationResult(text, "skipped" if source is target else "failed")
 
@@ -71,8 +75,15 @@ def _chunks(text: str) -> list[str]:
 
 
 class SarvamTranslator:
-    def __init__(self, settings: Settings) -> None:
+    """Sarvam Mayura (docs.sarvam.ai/api-reference-docs/text/translate, checked 2026-12-10):
+    POST /translate, header api-subscription-key, max 1000 input characters for mayura:v1
+    (we send chunks of at most 900)."""
+
+    name = "sarvam"
+
+    def __init__(self, settings: Settings, transport: httpx.AsyncBaseTransport | None = None) -> None:
         self._settings = settings
+        self._transport = transport
 
     async def _translate_chunk(self, client: httpx.AsyncClient, chunk: str, source: Language, target: Language) -> str:
         payload: dict[str, Any] = {
@@ -101,8 +112,8 @@ class SarvamTranslator:
         if source is target or not text.strip():
             return TranslationResult(text, "skipped")
         try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                parts = [await self._translate_chunk(client, chunk, source, target) for chunk in _chunks(text)]
+            async with httpx.AsyncClient(timeout=15.0, transport=self._transport) as client:
+                parts =[await self._translate_chunk(client, chunk, source, target) for chunk in _chunks(text)]
         except RuntimeError as exc:
             logger.warning("translation_failed", extra={"reason": type(exc.__cause__).__name__})
             return TranslationResult(text, "failed")
@@ -157,12 +168,20 @@ def rag_system_prompt(language: Language, strategy: str) -> str:
     return (
         "You help citizens in Gujarat understand government services. Answer only from the "
         "provided context. If the context does not contain the answer, say so plainly. "
+        "The question may be written in Gujarati, Hindi or English. "
         "Use short sentences and everyday words a first-time applicant understands. "
         "List required documents as a numbered list. "
         f"Write the answer in {_LANGUAGE_NAMES[output_language]}. "
         "Keep official document names in English inside brackets, e.g. (Ration Card)."
     )
 
+
+# Shown when no official text matched; the LLM is not called. TODO native review (hi, gu)
+NOT_FOUND_MESSAGES: dict[Language, str] = {
+    Language.EN: "I could not find this in the official rules I have. Please check with the office.",
+    Language.HI: "मुझे यह जानकारी मेरे पास के आधिकारिक नियमों में नहीं मिली। कृपया कार्यालय से पुष्टि करें।",
+    Language.GU: "મને આ માહિતી મારી પાસેના સત્તાવાર નિયમોમાં મળી નથી. કૃપા કરીને કચેરીમાં પૂછો.",
+}
 
 AnswerFn = Callable[[str, str], Awaitable[dict[str, Any]]]
 
@@ -173,6 +192,27 @@ class LocalizedAnswer:
     sources: list[str]
     language: Language
     translation_status: TranslationStatus
+    provider: str = "unknown"
+    fallback_used: bool = False
+    found: bool = True
+    source_details: tuple[dict[str, str], ...] = field(default_factory=tuple)
+    translator: str = "llm_direct"
+
+
+def _localized(result: dict[str, Any], language: Language, answer: str, status: TranslationStatus,
+               *, fallback_used: bool = False, translator: str = "llm_direct") -> LocalizedAnswer:
+    found = bool(result.get("found", True))
+    return LocalizedAnswer(
+        answer=answer if found else NOT_FOUND_MESSAGES[language],
+        sources=list(result.get("sources", [])),
+        language=language,
+        translation_status=status,
+        provider=str(result.get("provider", "unknown")),
+        fallback_used=bool(result.get("fallback_used", False)) or fallback_used,
+        found=found,
+        source_details=tuple(result.get("source_details", ())),
+        translator=translator,
+    )
 
 
 async def answer_in_language(
@@ -183,16 +223,24 @@ async def answer_in_language(
     answer_fn: AnswerFn,
     strategy: str,
 ) -> LocalizedAnswer:
-    """answer_fn(question_in_english, system_prompt) -> {"answer": str, "sources": list[str]}."""
-    query = await translator.translate(question, language, Language.EN)
-    english_question = query.text  # on failure, the original question is still attempted
-    result = await answer_fn(english_question, rag_system_prompt(language, strategy))
-    answer, sources = str(result["answer"]), list(result.get("sources", []))
+    """answer_fn(question, system_prompt) -> {"answer", "sources", "found", "provider", ...}.
 
-    if language is Language.EN:
-        return LocalizedAnswer(answer, sources, language, "skipped")
-    if strategy == "native":
-        status: TranslationStatus = "failed" if query.status == "failed" else "success"
-        return LocalizedAnswer(answer, sources, language, status)
-    localized = await translator.translate(answer, Language.EN, language)
-    return LocalizedAnswer(localized.text, sources, language, localized.status)
+    The question is passed as asked (multilingual retrieval). LLMUnavailable from
+    answer_fn propagates; the route then tries the saved demo outputs.
+    """
+    if language is Language.EN or strategy == "native":
+        result = await answer_fn(question, rag_system_prompt(language, "native"))
+        status: TranslationStatus = "skipped" if language is Language.EN else "success"
+        return _localized(result, language, str(result["answer"]), status)
+
+    # strategy == "translate": English answer, then machine translation.
+    result = await answer_fn(question, rag_system_prompt(language, "translate"))
+    if not result.get("found", True):
+        return _localized(result, language, "", "skipped")
+    localized = await translator.translate(str(result["answer"]), Language.EN, language)
+    if localized.status == "success":
+        return _localized(result, language, localized.text, "success", translator=getattr(translator, "name", "sarvam"))
+    # Translation failed: LLM-direct fallback (one more LLM call, answer in the target language).
+    logger.warning("translation_failed_llm_direct_fallback")
+    native = await answer_fn(question, rag_system_prompt(language, "native"))
+    return _localized(native, language, str(native["answer"]), "success", fallback_used=True)

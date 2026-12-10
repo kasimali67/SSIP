@@ -1,5 +1,4 @@
-from sqlalchemy import Column, Table
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Column, Table, Uuid
 
 from app.models.base import Base
 
@@ -9,7 +8,7 @@ from app.models.base import Base
 auth_users = Table(
     "users",
     Base.metadata,
-    Column("id", UUID(as_uuid=True), primary_key=True),
+    Column("id", Uuid(as_uuid=True), primary_key=True),
     schema="auth",
     info={"skip_autogenerate": True},
 )

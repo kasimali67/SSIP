@@ -186,6 +186,15 @@ def _extract_with_rules(lines: list[OcrLine]) -> tuple[ExtractedField, Extracted
     return name, dob, gender
 
 
+def _prefilled(ocr: OcrText) -> _LlmExtraction | None:
+    if not ocr.prefilled:
+        return None
+    try:
+        return _LlmExtraction.model_validate(ocr.prefilled)
+    except ValidationError:
+        return None
+
+
 async def structure_document(ocr: OcrText, *, use_llm: bool = True) -> StructuredDocument:
     lines = ocr.lines
     id_hit = _find_id(lines)
@@ -196,7 +205,16 @@ async def structure_document(ocr: OcrText, *, use_llm: bool = True) -> Structure
     )
 
     method: ExtractionMethod = "rules"
-    if use_llm:
+    prefilled = _prefilled(ocr)
+    if prefilled is not None:
+        # The vision provider already structured the fields; ground them like LLM output.
+        name, dob, gender = (
+            _field_from_llm(prefilled.name, lines, "name"),
+            _field_from_llm(prefilled.dob, lines, "dob"),
+            _field_from_llm(prefilled.gender, lines, "gender"),
+        )
+        method = "llm"
+    elif use_llm:
         try:
             name, dob, gender = await _extract_with_llm(lines)
             method = "llm"

@@ -1,7 +1,9 @@
 """Pluggable OCR providers with an ordered fallback chain.
 
-OCR_PROVIDER_CHAIN=["google_vision","tesseract"]               normal
-OCR_PROVIDER_CHAIN=["google_vision","tesseract","demo_fixture"] offline pitch
+Profile defaults (Settings.effective_ocr_chain; OCR_PROVIDER_CHAIN overrides):
+  demo: gemini_vision -> tesseract -> demo_fixture
+  full: google_vision -> gemini_vision -> tesseract -> demo_fixture
+(demo_fixture is never in the chain when APP_ENV=production.)
 
 Every provider receives already-preprocessed PNG bytes (from the existing
 OpenCV step) and returns lines with 0.00-1.00 confidence. Nothing touches
@@ -13,7 +15,7 @@ import asyncio
 import logging
 from dataclasses import dataclass, field
 from functools import lru_cache
-from typing import Protocol
+from typing import Any, Protocol
 
 from app.core.config import get_settings
 
@@ -31,6 +33,10 @@ class OcrText:
     lines: list[OcrLine] = field(default_factory=list)
     provider: str = ""
     is_demo: bool = False
+    # Providers that already structure the document (Gemini vision) put
+    # {"name"|"dob"|"gender": {"value": str|None, "line": int|None}} here; the
+    # structuring step then grounds them against `lines` instead of calling the LLM again.
+    prefilled: dict[str, dict[str, Any]] | None = None
 
 
 class OcrUnavailable(RuntimeError):
@@ -120,6 +126,70 @@ class TesseractProvider:
         return OcrText(lines=lines, provider=self.name)
 
 
+_GEMINI_OCR_PROMPT = (
+    "You read photos of Indian identity documents and certificates (English, Hindi, Gujarati). "
+    "Return ONLY a JSON object: "
+    '{"lines": [{"text": string, "clear": boolean}], '
+    '"name": {"value": string or null, "line": integer or null}, '
+    '"dob": {"value": string or null, "line": integer or null}, '
+    '"gender": {"value": string or null, "line": integer or null}}. '
+    "lines: every printed text line, top to bottom, exactly as printed in its own script; "
+    "clear=false when the line is blurred, cut off or partly guessed. "
+    "line: the 0-based index in lines the value was read from. "
+    "name: the document holder's full name (not a father's/husband's name, not the authority). "
+    "dob: YYYY-MM-DD, or YYYY if only the year is printed. gender: M, F or T. "
+    "Use null when a field is not printed. Never guess or invent text."
+)
+# Gemini gives no per-line confidence. These are fixed priors, not calibrated scores:
+# a clear line counts as readable, an unclear line falls below the review threshold (0.75).
+GEMINI_CLEAR_LINE_CONFIDENCE = 0.9
+GEMINI_UNCLEAR_LINE_CONFIDENCE = 0.6
+
+
+class GeminiVisionProvider:
+    """Gemini vision: transcribes the lines and structures name/dob/gender in one call.
+
+    The full ID number is in the image (as with any cloud OCR) and in the returned lines;
+    it is masked locally to the last 4 digits by the structuring step and never logged.
+    """
+
+    name = "gemini_vision"
+
+    def __init__(self, chain: Any | None = None) -> None:
+        from app.services.llm import build_vision_chain
+
+        self._chain = chain or build_vision_chain(get_settings())
+        if self._chain.active_provider == "none":
+            raise OcrUnavailable("gemini_not_configured")  # skipped by _build_chain
+
+    async def extract(self, image_png: bytes) -> OcrText:
+        from app.services.llm import ImageInput, LLMUnavailable
+
+        try:
+            data, _ = await self._chain.generate_json(
+                system=_GEMINI_OCR_PROMPT,
+                user="Read this document and return the JSON object.",
+                image=ImageInput(data=image_png, mime_type="image/png"),
+            )
+        except LLMUnavailable as exc:
+            raise OcrUnavailable("gemini_vision_failed") from exc
+        raw_lines = data.get("lines")
+        if not isinstance(raw_lines, list):
+            raise OcrUnavailable("gemini_vision_bad_json")
+        lines: list[OcrLine] = []
+        for item in raw_lines:
+            if isinstance(item, dict) and str(item.get("text", "")).strip():
+                clear = item.get("clear", True) is not False
+                lines.append(
+                    OcrLine(
+                        text=str(item["text"]).strip(),
+                        confidence=GEMINI_CLEAR_LINE_CONFIDENCE if clear else GEMINI_UNCLEAR_LINE_CONFIDENCE,
+                    )
+                )
+        prefilled = {key: data[key] for key in ("name", "dob", "gender") if isinstance(data.get(key), dict)}
+        return OcrText(lines=lines, provider=self.name, prefilled=prefilled or None)
+
+
 # Synthetic sample only. The ID uses a leading 0, which real Aadhaar numbers never have.
 _DEMO_LINES = [
     OcrLine("GOVERNMENT OF INDIA", 0.97),
@@ -141,6 +211,7 @@ class DemoFixtureProvider:
 
 _REGISTRY: dict[str, type] = {
     GoogleVisionProvider.name: GoogleVisionProvider,
+    GeminiVisionProvider.name: GeminiVisionProvider,
     TesseractProvider.name: TesseractProvider,
     DemoFixtureProvider.name: DemoFixtureProvider,
 }
@@ -162,9 +233,14 @@ def _build_chain(names: tuple[str, ...]) -> tuple[OcrProvider, ...]:
     return tuple(providers)
 
 
+def active_ocr_providers() -> list[str]:
+    """Providers of the configured chain that could actually start (for /health)."""
+    return [provider.name for provider in _build_chain(tuple(get_settings().effective_ocr_chain))]
+
+
 async def run_ocr(image_png: bytes) -> OcrText:
     settings = get_settings()
-    for provider in _build_chain(tuple(settings.ocr_provider_chain)):
+    for provider in _build_chain(tuple(settings.effective_ocr_chain)):
         try:
             result = await asyncio.wait_for(provider.extract(image_png), timeout=settings.ocr_timeout_seconds)
         except Exception as exc:  # noqa: BLE001 - fall through to the next provider
