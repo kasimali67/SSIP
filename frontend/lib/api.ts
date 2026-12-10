@@ -159,6 +159,47 @@ export async function queryRag(
   });
 }
 
+export type ImageQualityIssue = "blurry" | "too_dark" | "too_bright";
+
+export interface ImageQualityResponse {
+  ok: boolean;
+  blur_score: number;
+  brightness: number;
+  issues: ImageQualityIssue[];
+}
+
+/** Is the photo sharp and bright enough to read? (OpenCV on the backend; nothing is stored.) */
+export async function checkImageQuality(file: Blob): Promise<ImageQualityResponse> {
+  const formData = new FormData();
+  formData.append("file", file, "photo.jpg");
+  return request<ImageQualityResponse>("/api/image/quality", { method: "POST", body: formData });
+}
+
+export interface TextToSpeechResponse {
+  audio_base64: string;
+  mime_type: string;
+  provider: string;
+}
+
+/** Sarvam text-to-speech (full profile + sarvam_voice). 503 "use_browser_speech" means: use the browser. */
+export async function textToSpeech(text: string, language: string): Promise<TextToSpeechResponse> {
+  return request<TextToSpeechResponse>("/api/speech/tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: text.slice(0, 2500), language }),
+  });
+}
+
+/** The SPECIMEN demo card bundled with the app (public/demo/), as a File for the real reading flow. */
+export async function loadSampleDocument(): Promise<File> {
+  const response = await fetch("/demo/specimen-card.png");
+  if (!response.ok) {
+    throw new ApiError(response.status, "The sample document could not be loaded.");
+  }
+  const blob = await response.blob();
+  return new File([blob], "specimen-card.png", { type: "image/png" });
+}
+
 export interface DemoPortalPayload {
   fullName: string;
   dob: string;

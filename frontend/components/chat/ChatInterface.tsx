@@ -10,15 +10,30 @@ import {
   type ChangeEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { BookOpenCheck, CircleCheck, FileText, FlaskConical, Mic, MicOff, Paperclip, SendHorizontal, ShieldCheck, TriangleAlert } from "lucide-react";
+import {
+  CircleCheck,
+  FlaskConical,
+  IdCard,
+  Mic,
+  MicOff,
+  Paperclip,
+  RotateCcw,
+  ScanLine,
+  SendHorizontal,
+  ShieldCheck,
+  TriangleAlert,
+} from "lucide-react";
 
+import { AnswerCard, toAnswerData, type AnswerData } from "@/components/answer/AnswerCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { queryRag } from "@/lib/api";
-import { LOCALE_TAGS, type TranslationKey } from "@/lib/i18n/dictionaries";
+import { Skeleton } from "@/components/ui/skeleton";
+import { extractOcr, loadSampleDocument, queryRag, type OcrExtractResponse } from "@/lib/api";
+import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
-import { createSpeechRecognition, type SpeechRecognitionInstance } from "@/lib/speech";
+import { useVoiceInput } from "@/lib/useVoiceInput";
 import { cn } from "@/lib/utils";
+import { savePendingFields } from "@/lib/verificationStore";
 
 export type OcrFields = {
   name: string;
@@ -26,11 +41,15 @@ export type OcrFields = {
   idNumber: string;
 };
 
+/** Fields the person confirmed in the chat (ID number already masked to the last 4 digits). */
+export type ConfirmedDocument = { name: string; dob: string };
+
 export type BotContent =
   | { type: "welcome" }
-  | { type: "text"; text: string; sources?: string[]; lang?: string }
+  | { type: "answer"; answer: AnswerData }
   | { type: "notice"; key: TranslationKey }
-  | { type: "ocrResult" }
+  | { type: "ocrResult"; result: OcrExtractResponse }
+  | { type: "ocrError" }
   | { type: "digilocker" }
   | { type: "receipt"; urn: string };
 
@@ -41,20 +60,6 @@ export type ChatMessage =
 export type ChatHandle = {
   reset: () => void;
   quickPrompt: (text: string) => void;
-};
-
-// TODO(Phase 3): replace this sample with the real result of POST /api/ocr/extract.
-// Obvious specimen data only; it is labelled "Sample details (demo)" on screen.
-const SAMPLE_OCR: OcrFields = {
-  name: "SPECIMEN PATEL",
-  dob: "01/01/1990",
-  idNumber: "XXXX-XXXX-4321",
-};
-
-const SAMPLE_CONFIDENCES: Record<keyof OcrFields, number> = {
-  name: 0.93,
-  dob: 0.71,
-  idNumber: 0.96,
 };
 
 const FIELD_LABELS: Record<keyof OcrFields, TranslationKey> = {
@@ -75,20 +80,44 @@ function id(): string {
 
 const initialMessages = (): ChatMessage[] => [{ id: id(), role: "bot", content: { type: "welcome" } }];
 
-function SampleResultCard({ onConfirm }: { onConfirm: () => void }) {
+/** The fields read from the photo by POST /api/ocr/extract. Every value stays editable. */
+function OcrResultCard({
+  result,
+  onConfirm,
+}: {
+  result: OcrExtractResponse;
+  onConfirm: (fields: OcrFields, confidences: Record<keyof OcrFields, number>) => void;
+}) {
   const { t } = useLanguage();
-  const [fields, setFields] = useState<OcrFields>(SAMPLE_OCR);
+  const [fields, setFields] = useState<OcrFields>({
+    name: result.name.value ?? "",
+    dob: result.dob.value ?? "",
+    idNumber: result.id_number.value ?? "",
+  });
+  const [confirmed, setConfirmed] = useState(false);
+  const confidences: Record<keyof OcrFields, number> = {
+    name: result.name.confidence,
+    dob: result.dob.confidence,
+    idNumber: result.id_number.confidence,
+  };
 
   return (
     <div className={cn(BOT_CARD, "flex w-full flex-col gap-3")}>
-      <p className="flex items-center gap-2 text-small font-semibold text-accent-ink">
-        <FlaskConical aria-hidden className="size-5 shrink-0" />
-        {t("chat.sample.title")}
-      </p>
+      {result.is_demo ? (
+        <p className="flex items-start gap-2 rounded-btn border border-accent-line bg-accent-soft px-3 py-2 text-small font-semibold text-accent-ink">
+          <FlaskConical aria-hidden className="mt-0.5 size-5 shrink-0" />
+          {t("ocr.demoResult")}
+        </p>
+      ) : (
+        <p className="flex items-center gap-2 text-small font-semibold text-primary">
+          <ScanLine aria-hidden className="size-5 shrink-0" />
+          {t("chat.result.title")}
+        </p>
+      )}
       {(Object.keys(fields) as Array<keyof OcrFields>).map((key) => {
-        const confidence = SAMPLE_CONFIDENCES[key];
+        const confidence = confidences[key];
         const low = confidence < LOW_CONFIDENCE;
-        const inputId = `sample-${key}`;
+        const inputId = `chat-ocr-${key}`;
         return (
           <div key={key} className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
@@ -102,12 +131,14 @@ function SampleResultCard({ onConfirm }: { onConfirm: () => void }) {
                 )}
               >
                 {low ? <TriangleAlert aria-hidden className="size-4" /> : null}
+                <span className="sr-only">{t("fields.readQuality")}: </span>
                 {Math.round(confidence * 100)}%
               </span>
             </div>
             <Input
               id={inputId}
               value={fields[key]}
+              disabled={confirmed}
               inputMode={key === "idNumber" ? "numeric" : "text"}
               aria-invalid={low || undefined}
               onChange={(event) => setFields((current) => ({ ...current, [key]: event.target.value }))}
@@ -117,7 +148,15 @@ function SampleResultCard({ onConfirm }: { onConfirm: () => void }) {
           </div>
         );
       })}
-      <Button block size="sm" onClick={onConfirm}>
+      <Button
+        block
+        size="sm"
+        disabled={confirmed}
+        onClick={() => {
+          setConfirmed(true);
+          onConfirm(fields, confidences);
+        }}
+      >
         {t("chat.confirm")}
       </Button>
     </div>
@@ -192,17 +231,22 @@ function SavedCard({ urn }: { urn: string }) {
   );
 }
 
+type ChatInterfaceProps = {
+  /** Called when the person confirms the details read from their document. */
+  onDocumentConfirmed?: (document: ConfirmedDocument) => void;
+};
+
 /** Service-page assistant. Fills the height of its container. */
-export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_props, ref) {
+export const ChatInterface = forwardRef<ChatHandle, ChatInterfaceProps>(function ChatInterface({ onDocumentConfirmed }, ref) {
   const { t, lang } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
-  const [listening, setListening] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState<"answer" | "document" | null>(null);
   const [error, setError] = useState<TranslationKey | null>(null);
+  const voice = useVoiceInput(lang, (text) => setInput((current) => (current ? `${current} ${text}` : text)));
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const lastFileRef = useRef<File | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const appendUser = useCallback((text: string) => {
@@ -215,19 +259,47 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
 
   const ask = useCallback(
     async (question: string) => {
-      setLoading(true);
+      setLoading("answer");
       setError(null);
       try {
         const response = await queryRag(question, lang);
-        appendBot({ type: "text", text: response.answer, sources: response.sources, lang });
+        appendBot({ type: "answer", answer: toAnswerData(response, lang) });
       } catch {
         setError("ask.error");
       } finally {
-        setLoading(false);
+        setLoading(null);
       }
     },
     [appendBot, lang],
   );
+
+  /** Sends the photo to the real reading endpoint (POST /api/ocr/extract). */
+  const readDocument = useCallback(
+    async (file: File) => {
+      lastFileRef.current = file;
+      setLoading("document");
+      setError(null);
+      try {
+        const result = await extractOcr(file);
+        appendBot({ type: "ocrResult", result });
+      } catch {
+        appendBot({ type: "ocrError" });
+      } finally {
+        setLoading(null);
+      }
+    },
+    [appendBot],
+  );
+
+  async function trySample() {
+    if (loading) return;
+    appendUser(t("chat.trySample"));
+    try {
+      await readDocument(await loadSampleDocument());
+    } catch {
+      appendBot({ type: "ocrError" });
+    }
+  }
 
   useImperativeHandle(
     ref,
@@ -250,8 +322,6 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
     if (panel) panel.scrollTop = panel.scrollHeight;
   }, [messages, loading]);
 
-  useEffect(() => () => recognitionRef.current?.stop(), []);
-
   function handleSend() {
     const trimmed = input.trim();
     if (!trimmed || loading) return;
@@ -262,36 +332,23 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const chosen = event.target.files?.item(0);
-    if (chosen) {
-      appendUser(t("chat.attached", { name: chosen.name }));
-      appendBot({ type: "ocrResult" });
-    }
     event.target.value = "";
+    if (!chosen || loading) return;
+    appendUser(t("chat.attached", { name: chosen.name }));
+    void readDocument(chosen);
   }
 
-  function toggleMic() {
-    if (listening) {
-      recognitionRef.current?.stop();
-      setListening(false);
-      return;
+  function handleConfirm(fields: OcrFields, confidences: Record<keyof OcrFields, number>) {
+    savePendingFields({
+      name: { value: fields.name, confidence: confidences.name },
+      dob: { value: fields.dob, confidence: confidences.dob },
+      id_last4: { value: fields.idNumber, confidence: confidences.idNumber },
+    });
+    if (onDocumentConfirmed) {
+      onDocumentConfirmed({ name: fields.name, dob: fields.dob });
+      appendBot({ type: "notice", key: "chat.filled" });
     }
-    const recognition = createSpeechRecognition();
-    if (!recognition) {
-      setError("ask.micUnsupported");
-      return;
-    }
-    recognition.lang = LOCALE_TAGS[lang];
-    recognition.interimResults = false;
-    recognition.continuous = false;
-    recognition.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? "";
-      if (transcript) setInput((current) => (current ? `${current} ${transcript}` : transcript));
-    };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
-    recognitionRef.current = recognition;
-    recognition.start();
-    setListening(true);
+    appendBot({ type: "digilocker" });
   }
 
   return (
@@ -308,47 +365,56 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
             );
           }
           const { content } = message;
-          if (content.type === "welcome" || content.type === "notice") {
+          if (content.type === "welcome") {
             return (
-              <div key={message.id} className="flex">
-                <p className={cn(BOT_CARD, "text-body text-ink")}>{t(content.type === "welcome" ? "chat.welcome" : content.key)}</p>
+              <div key={message.id} className="flex flex-col items-start gap-2">
+                <p className={cn(BOT_CARD, "text-body text-ink")}>{t("chat.welcome")}</p>
+                <div className="flex max-w-[92%] flex-col items-start gap-1">
+                  <Button size="sm" variant="secondary" onClick={() => void trySample()} disabled={loading !== null}>
+                    <IdCard aria-hidden />
+                    {t("chat.trySample")}
+                  </Button>
+                  <p className="px-1 text-caption text-muted">{t("chat.sampleNote")}</p>
+                </div>
               </div>
             );
           }
-          if (content.type === "text") {
+          if (content.type === "notice") {
             return (
               <div key={message.id} className="flex">
-                <div className={BOT_CARD}>
-                  <p className="flex items-center gap-2 text-small font-bold text-primary">
-                    <BookOpenCheck aria-hidden className="size-5" />
-                    {t("ask.answerLabel")}
-                  </p>
-                  <p lang={content.lang} className="mt-1.5 whitespace-pre-wrap text-body text-ink">
-                    {content.text}
-                  </p>
-                  {content.sources && content.sources.length > 0 ? (
-                    <ul className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3" aria-label={t("ask.sources")}>
-                      {content.sources.map((source, index) => (
-                        <li
-                          key={`${source}-${index}`}
-                          lang="en"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3 text-caption font-semibold text-primary"
-                        >
-                          <b className="font-extrabold">{index + 1}</b>
-                          <FileText aria-hidden className="size-4" />
-                          {source}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+                <p className={cn(BOT_CARD, "text-body text-ink")}>{t(content.key)}</p>
+              </div>
+            );
+          }
+          if (content.type === "answer") {
+            return (
+              <div key={message.id} className="flex">
+                <AnswerCard answer={content.answer} compact />
               </div>
             );
           }
           if (content.type === "ocrResult") {
             return (
               <div key={message.id} className="flex">
-                <SampleResultCard onConfirm={() => appendBot({ type: "digilocker" })} />
+                <OcrResultCard result={content.result} onConfirm={handleConfirm} />
+              </div>
+            );
+          }
+          if (content.type === "ocrError") {
+            return (
+              <div key={message.id} className="flex">
+                <div role="alert" className={cn(BOT_CARD, "flex flex-col items-start gap-3 border-danger/30")}>
+                  <p className="flex items-start gap-2 text-body text-ink">
+                    <TriangleAlert aria-hidden className="mt-1 size-5 shrink-0 text-danger" />
+                    {t("upload.error")}
+                  </p>
+                  {lastFileRef.current ? (
+                    <Button size="sm" variant="secondary" disabled={loading !== null} onClick={() => lastFileRef.current && void readDocument(lastFileRef.current)}>
+                      <RotateCcw aria-hidden />
+                      {t("actions.tryAgain")}
+                    </Button>
+                  ) : null}
+                </div>
               </div>
             );
           }
@@ -373,9 +439,11 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
 
         {loading ? (
           <div className="flex">
-            <p role="status" className={cn(BOT_CARD, "text-small font-semibold text-primary")}>
-              {t("ask.thinking")}
-            </p>
+            <div role="status" aria-busy="true" className={cn(BOT_CARD, "flex w-full flex-col gap-2.5")}>
+              <span className="text-small font-semibold text-primary">{t(loading === "document" ? "upload.reading" : "ask.thinking")}</span>
+              <Skeleton className="h-4 w-full rounded-full" />
+              <Skeleton className="h-4 w-2/3 rounded-full" />
+            </div>
           </div>
         ) : null}
       </div>
@@ -385,12 +453,17 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
           {t(error)}
         </p>
       ) : null}
+      {voice.listening ? (
+        <p role="status" className="mx-4 mb-2 text-caption font-semibold text-primary">
+          {t("ask.listening")}
+        </p>
+      ) : null}
 
       <div className="flex items-center gap-1.5 border-t border-line bg-surface p-2">
-        <Button variant="ghost" size="icon" aria-label={t("chat.attach")} onClick={() => fileInputRef.current?.click()}>
+        <Button variant="ghost" size="icon" aria-label={t("chat.attach")} disabled={loading !== null} onClick={() => fileInputRef.current?.click()}>
           <Paperclip aria-hidden />
         </Button>
-        <input ref={fileInputRef} type="file" accept="image/*,.pdf" className="hidden" onChange={handleFileChange} />
+        <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
         <label htmlFor="service-chat-input" className="sr-only">
           {t("ask.inputLabel")}
         </label>
@@ -405,28 +478,31 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_prop
           autoComplete="off"
           className="min-h-12 min-w-0 flex-1 rounded-full border border-line-strong bg-bg px-4 text-body text-ink placeholder:text-muted focus-visible:border-primary"
         />
-        <button
-          type="button"
-          onClick={toggleMic}
-          aria-pressed={listening}
-          aria-label={listening ? t("ask.micStop") : t("ask.mic")}
-          className={cn(
-            "grid size-12 shrink-0 place-items-center rounded-full border transition-colors",
-            listening ? "border-danger bg-danger-soft text-danger" : "border-primary-line bg-primary-soft text-primary",
-          )}
-        >
-          {listening ? <MicOff aria-hidden className="size-5" /> : <Mic aria-hidden className="size-5" />}
-        </button>
+        {voice.supported ? (
+          <button
+            type="button"
+            onClick={voice.toggle}
+            aria-pressed={voice.listening}
+            aria-label={voice.listening ? t("ask.micStop") : t("ask.mic")}
+            className={cn(
+              "grid size-12 shrink-0 place-items-center rounded-full border transition-colors",
+              voice.listening ? "border-danger bg-danger-soft text-danger" : "border-primary-line bg-primary-soft text-primary",
+            )}
+          >
+            {voice.listening ? <MicOff aria-hidden className="size-5" /> : <Mic aria-hidden className="size-5" />}
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={handleSend}
-          disabled={loading || input.trim().length === 0}
+          disabled={loading !== null || input.trim().length === 0}
           aria-label={t("ask.send")}
           className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-white transition-colors hover:bg-primary-hover disabled:opacity-50"
         >
           <SendHorizontal aria-hidden className="size-5" />
         </button>
       </div>
+      {!voice.supported ? <p className="border-t border-line bg-surface px-4 py-2 text-caption text-muted">{t("ask.micUnsupported")}</p> : null}
     </div>
   );
 });

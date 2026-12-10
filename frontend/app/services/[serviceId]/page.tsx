@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Camera, FileCheck2, MessageCircle, PencilLine, SearchX } from "lucide-react";
+import { ArrowRight, Camera, FileCheck2, ListChecks, MessageCircle, PencilLine, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -127,14 +127,24 @@ export default function ServiceDetailsPage() {
               </div>
             </div>
             {fromDocument.map((field) => renderField(field, t("service.fromDocument.placeholder")))}
-            {features.camera_upload ? (
-              <Button asChild variant="soft" size="sm" className="self-start">
-                <Link href="/upload">
-                  <Camera aria-hidden />
-                  {t("actions.uploadDocument")}
-                </Link>
-              </Button>
-            ) : null}
+            <div className="flex flex-wrap gap-2">
+              {features.camera_upload ? (
+                <Button asChild variant="soft" size="sm">
+                  <Link href="/upload">
+                    <Camera aria-hidden />
+                    {t("actions.uploadDocument")}
+                  </Link>
+                </Button>
+              ) : null}
+              {features.checklist ? (
+                <Button asChild variant="secondary" size="sm">
+                  <Link href={`/checklist/${service.id}`}>
+                    <ListChecks aria-hidden />
+                    {t("checklist.open")}
+                  </Link>
+                </Button>
+              ) : null}
+            </div>
           </Card>
 
           <Card className="enter flex flex-col gap-5 p-4 md:p-6" style={{ "--i": 1 } as CSSProperties}>
@@ -168,8 +178,20 @@ export default function ServiceDetailsPage() {
                   <p className="text-caption text-muted">{t("service.assistant.sub")}</p>
                 </div>
               </div>
-              <div className="h-[480px]">
-                <ChatInterface />
+              <div className="h-[520px]">
+                <ChatInterface
+                  onDocumentConfirmed={(document) =>
+                    setFields((current) => {
+                      const next = { ...current };
+                      for (const [fieldKey, documentKey] of Object.entries(FROM_UPLOAD)) {
+                        if (service.fields.some((field) => field.key === fieldKey) && document[documentKey]) {
+                          next[fieldKey] = document[documentKey];
+                        }
+                      }
+                      return next;
+                    })
+                  }
+                />
               </div>
             </Card>
           </aside>

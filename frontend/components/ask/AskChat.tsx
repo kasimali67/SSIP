@@ -1,30 +1,30 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpenCheck, FileText, Mic, MicOff, SendHorizontal, Sparkles } from "lucide-react";
+import { Mic, MicOff, SendHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { AnswerCard, toAnswerData, type AnswerData } from "@/components/answer/AnswerCard";
 import { Chip } from "@/components/common/Chip";
 import { IconTile } from "@/components/common/IconTile";
 import { ErrorState } from "@/components/common/States";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { queryRag } from "@/lib/api";
-import { LOCALE_TAGS, type TranslationKey } from "@/lib/i18n/dictionaries";
+import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
 import { fadeUp } from "@/lib/motion";
-import { createSpeechRecognition, type SpeechRecognitionInstance } from "@/lib/speech";
+import { useVoiceInput } from "@/lib/useVoiceInput";
 import { cn } from "@/lib/utils";
 
-type Message =
-  | { id: string; role: "user"; text: string }
-  | { id: string; role: "answer"; text: string; sources: string[]; lang: string };
+type Message = { id: string; role: "user"; text: string } | { id: string; role: "answer"; answer: AnswerData };
 
 const SUGGESTIONS: TranslationKey[] = ["ask.suggest.1", "ask.suggest.2", "ask.suggest.3"];
 
 /**
  * Ask a question: POST /api/rag/query with the chosen UI language, so Hindi and
- * Gujarati questions go through the multilingual pipeline. Answers show their sources.
+ * Gujarati questions go through the multilingual pipeline. Answers show their sources,
+ * a tag when a backup or saved answer was used, and "Read aloud".
  */
 export function AskChat() {
   const { t, lang } = useLanguage();
@@ -32,16 +32,12 @@ export function AskChat() {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
-  const [listening, setListening] = useState(false);
-  const [micNote, setMicNote] = useState(false);
-  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const voice = useVoiceInput(lang, setQuestion);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loading]);
-
-  useEffect(() => () => recognitionRef.current?.stop(), []);
 
   async function ask(text: string) {
     const trimmed = text.trim();
@@ -52,10 +48,7 @@ export function AskChat() {
     setLoading(true);
     try {
       const response = await queryRag(trimmed, lang);
-      setMessages((current) => [
-        ...current,
-        { id: crypto.randomUUID(), role: "answer", text: response.answer, sources: response.sources, lang },
-      ]);
+      setMessages((current) => [...current, { id: crypto.randomUUID(), role: "answer", answer: toAnswerData(response, lang) }]);
     } catch {
       setFailed(trimmed);
     } finally {
@@ -66,30 +59,6 @@ export function AskChat() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void ask(question);
-  }
-
-  function toggleMic() {
-    if (listening) {
-      recognitionRef.current?.stop();
-      return;
-    }
-    const recognition = createSpeechRecognition();
-    if (!recognition) {
-      setMicNote(true);
-      return;
-    }
-    recognition.lang = LOCALE_TAGS[lang];
-    recognition.interimResults = false;
-    recognition.continuous = false;
-    recognition.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? "";
-      if (transcript) setQuestion(transcript);
-    };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
-    recognitionRef.current = recognition;
-    setListening(true);
-    recognition.start();
   }
 
   return (
@@ -116,33 +85,7 @@ export function AskChat() {
               </motion.li>
             ) : (
               <motion.li key={message.id} variants={fadeUp} initial="hidden" animate="show">
-                <Card className="rounded-[6px_20px_20px_20px] p-4 md:p-5">
-                  <p className="flex items-center gap-2 text-small font-bold text-primary">
-                    <BookOpenCheck aria-hidden className="size-5" />
-                    {t("ask.answerLabel")}
-                  </p>
-                  <p lang={message.lang} className="mt-2 whitespace-pre-wrap text-body text-ink">
-                    {message.text}
-                  </p>
-                  {message.sources.length > 0 ? (
-                    <>
-                      <p className="mt-3 text-small text-muted">{t("ask.sources")}</p>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {message.sources.map((source, index) => (
-                          <li
-                            key={`${source}-${index}`}
-                            lang="en"
-                            className="inline-flex min-h-12 items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3.5 py-1 text-caption font-semibold text-primary"
-                          >
-                            <b className="font-extrabold">{index + 1}</b>
-                            <FileText aria-hidden className="size-4" />
-                            {source}
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : null}
-                </Card>
+                <AnswerCard answer={message.answer} />
               </motion.li>
             ),
           )}
@@ -176,9 +119,9 @@ export function AskChat() {
             </div>
           </div>
         ) : null}
-        {micNote ? (
-          <p role="status" className="mb-2 text-caption text-muted">
-            {t("ask.micUnsupported")}
+        {voice.listening ? (
+          <p role="status" className="mb-2 text-caption font-semibold text-primary">
+            {t("ask.listening")}
           </p>
         ) : null}
         <form onSubmit={onSubmit} className="flex items-center gap-2">
@@ -193,18 +136,20 @@ export function AskChat() {
             autoComplete="off"
             className="min-h-[3.25rem] min-w-0 flex-1 rounded-full border border-line-strong bg-bg px-4 text-[1.0625rem] text-ink placeholder:text-muted focus-visible:border-primary"
           />
-          <button
-            type="button"
-            onClick={toggleMic}
-            aria-pressed={listening}
-            aria-label={listening ? t("ask.micStop") : t("ask.mic")}
-            className={cn(
-              "grid size-[3.25rem] shrink-0 place-items-center rounded-full border transition-colors",
-              listening ? "border-danger bg-danger-soft text-danger" : "border-primary-line bg-primary-soft text-primary",
-            )}
-          >
-            {listening ? <MicOff aria-hidden className="size-6" /> : <Mic aria-hidden className="size-6" />}
-          </button>
+          {voice.supported ? (
+            <button
+              type="button"
+              onClick={voice.toggle}
+              aria-pressed={voice.listening}
+              aria-label={voice.listening ? t("ask.micStop") : t("ask.mic")}
+              className={cn(
+                "grid size-[3.25rem] shrink-0 place-items-center rounded-full border transition-colors",
+                voice.listening ? "border-danger bg-danger-soft text-danger" : "border-primary-line bg-primary-soft text-primary",
+              )}
+            >
+              {voice.listening ? <MicOff aria-hidden className="size-6" /> : <Mic aria-hidden className="size-6" />}
+            </button>
+          ) : null}
           <button
             type="submit"
             disabled={loading || question.trim().length === 0}
@@ -214,6 +159,7 @@ export function AskChat() {
             <SendHorizontal aria-hidden className="size-6" />
           </button>
         </form>
+        {!voice.supported ? <p className="mt-2 text-caption text-muted">{t("ask.micUnsupported")}</p> : null}
       </div>
     </div>
   );

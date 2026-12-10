@@ -291,6 +291,54 @@ export const en = {
   "upload.viewfinder": "Camera area. Choose a photo of your document.",
   "upload.provider": "Read by: {provider}",
   "upload.sample": "Sample result (demo): reading service not set up",
+
+  // Answers (shared by /ask and the service-page chat)
+  "answer.readAloud": "Read aloud",
+  "answer.stopReading": "Stop reading",
+  "answer.savedDemo": "Saved demo result",
+  "answer.backup": "Answered by the backup service",
+  "answer.notFound.title": "Not in the official rules",
+  "answer.notFound.tip": "Try asking in a different way, or ask about the documents, fees or steps for a service.",
+  "answer.openSource": "Open the source page: {title}",
+  "ask.listening": "Listening… speak now",
+
+  // Reading a document (chat and upload)
+  "chat.trySample": "Try with a sample document",
+  "chat.sampleNote": "Uses a SPECIMEN card, not a real document.",
+  "chat.result.title": "Details we read. Check and correct them.",
+  "chat.filled": "Added to the form: name and date of birth.",
+  "ocr.demoResult": "Specimen details (demo): your photo could not be read right now.",
+
+  // Photo editor and quality check (upload)
+  "upload.edit.title": "Adjust your photo",
+  "upload.edit.body": "Drag the corners to crop to the card. Rotate if needed.",
+  "upload.rotateLeft": "Rotate left",
+  "upload.rotateRight": "Rotate right",
+  "upload.cropReset": "Reset crop",
+  "upload.cropHandle": "Crop corner {n} of 4. Use the arrow keys to move it.",
+  "upload.checking": "Checking the photo…",
+  "upload.quality.blurry": "Photo is blurry, please retake.",
+  "upload.quality.too_dark": "Photo is too dark. Move to better light and retake.",
+  "upload.quality.too_bright": "Photo is too bright. Avoid glare and retake.",
+  "upload.retake": "Retake photo",
+  "upload.useAnyway": "Read it anyway",
+
+  // Document checklist
+  "checklist.title": "Document checklist",
+  "checklist.open": "See document checklist",
+  "checklist.lead": "What to keep ready for: {service}",
+  "checklist.progress": "{done} of {total} required ready",
+  "checklist.required": "Required",
+  "checklist.optional": "Only if it applies to you",
+  "checklist.accepts": "Any one of: {list}",
+  "checklist.fromPhoto": "Ready: read from your photo",
+  "checklist.ready": "Ready",
+  "checklist.needed": "Needed",
+  "checklist.print": "Print / Save as PDF",
+  "checklist.share": "Share on WhatsApp",
+  "checklist.source": "From the procedure notes for this service (demo list). Always confirm the list at the office.",
+  "checklist.share.heading": "{service}: documents to keep ready",
+  "checklist.share.footer": "From EnigmaDoc (demo). Not a government website. Confirm the list at the office.",
 } as const;
 
 export type TranslationKey = keyof typeof en;
