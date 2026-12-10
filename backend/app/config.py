@@ -6,10 +6,22 @@ existing imports of ``app.config`` keep working. New code should import from
 """
 from app.core.config import (
     AppEnv,
+    AppProfile,
     AuthMode,
     DigiLockerMode,
+    FeaturePreset,
+    LLMProvider,
     Settings,
     get_settings,
 )
 
-__all__ = ["AppEnv", "AuthMode", "DigiLockerMode", "Settings", "get_settings"]
+__all__ = [
+    "AppEnv",
+    "AppProfile",
+    "AuthMode",
+    "DigiLockerMode",
+    "FeaturePreset",
+    "LLMProvider",
+    "Settings",
+    "get_settings",
+]
