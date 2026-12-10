@@ -90,6 +90,24 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
   return payload as T;
 }
 
+export type AppProfile = "demo" | "full";
+export type FeaturePreset = "round1" | "round2";
+
+export interface PublicConfig {
+  profile: AppProfile;
+  preset: FeaturePreset;
+  features: Record<string, boolean>;
+}
+
+/** Profile, preset and feature flags from the backend (the source of truth). */
+export async function getPublicConfig(signal?: AbortSignal): Promise<PublicConfig> {
+  const response = await fetch(`${API_BASE_URL}/api/config`, { signal });
+  if (!response.ok) {
+    throw new ApiError(response.status, "Could not load the app configuration.");
+  }
+  return (await response.json()) as PublicConfig;
+}
+
 export async function extractOcr(file: File): Promise<OcrExtractResponse> {
   const formData = new FormData();
   formData.append("file", file);

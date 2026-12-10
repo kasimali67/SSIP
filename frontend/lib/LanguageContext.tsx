@@ -1,24 +1,40 @@
 "use client";
 
 /**
- * Replaces the earlier placeholder LanguageContext.
- * - t(key): label in the selected language (falls back to English)
- * - tEn(key): English label, used for the secondary line of bilingual labels
+ * Language selection.
+ * - t(key, vars?): label in the selected language (falls back to English)
+ * - tEn(key, vars?): English label, used for the smaller secondary line
+ * - chosen: false until the person picks a language in the full-screen picker
  * - keeps <html lang> in sync so fonts and screen readers switch script
  *
  * The selection lives in localStorage, read through useSyncExternalStore so the
  * server render (English) and the first client render never mismatch.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { dictionaries, LANGS, type Lang, type TranslationKey } from "@/lib/i18n/dictionaries";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 
-const STORAGE_KEY = "preferred-language";
+import {
+  LANGS,
+  translate,
+  type Lang,
+  type TranslateVars,
+  type TranslationKey,
+} from "@/lib/i18n/dictionaries";
+
+export const LANGUAGE_STORAGE_KEY = "preferred-language";
 const listeners = new Set<() => void>();
-let memoryLang: Lang = "en"; // used when localStorage is unavailable
+let memoryLang: Lang | null = null; // used when localStorage is unavailable
 
-function readLang(): Lang {
+function readStored(): Lang | null {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (LANGS.includes(saved as Lang)) return saved as Lang;
   } catch {
     /* fall through to in-memory value */
@@ -29,10 +45,11 @@ function readLang(): Lang {
 function writeLang(next: Lang): void {
   memoryLang = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, next);
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
   } catch {
     /* selection still applies for this visit */
   }
+  document.documentElement.classList.remove("needs-lang");
   listeners.forEach((listener) => listener());
 }
 
@@ -45,17 +62,29 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
+// "server" = rendering on the server or before hydration; "none" = nothing chosen yet.
+type StoredSnapshot = Lang | "none" | "server";
+const getSnapshot = (): StoredSnapshot => readStored() ?? "none";
+const getServerSnapshot = (): StoredSnapshot => "server";
+
 type LanguageContextValue = {
   lang: Lang;
+  /** True once hydrated and a language has been chosen (or remembered). */
+  chosen: boolean;
+  /** True after hydration (safe to show client-only UI). */
+  ready: boolean;
   setLang: (lang: Lang) => void;
-  t: (key: TranslationKey) => string;
-  tEn: (key: TranslationKey) => string;
+  t: (key: TranslationKey, vars?: TranslateVars) => string;
+  tEn: (key: TranslationKey, vars?: TranslateVars) => string;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, readLang, () => "en" as Lang);
+  const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const ready = stored !== "server";
+  const lang: Lang = stored === "server" || stored === "none" ? "en" : stored;
+  const chosen = ready && stored !== "none";
   const setLang = useCallback((next: Lang) => writeLang(next), []);
 
   useEffect(() => {
@@ -65,11 +94,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(
     () => ({
       lang,
+      chosen,
+      ready,
       setLang,
-      t: (key) => dictionaries[lang][key] ?? dictionaries.en[key],
-      tEn: (key) => dictionaries.en[key],
+      t: (key, vars) => translate(lang, key, vars),
+      tEn: (key, vars) => translate("en", key, vars),
     }),
-    [lang, setLang],
+    [lang, chosen, ready, setLang],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
