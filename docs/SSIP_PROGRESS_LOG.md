@@ -156,3 +156,66 @@ None for this phase: no screen changed. The Phase 0 baseline screenshots still d
 - The Groq default model (`openai/gpt-oss-120b`) has not yet been tested on Gujarati or Hindi. This is planned for Phase 2.
 - The demo-profile SQLite database is configured but not yet used by the app. The switch-over is in Phase 2.
 - All known problems listed in `CLAUDE.md` are still open. The redesign starts in Phase 1.
+
+## 2026-12-10 — Phase 1: premium design system and citizen UI
+
+### What was built
+- **Design system.** The approved "premium civic" tokens are now the only theme: colours, radii, shadows and type sizes from `docs/design/mockup.html`. They live in `frontend/app/globals.css` and `frontend/tailwind.config.ts`. The old slate/blue theme (`civic-theme.css`), the dark "Command Centre" components (`TelemetryBar`, `GlassCard`) and the old step bars were deleted. The shadcn buttons, cards, inputs and badges were restyled to the tokens: buttons are 56px tall and every tap target is at least 48px.
+- **One app shell on every screen.** It has a demo banner ("Demo / sandbox. Not a government website. No money is charged."), one header (EnigmaDoc wordmark, A / A+ / A++ text-size toggle, language pill) and a footer ("EnigmaDoc is an SSIP 2.0 proof of concept at KPGU.", GitHub link, demo notice). The duplicate page headers and the nested `<main>` are gone.
+- **Language.** A full-screen language picker appears on the first visit. The choice is remembered and can be changed at any time from the language pill. Every visible string comes from the dictionaries, in English, Hindi and Gujarati (`frontend/lib/i18n/en.ts`, `hi.ts`, `gu.ts`). The page `lang` attribute follows the choice, so Gujarati text uses Mukta Vaani.
+- **Text size.** A / A+ / A++ sets the page text to 100%, 112.5% or 125%. All sizes are in rem, so the whole layout grows. The header still fits on a 360px phone at A++.
+- **Landing page** as in the mockup. The hero is in the chosen language with a smaller English line under it, followed by "Upload a document" and "Ask a question" buttons and three trust lines. On desktop, a phone frame shows an example chat answer (captioned "Example screen with specimen data"), with a faint marigold glow and a 5% Gujarati/Devanagari letter pattern. Below the hero are "How it works" in three steps and the services grid. Each service shows how many documents it needs; the counts come from the procedure checklists in `backend/data/checklists/`.
+- **Restyled screens**, each with loading, empty and error states in three languages:
+  - service details: two columns on desktop, sticky action bar on phones;
+  - fee summary (demo), processing and demo acknowledgement;
+  - upload with camera: viewfinder with corner guides, tips, editable fields with a "not read clearly" warning;
+  - records check (sandbox), sandbox consent and sign-in.
+- **New "Ask a question" page (`/ask`).** It replaces the floating chat button. Questions are sent in the chosen language, answers show their sources, and the voice input listens in the chosen language. The suggestion chips sit inside the question box, so the box can never cover them.
+- **Removed real-looking mock elements:**
+  - The payment page is now "Fee summary (demo)". It has no payment methods, no UPI/card/bank brands, no "Secure Checkout" and no "256-bit SSL" line. Above the button, "Demo, no money is charged" appears at body size. The button reads "Continue (demo)".
+  - The receipt is now "Demo acknowledgement". It has no QR code, no "OFFICIAL" wording and no department row, and the fee reads "Fee (demo, not charged)".
+  - Authority names appear only as "Issued by: …" on service cards and pages.
+  - The OTP card reads "Enter the 6-digit demo OTP (sandbox)". The processing step no longer claims to submit anything.
+  - `public/mock-uidai.html` was renamed to `public/mock-id-portal.html`, and the backend default portal address was updated. Both mock pages now carry a large "SANDBOX — not a government website. No money is charged." banner.
+- **Layout bugs fixed:**
+  - The routes no longer render 491px wide at 390px; there is no horizontal overflow at 360, 390, 768 or 1440px.
+  - The phone action bar no longer covers content: it measures its own height, and the page gets matching bottom padding.
+  - Above-the-fold content is no longer invisible before JavaScript loads.
+- **Feature flags.** The app reads the flags from a new backend endpoint, `GET /api/config`; it falls back to `NEXT_PUBLIC_FEATURE_PRESET` when the backend is unreachable. Navigation hides features that are switched off, and their routes show a polite "Coming soon": sign-in is round 2 only.
+- **`backend/scripts/verify_ui.py`** was rewritten as a repeatable screenshot and layout audit, replacing the stale dark-theme check.
+
+### Files changed
+- New (frontend): `components/shell/*` (DemoBanner, SiteHeader, SiteFooter, LanguagePill, LanguagePicker, TextSizeToggle, BottomActionBar, Wordmark, Providers, SkipLink), `components/common/*` (PageHeader, Section, StatCard, StepIndicator, States: SkeletonCard/EmptyState/ErrorState, FeatureGate/ComingSoon, IconTile, Chip, SummaryRow, DemoNotice), `components/home/*`, `components/ask/AskChat.tsx`, `app/ask/page.tsx`, `lib/i18n/en.ts`, `hi.ts`, `gu.ts`, `lib/features.tsx`, `lib/textSize.ts`, `lib/motion.ts`, `lib/speech.ts`
+- New (backend): `app/routes/app_config.py`, `app/services/app_config.py`, `app/schemas/app_config.py`, `tests/test_app_config.py`
+- Changed: `frontend/app/layout.tsx`, `globals.css`, `fonts.ts`, `page.tsx`, every page under `app/services/[serviceId]/`, `app/upload`, `app/verify`, `app/digilocker/consent`, `app/login`, `components/ui/*`, `components/chat/ChatInterface.tsx`, `components/civic/*`, `components/upload/DocumentUpload.tsx`, `components/verification/*`, `lib/LanguageContext.tsx`, `lib/i18n/dictionaries.ts`, `lib/api.ts`, `lib/services.ts`, `lib/utils.ts`, `tailwind.config.ts`, `public/mock-gov-portal.html`, `public/mock-id-portal.html` (renamed), `backend/app/main.py`, `backend/app/schemas/submission.py`, `backend/app/services/submission.py`, `backend/scripts/verify_ui.py`, `docs/design/compare_mockup.py`, `CLAUDE.md`, `docs/PLAN.md`, `docs/DECISIONS.md`
+- Deleted: `frontend/app/civic-theme.css`, `components/enigma/GlassCard.tsx`, `components/enigma/TelemetryBar.tsx`, `components/layout/TopNav.tsx`, `components/journey/Stepper.tsx`, `components/civic/DemoModeBanner.tsx`, `components/civic/LanguageSwitcher.tsx`, `components/civic/StepProgress.tsx`, `components/chat/RagAssistant.tsx`
+
+### How to demo it
+1. `cd frontend; npm run build; npx next start -p 3000`, then open http://localhost:3000 in a private window. The language picker appears; choose ગુજરાતી.
+2. Change the text size with A / A+ / A++ and the language with the pill in the header.
+3. Open a service card. Fill in the details, choose "Continue to fee summary", then "Continue (demo)". The demo acknowledgement appears with a demo reference number.
+4. Open "Ask a question". With the backend running, ask in Gujarati; the question is sent with `language=gu`.
+5. Run the audit: `backend\.venv\Scripts\python backend\scripts\verify_ui.py` (frontend running on port 3000).
+
+### Screenshots
+- `docs/screenshots/phase1/`:
+  - landing page at 360, 390, 768 and 1440px in EN, HI and GU;
+  - service, fee summary, acknowledgement, upload, ask, records check and sign-in at 390 and 1440px in EN, HI and GU;
+  - the first-visit language picker (390 and 1440px);
+  - the landing page at A++ on a 360px phone.
+- Side-by-side with the approved mockup: `compare-picker-390.png`, `compare-landing-gu-390.png`, `compare-upload-gu-390.png`, `compare-desktop-1440.png`.
+- Audit report: `docs/screenshots/phase1/verify_ui_report.json`.
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 28 passed (26 earlier + 2 new for `/api/config`), 2 library deprecation warnings, 6.42 s |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success (11 routes) |
+| `verify_ui.py` | 59 checks, 0 problems. Checked: no horizontal overflow, banner present, one header and one `<main>`, correct `lang`, all tap targets ≥ 48px, bottom bar never covers content |
+
+### Open issues
+- Hindi and Gujarati text was written with AI help and needs a native speaker's review: `frontend/lib/i18n/hi.ts`, `frontend/lib/i18n/gu.ts`, `LANGUAGE_SAMPLES` in `lib/i18n/dictionaries.ts`, and the example screen in `components/home/HeroPhone.tsx`.
+- The service-page chat still uses a sample result for an attached document (clearly labelled "Sample details (demo)"). Phase 3 connects it to the real reading endpoint.
+- The knowledge base, embeddings and evaluation (known problems 4 to 6) are still open. They are planned for Phases 2 to 4.
