@@ -19,11 +19,11 @@ export function SiteHeader() {
   const { features } = useFeatures();
   const pathname = usePathname();
 
-  const items: NavItem[] = [
-    { href: "/#services", key: "nav.services" },
-    { href: "/#how", key: "nav.howItWorks" },
-  ];
+  const items: NavItem[] = [{ href: "/#services", key: "nav.services" }];
+  // Round 2 adds two more links; "How it works" then stays on the home page only, so the nav fits.
+  if (!features.eligibility || !features.tracker) items.push({ href: "/#how", key: "nav.howItWorks" });
   if (features.chat) items.push({ href: "/ask", key: "nav.ask" });
+  if (features.eligibility) items.push({ href: "/eligibility", key: "nav.eligibility" });
   if (features.tracker) items.push({ href: "/track", key: "nav.track" });
 
   return (

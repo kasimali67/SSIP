@@ -1,6 +1,7 @@
 import { STORAGE_PREFIX as CHECKLIST_PREFIX } from "@/lib/checklists";
 import { LANGUAGE_STORAGE_KEY } from "@/lib/LanguageContext";
 import { TEXT_SIZE_STORAGE_KEY } from "@/lib/textSize";
+import { TRACKER_KEY } from "@/lib/tracker";
 
 /**
  * "Reset demo" (demo profile only): forget everything this app stored in the browser
@@ -12,7 +13,10 @@ export function resetDemo(): void {
     window.sessionStorage.clear(); // tab-scoped: only this app's application and verification data
     const keys = Array.from({ length: window.localStorage.length }, (_, index) => window.localStorage.key(index));
     for (const key of keys) {
-      if (key && (key === LANGUAGE_STORAGE_KEY || key === TEXT_SIZE_STORAGE_KEY || key.startsWith(CHECKLIST_PREFIX))) {
+      if (
+        key &&
+        (key === LANGUAGE_STORAGE_KEY || key === TEXT_SIZE_STORAGE_KEY || key === TRACKER_KEY || key.startsWith(CHECKLIST_PREFIX))
+      ) {
         window.localStorage.removeItem(key);
       }
     }

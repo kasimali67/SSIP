@@ -3,6 +3,7 @@
 import { BookOpenCheck, ExternalLink, FileText, FlaskConical, LifeBuoy, SearchX, Square, Volume2 } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 
+import { FeedbackButtons } from "@/components/answer/FeedbackButtons";
 import { IconTile } from "@/components/common/IconTile";
 import type { AnswerProvider, RagQueryResponse, SourceRef } from "@/lib/api";
 import type { Lang } from "@/lib/i18n/dictionaries";
@@ -165,6 +166,7 @@ export function AnswerCard({ answer, compact = false }: { answer: AnswerData; co
           <ReadAloudButton text={plainAnswerText(answer.text)} lang={answer.lang} />
           <ProviderTag provider={answer.provider} fallbackUsed={answer.fallbackUsed} />
         </div>
+        <FeedbackButtons answer={answer} />
       </div>
     );
   }
@@ -185,6 +187,7 @@ export function AnswerCard({ answer, compact = false }: { answer: AnswerData; co
         <ReadAloudButton text={plainAnswerText(answer.text)} lang={answer.lang} />
       </div>
       <SourceChips sources={answer.sources} />
+      <FeedbackButtons answer={answer} />
     </div>
   );
 }

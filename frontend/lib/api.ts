@@ -200,6 +200,35 @@ export async function loadSampleDocument(): Promise<File> {
   return new File([blob], "specimen-card.png", { type: "image/png" });
 }
 
+export interface FeedbackRequest {
+  helpful: boolean;
+  language: "en" | "hi" | "gu";
+  provider: string;
+  found: boolean;
+  /** Ids of the cited knowledge-base files. Never the question or answer text. */
+  source_ids: string[];
+}
+
+export interface FeedbackSummary {
+  total: number;
+  helpful: number;
+  not_helpful: number;
+  by_language: Record<string, { helpful: number; not_helpful: number }>;
+}
+
+/** "Was this useful?" on an answer (feature `feedback`). Stores no personal data. */
+export async function sendFeedback(feedback: FeedbackRequest): Promise<void> {
+  await request<{ ok: boolean }>("/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(feedback),
+  });
+}
+
+export async function getFeedbackSummary(signal?: AbortSignal): Promise<FeedbackSummary> {
+  return request<FeedbackSummary>("/api/feedback/summary", { method: "GET", signal });
+}
+
 export interface DemoPortalPayload {
   fullName: string;
   dob: string;

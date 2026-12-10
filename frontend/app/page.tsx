@@ -5,7 +5,9 @@ import {
   BookOpenCheck,
   Camera,
   ChevronRight,
+  ClipboardList,
   FileText,
+  ListChecks,
   Lock,
   MessageCircle,
   ShieldCheck,
@@ -42,6 +44,24 @@ const STEPS: Array<{ icon: LucideIcon; n: 1 | 2 | 3 }> = [
   { icon: ShieldCheck, n: 2 },
   { icon: BookOpenCheck, n: 3 },
 ];
+
+function MoreLink({ href, icon, title, body }: { href: string; icon: LucideIcon; title: string; body: string }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="group flex h-full items-start gap-4 rounded-card border border-line bg-surface p-4 shadow-1 transition-[box-shadow,border-color] duration-200 ease-civic hover:border-primary-line hover:shadow-2 md:p-6"
+      >
+        <IconTile icon={icon} />
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="type-h3 text-ink">{title}</span>
+          <span className="text-small text-muted">{body}</span>
+        </span>
+        <ChevronRight aria-hidden className="mt-3 size-5 shrink-0 text-muted transition-transform duration-200 ease-civic group-hover:translate-x-0.5" />
+      </Link>
+    </li>
+  );
+}
 
 export default function HomePage() {
   const { t, tEn, lang } = useLanguage();
@@ -135,6 +155,20 @@ export default function HomePage() {
           ))}
         </ol>
       </Section>
+
+      {/* ── More help (round 2 features) ─────────────────── */}
+      {features.eligibility || features.tracker ? (
+        <Section id="more" title={t("home.more.title")}>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+            {features.eligibility ? (
+              <MoreLink href="/eligibility" icon={ListChecks} title={t("elig.title")} body={t("home.more.elig.body")} />
+            ) : null}
+            {features.tracker ? (
+              <MoreLink href="/track" icon={ClipboardList} title={t("track.title")} body={t("home.more.track.body")} />
+            ) : null}
+          </ul>
+        </Section>
+      ) : null}
 
       {/* ── Services ─────────────────────────────────────── */}
       <Section id="services" title={t("home.services.title")}>

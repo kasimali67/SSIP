@@ -1,6 +1,6 @@
 "use client";
 
-import { FileCheck2, FlaskConical, Home, Printer, ReceiptText } from "lucide-react";
+import { ClipboardList, FileCheck2, FileDown, FlaskConical, Home, Printer, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,6 +14,8 @@ import { BottomActionBar } from "@/components/shell/BottomActionBar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getApplication, type ApplicationState } from "@/lib/applicationStore";
+import { useFeatures } from "@/lib/features";
+import { addApplication, loadTracker, newApplication, saveTracker } from "@/lib/tracker";
 import { LOCALE_TAGS } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
 import { getService, serviceKeys } from "@/lib/services";
@@ -30,6 +32,17 @@ export default function AcknowledgementPage() {
   // sessionStorage and the clock are read after mount (reading them during render caused a hydration error).
   const [state, setState] = useState<{ application: ApplicationState; now: Date } | null>(null);
   useEffect(() => setState({ application: getApplication(), now: new Date() }), []);
+
+  // Round 2: the demo application appears in "My applications" (this device only).
+  const { features } = useFeatures();
+  const [tracked, setTracked] = useState(false);
+  useEffect(() => {
+    if (!state) return;
+    const { application } = state;
+    if (!features.tracker || !application.refId || !service || application.serviceId !== service.id) return;
+    saveTracker(addApplication(loadTracker(), newApplication(application.refId, service.id, state.now)));
+    setTracked(true);
+  }, [features.tracker, state, service]);
 
   const header = <PageHeader step={{ current: 4, total: 4 }} title={t("ack.title")} english={tEn("ack.title")} lead={t("ack.subtitle")} />;
 
@@ -91,6 +104,35 @@ export default function AcknowledgementPage() {
         </Card>
 
         <DemoNotice title={t("fee.notice")}>{t("ack.disclaimer")}</DemoNotice>
+
+        {features.pdf_prefill || features.tracker ? (
+          <div className="flex flex-col gap-3">
+            {tracked ? (
+              <p role="status" className="flex items-center gap-2 text-small font-semibold text-primary">
+                <ClipboardList aria-hidden className="size-5" />
+                {t("track.added")}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2">
+              {features.pdf_prefill ? (
+                <Button asChild variant="soft" size="sm">
+                  <Link href={`/services/${service.id}/prefill`}>
+                    <FileDown aria-hidden />
+                    {t("prefill.open")}
+                  </Link>
+                </Button>
+              ) : null}
+              {features.tracker ? (
+                <Button asChild variant="soft" size="sm">
+                  <Link href="/track">
+                    <ClipboardList aria-hidden />
+                    {t("track.title")}
+                  </Link>
+                </Button>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
 
         <BottomActionBar>
           <Button variant="secondary" onClick={() => window.print()} className="md:flex-none">
