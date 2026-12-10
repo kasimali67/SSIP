@@ -140,6 +140,24 @@ def test_gemini_network_error_becomes_unavailable_after_retry() -> None:
     assert len(client.calls) == 2  # one retry
 
 
+def test_gemini_timeout_is_not_retried() -> None:
+    client = FakeGeminiClient(TimeoutError())
+    provider = GeminiProvider(make(), client=client)
+    with pytest.raises(LLMUnavailable, match="TimeoutError"):
+        asyncio.run(provider.generate(system="s", user="u"))
+    assert len(client.calls) == 1  # a timeout hands over to the fallback at once
+
+
+def test_gemini_sends_thinking_level_unless_disabled() -> None:
+    client = FakeGeminiClient(gemini_response("hi"))
+    asyncio.run(GeminiProvider(make(), client=client).generate(system="s", user="u"))
+    assert client.calls[0]["config"].thinking_config.thinking_level.lower() == "low"
+
+    plain = FakeGeminiClient(gemini_response("hi"))
+    asyncio.run(GeminiProvider(make(gemini_thinking_level=""), client=plain).generate(system="s", user="u"))
+    assert plain.calls[0]["config"].thinking_config is None
+
+
 class StubProvider:
     def __init__(self, name: str, *, answer: str | None = None, configured: bool = True) -> None:
         self.name = name

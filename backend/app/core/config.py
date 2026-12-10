@@ -128,13 +128,15 @@ class Settings(BaseSettings):
     # LLM chain: LLM_PRIMARY -> LLM_FALLBACK -> saved demo outputs
     llm_primary: LLMProvider = LLMProvider.GEMINI
     llm_fallback: LLMProvider = LLMProvider.GROQ
-    llm_timeout_seconds: float = 20.0
+    llm_timeout_seconds: float = 15.0
     llm_retries: int = 1  # extra attempts per provider on transient errors
 
     # Gemini (native google-genai client)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
     gemini_vision_model: str = ""  # empty -> GEMINI_MODEL
+    # Gemini 3.x thinking level (minimal|low|medium|high); empty sends none (2.5 models).
+    gemini_thinking_level: str = "low"
 
     # Retrieval. Multilingual 384-d model (same dimension as the pgvector column).
     embeddings_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"

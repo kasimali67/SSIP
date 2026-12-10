@@ -70,6 +70,10 @@ class GeminiProvider:
             max_output_tokens=2048,
             system_instruction=system,
         )
+        if self._settings.gemini_thinking_level:
+            # Gemini 3.x thinks before answering; "low" keeps a grounded answer fast.
+            # Empty GEMINI_THINKING_LEVEL sends nothing (needed for 2.5 models).
+            config.thinking_config = types.ThinkingConfig(thinking_level=self._settings.gemini_thinking_level)
         if json_mode:
             config.response_mime_type = "application/json"
         contents: Any = user
@@ -87,7 +91,9 @@ class GeminiProvider:
             except Exception as exc:  # noqa: BLE001 - any SDK/network error is retryable once
                 last_reason = type(exc).__name__
                 logger.warning("gemini_error", extra={"reason": last_reason})
-                if attempt < self._settings.llm_retries:
+                # A timeout already cost the full budget: hand over to the fallback at once.
+                timed_out = isinstance(exc, asyncio.TimeoutError | TimeoutError)
+                if attempt < self._settings.llm_retries and not timed_out:
                     await asyncio.sleep(_BACKOFF_BASE * 2**attempt)
                     continue
                 raise LLMUnavailable(f"gemini_error:{last_reason}") from exc
