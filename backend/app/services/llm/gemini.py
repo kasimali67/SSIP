@@ -46,6 +46,15 @@ class GeminiProvider:
     def model(self) -> str:
         return self._model
 
+    def _attempt_models(self) -> list[str]:
+        """Model per attempt. With GEMINI_FALLBACK_MODEL set, the retry goes to that model
+        (an overloaded model often stays overloaded for minutes); otherwise the same model."""
+        fallback = self._settings.gemini_fallback_model
+        retries = max(self._settings.llm_retries, 0)
+        if fallback and fallback != self._model and retries > 0:
+            return [self._model, fallback] + [fallback] * (retries - 1)
+        return [self._model] * (retries + 1)
+
     def _get_client(self) -> Any:
         if self._client is None:
             from google import genai
@@ -82,18 +91,20 @@ class GeminiProvider:
 
         client = self._get_client()
         last_reason = "unknown"
-        for attempt in range(self._settings.llm_retries + 1):
+        attempts = self._attempt_models()
+        for attempt, model in enumerate(attempts):
             try:
                 response = await asyncio.wait_for(
-                    client.aio.models.generate_content(model=self._model, contents=contents, config=config),
+                    client.aio.models.generate_content(model=model, contents=contents, config=config),
                     timeout=self._settings.llm_timeout_seconds,
                 )
             except Exception as exc:  # noqa: BLE001 - any SDK/network error is retryable once
                 last_reason = type(exc).__name__
-                logger.warning("gemini_error", extra={"reason": last_reason})
-                # A timeout already cost the full budget: hand over to the fallback at once.
+                logger.warning("gemini_error", extra={"reason": last_reason, "model": model})
+                is_last = attempt == len(attempts) - 1
+                # A timeout already cost the full budget: retry only on a different model.
                 timed_out = isinstance(exc, asyncio.TimeoutError | TimeoutError)
-                if attempt < self._settings.llm_retries and not timed_out:
+                if not is_last and not (timed_out and attempts[attempt + 1] == model):
                     await asyncio.sleep(_BACKOFF_BASE * 2**attempt)
                     continue
                 raise LLMUnavailable(f"gemini_error:{last_reason}") from exc

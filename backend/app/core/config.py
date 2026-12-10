@@ -120,7 +120,7 @@ class Settings(BaseSettings):
 
     # OCR (ordered fallback chain). Unset: the profile default (see effective_ocr_chain).
     ocr_provider_chain: list[str] | None = None
-    ocr_timeout_seconds: float = 20.0
+    ocr_timeout_seconds: float = 40.0  # per provider; Gemini vision may need a second model
     google_application_credentials: str = ""
     tesseract_cmd: str = ""
     tesseract_langs: str = "eng+hin+guj"
@@ -137,6 +137,8 @@ class Settings(BaseSettings):
     gemini_vision_model: str = ""  # empty -> GEMINI_MODEL
     # Gemini 3.x thinking level (minimal|low|medium|high); empty sends none (2.5 models).
     gemini_thinking_level: str = "low"
+    # Retry model when GEMINI_MODEL is overloaded (503) or times out; empty = retry the same model.
+    gemini_fallback_model: str = "gemini-3.5-flash"
 
     # Retrieval. Multilingual 384-d model (same dimension as the pgvector column).
     embeddings_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"

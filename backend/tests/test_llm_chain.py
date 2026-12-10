@@ -140,12 +140,36 @@ def test_gemini_network_error_becomes_unavailable_after_retry() -> None:
     assert len(client.calls) == 2  # one retry
 
 
-def test_gemini_timeout_is_not_retried() -> None:
+def test_gemini_timeout_is_not_retried_on_the_same_model() -> None:
     client = FakeGeminiClient(TimeoutError())
-    provider = GeminiProvider(make(), client=client)
+    provider = GeminiProvider(make(gemini_fallback_model=""), client=client)
     with pytest.raises(LLMUnavailable, match="TimeoutError"):
         asyncio.run(provider.generate(system="s", user="u"))
-    assert len(client.calls) == 1  # a timeout hands over to the fallback at once
+    assert len(client.calls) == 1  # a timeout hands over to the next provider at once
+
+
+def test_gemini_retry_uses_fallback_model_after_overload_or_timeout() -> None:
+    for error in (RuntimeError("503 UNAVAILABLE"), TimeoutError()):
+        client = FakeGeminiClient(error)
+        provider = GeminiProvider(make(gemini_model="main", gemini_fallback_model="spare"), client=client)
+        with pytest.raises(LLMUnavailable):
+            asyncio.run(provider.generate(system="s", user="u"))
+        assert [call["model"] for call in client.calls] == ["main", "spare"]
+
+
+def test_gemini_fallback_model_answer_is_returned() -> None:
+    calls: list[str] = []
+
+    async def generate_content(**kwargs: Any) -> Any:
+        calls.append(kwargs["model"])
+        if kwargs["model"] == "main":
+            raise RuntimeError("503 UNAVAILABLE")
+        return gemini_response("from spare")
+
+    client = SimpleNamespace(aio=SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)))
+    provider = GeminiProvider(make(gemini_model="main", gemini_fallback_model="spare"), client=client)
+    assert asyncio.run(provider.generate(system="s", user="u")) == "from spare"
+    assert calls == ["main", "spare"]
 
 
 def test_gemini_sends_thinking_level_unless_disabled() -> None:
