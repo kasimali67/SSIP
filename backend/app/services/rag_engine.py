@@ -32,6 +32,16 @@ def max_cosine_distance() -> float:
     return get_settings().rag_max_distance
 
 
+def select_relevant(matches: list[Any], max_distance: float, margin: float | None) -> list[Any]:
+    """Chunks within the absolute cut-off, and (when margin is set) within `margin` of the
+    best match, so a clearly better document is not padded with loosely related ones."""
+    within = [match for match in matches if float(match[2]) <= max_distance]
+    if not within or margin is None:
+        return within
+    best = min(float(match[2]) for match in within)
+    return [match for match in within if float(match[2]) <= best + margin]
+
+
 async def similarity_search(
     query_embedding: list[float],
     match_count: int = DEFAULT_MATCH_COUNT,
@@ -64,9 +74,9 @@ async def answer_question(
     system_prompt: str | None = None,
 ) -> dict[str, Any]:
     embedding = await run_in_threadpool(get_embedding, question)
-    matches = await similarity_search(embedding, get_settings().rag_top_k)
-    limit = max_cosine_distance()
-    relevant = [match for match in matches if match[2] <= limit]
+    settings = get_settings()
+    matches = await similarity_search(embedding, settings.rag_top_k)
+    relevant = select_relevant(matches, max_cosine_distance(), settings.rag_relative_margin)
 
     if not relevant:
         return {

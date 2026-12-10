@@ -81,7 +81,8 @@ class Settings(BaseSettings):
     )
 
     app_env: AppEnv = AppEnv.DEVELOPMENT
-    cors_origins: list[str] = ["http://localhost:3000"]
+    # The same dev server is reached as localhost or 127.0.0.1; both are allowed.
+    cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     # Profile and feature preset (one setting each switches round 1 -> round 2)
     app_profile: AppProfile = AppProfile.DEMO
@@ -145,6 +146,9 @@ class Settings(BaseSettings):
     embeddings_cache_dir: str = "data/models"  # git-ignored; keeps the demo working offline
     rag_top_k: int = 5
     rag_max_distance: float = 0.75  # cosine distance; chunks further away are ignored
+    # Keep only chunks within this distance of the best match (unset/empty in .env = default;
+    # a large value such as 1 disables it).
+    rag_relative_margin: float | None = 0.08
     kb_dir: str = "data/kb"
     checklists_dir: str = "data/checklists"
     index_dir: str = "data/index"
