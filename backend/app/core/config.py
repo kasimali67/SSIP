@@ -187,6 +187,19 @@ class Settings(BaseSettings):
     # full -> translate when a Sarvam key is set, otherwise native.
     rag_output_strategy: str | None = None
 
+    # Logging (JSON lines with request ids; never personal data)
+    log_level: str = "INFO"
+
+    # Abuse protection (Phase 6). Per client IP, sliding one-minute window, in memory
+    # (one process). 0 disables a limit.
+    rate_limit_ocr_per_minute: int = 10
+    rate_limit_rag_per_minute: int = 30
+    # Uploads: largest accepted document photo/PDF, in megabytes.
+    max_upload_mb: float = 10.0
+    # Identical (question, language, service) answers are reused for this long; 0 disables.
+    answer_cache_seconds: int = 600
+    answer_cache_max_entries: int = 256
+
     # DigiLocker
     digilocker_mode: DigiLockerMode = DigiLockerMode.SANDBOX
     sandbox_consent_url: str = "http://localhost:3000/digilocker/consent"

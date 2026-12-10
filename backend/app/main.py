@@ -3,13 +3,12 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, HTTPException, Request, status
-from fastapi.encoders import jsonable_encoder
-from fastapi.exceptions import RequestValidationError
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from app.config import AppProfile, Settings, get_settings
+from app.core.errors import install_error_handlers
+from app.core.request_context import REQUEST_ID_HEADER, RequestContextMiddleware, configure_logging
 from app.db import init_demo_database
 from app.routes.app_config import router as app_config_router
 from app.routes.feedback import router as feedback_router
@@ -29,6 +28,7 @@ except ImportError as exc:  # pragma: no cover - defensive; playwright is lazy
     submission_router = None
 
 settings = get_settings()
+configure_logging(settings.log_level)
 
 
 def _warm_local_index() -> None:
@@ -65,7 +65,11 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=[REQUEST_ID_HEADER, "Retry-After"],
 )
+# Added last = outermost: every response, CORS preflights included, gets a request id.
+app.add_middleware(RequestContextMiddleware)
+install_error_handlers(app)
 
 app.include_router(app_config_router)
 app.include_router(feedback_router)
@@ -76,30 +80,6 @@ app.include_router(speech_router)
 app.include_router(verification_router)
 if submission_router is not None:
     app.include_router(submission_router)
-
-
-@app.exception_handler(HTTPException)
-async def http_exception_handler(
-    request: Request, exc: HTTPException
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={"code": exc.status_code, "message": str(exc.detail), "details": {}},
-    )
-
-
-@app.exception_handler(RequestValidationError)
-async def validation_exception_handler(
-    request: Request, exc: RequestValidationError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={
-            "code": status.HTTP_422_UNPROCESSABLE_ENTITY,
-            "message": "Request validation failed",
-            "details": {"errors": jsonable_encoder(exc.errors())},
-        },
-    )
 
 
 @app.get("/health")
