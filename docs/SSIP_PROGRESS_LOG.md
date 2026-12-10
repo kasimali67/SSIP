@@ -278,3 +278,58 @@ A separate diagnostic call with low thinking answered in 9.17 s; a call with def
 - The OCR demo fixture still uses a realistic-looking name; Phase 3 changes it to specimen data.
 - The full profile has only been tested with simulated network calls. It needs a Supabase project and a Sarvam key (see `docs/ROUND2_SETUP.md`).
 - Gemini answered slowly on the test day (9 to 13 s).
+
+## 2026-12-10 · Phase 3 · Multilingual chat, camera and checklist
+
+### What was built
+- **Chat reads real documents.** The service-page chat no longer starts from a hard-coded result. The citizen attaches a photo (or taps "Try with a sample document", which loads the SPECIMEN card), the backend reads it, and the chat shows the fields it found with how sure it is about each. Confirming fills the name and date of birth into the service form. Fixes known problems 1 and 2.
+- **Language everywhere.** The chat and the Ask page send the chosen language with every question, and the answer comes back in that language. Each answer shows which service answered; a small tag appears when the backup service or a saved demo result was used.
+- **Voice.** The microphone listens in the chosen language (en-IN, hi-IN or gu-IN), fixing known problem 3. It is hidden, with a short tip, in browsers without speech recognition. "Read aloud" uses the browser voice for that language (Sarvam voice in the full profile) and is hidden when no matching voice exists.
+- **Sources and "not found".** Answers show chips for the official texts they used. Only texts close to the best match are cited (`RAG_RELATIVE_MARGIN=0.08`). A question the rules do not cover gets a clear "could not find this in the official rules" card instead of a guess.
+- **Camera upload.** After taking or choosing a photo the citizen can rotate it and drag the four corners to crop. A new backend check (`POST /api/image/quality`) flags blurry, too dark or too bright photos and offers "Retake photo" or "Read it anyway".
+- **Document checklist** (`/checklist/<service>`): required and optional documents in EN/HI/GU, tick boxes saved on the phone, a progress bar, Print, and "Send on WhatsApp" (a prefilled wa.me link; nothing is sent automatically). The lists come from the service checklists in `backend/data/checklists/`.
+- **Specimen data.** The sample card, the reading fallback, the sandbox records and the tests now use "Specimen Kumar Patel" instead of a realistic name.
+- **Fixes found during testing:** the backend refused the app when opened as 127.0.0.1 (CORS), so origins now come from settings. Gemini 3.8 was overloaded, so its retry now goes to `gemini-3.5-flash`. Raw Markdown in answers is now cleaned up.
+
+### Real run (2026-12-10, `backend/scripts/phase3_screens.py`, saved in `docs/screenshots/phase3/phase3_run.json`)
+| Screen | Result |
+|---|---|
+| Ask, Gujarati: "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?" | Answered by Gemini, no fallback; sources ration-card, ration-card-renewal |
+| Ask, Hindi: "पैन कार्ड के लिए कौन से दस्तावेज़ चाहिए?" | Answered by Gemini, no fallback; sources ration-card, pan-apply (ranking issue, see open issues) |
+| Ask, English: Aadhaar address update | Answered by Gemini, no fallback; source aadhaar-update |
+| Ask, English: "Who won the cricket world cup in 2011?" | Not found; no AI call made, no sources |
+| Upload, Gujarati, SPECIMEN card | Name read as "Specimen Kumar Patel" |
+| Checklist in GU/HI/EN | WhatsApp link correct in all three |
+
+### Files changed
+- New (backend): `app/services/image_quality.py`, `app/schemas/image_quality.py`, `app/routes/image_quality.py`, `scripts/make_specimen_card.py`, `scripts/phase3_screens.py`, tests `test_image_quality.py`, `test_cors.py`, `test_relevance_filter.py`
+- Changed (backend): `app/core/config.py`, `app/main.py`, `app/services/llm/gemini.py`, `rag_engine.py`, `i18n.py`, `digilocker/client.py`, `ocr/providers.py`, `structuring.py`, `scripts/verify_ui.py`, `.env.example`, tests `test_ocr.py`, `test_verification.py`, `test_llm_chain.py`
+- New (frontend): `components/answer/AnswerCard.tsx`, `components/upload/PhotoEditor.tsx`, `lib/useVoiceInput.ts`, `lib/useReadAloud.ts`, `lib/checklists.ts`, `app/checklist/[serviceId]/page.tsx`, `public/demo/specimen-card.png`
+- Changed (frontend): `components/chat/ChatInterface.tsx` (rewritten), `components/ask/AskChat.tsx`, `components/upload/DocumentUpload.tsx` (rewritten), `app/services/[serviceId]/page.tsx`, `lib/api.ts`, `lib/i18n/en.ts`, `hi.ts`, `gu.ts`
+- New: `docs/demo/specimen-card.png`
+
+### How to demo it
+1. Start the backend (`cd backend; .venv\Scripts\python -m uvicorn app.main:app --port 8000`) and the frontend (`npm --prefix frontend run start -- -p 3000`).
+2. Choose ગુજરાતી, open "Ask a question" and ask "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?". The answer is in Gujarati with source chips.
+3. Ask "Who won the cricket world cup in 2011?": the "could not find this" card appears.
+4. Open Upload, tap "Try with a sample document", rotate or crop, then "Read my document".
+5. Open a service (Ration card), tap "Try with a sample document" in the chat, confirm; the form fills in. Then "See document checklist", tick an item, try Print and WhatsApp.
+
+### Screenshots
+- `docs/screenshots/phase3/`: every route at 390 and 1440 px in EN/HI/GU (landing also 360 and 768, and A++), plus the flows at 390 px: `ask-gu/hi/en`, `ask-not-found-en`, `upload-camera-gu`, `upload-editor-gu`, `upload-result-gu`, `service-chat-sample-gu`, `checklist-gu/hi/en`.
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 105 passed (86 earlier + 19 new), 3 warnings (library deprecations) |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success (12 routes) |
+| `verify_ui.py` | 65 checks, 0 problems |
+
+### Open issues
+- For the Hindi PAN question the ration-card checklist ranks above the PAN checklist, so both are cited. Keyword ("blended") retrieval and the real knowledge base (Phase 7) should fix this.
+- Read aloud depends on the phone or computer having a Hindi or Gujarati voice; headless test browsers have none, so the button does not appear in the screenshots.
+- The image-quality limits were measured on synthetic images only, not on real phone photos.
+- Gemini 3.8 was overloaded on the test day (503 errors in the diagnostic calls); the screenshot run's answers still came from Gemini. The provider order for the live demo is set in Phase 4.
+- Needs native review (Hindi and Gujarati written by the assistant): the Phase 3 strings in `frontend/lib/i18n/hi.ts` and `gu.ts`, the Hindi/Gujarati text in `frontend/lib/checklists.ts`, and the Gujarati lines on the SPECIMEN card.
