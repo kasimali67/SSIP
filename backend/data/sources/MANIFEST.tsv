@@ -1,0 +1,22 @@
+url	file	fetched_at_utc	status	bytes	sha256	robots	service
+https://uidai.gov.in/en/updating-data-on-aadhaar	uidai.gov.in/updating-data-on-aadhaar.html	2026-12-10T16:55:53+00:00	200	324151	09efadcd947b556a84edd9ce8f8a6e9f5f4b649360e1baca6c630df1e0c238ed	allowed	aadhaar-update
+https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf		2026-12-10T16:55:58+00:00	error			allowed	aadhaar-update
+https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan	incometax.gov.in/instant-e-pan.html	2026-12-10T16:56:08+00:00	200	117477	d9e7c1c291469b0620dba2c4caf0cb6b726ba4f0e28c2e2ab8e3304870783083	allowed	pan-apply
+https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan/instant-UM	incometax.gov.in/instant-e-pan-user-manual.html	2026-12-10T16:56:13+00:00	200	120957	e0f5d39da7f59ad836ab3cc957ee7ec56f75b8a3086d69ad77d7db2ae58e896e	allowed	pan-apply
+https://voters.eci.gov.in/guidelines/Form-6_en.pdf	voters.eci.gov.in/form-6-guidelines.pdf	2026-12-10T16:56:23+00:00	200	544037	1cd0a6fde1d8d3ec88da9b17e6e66904e39b9558e58d4d2c8058d5afaa94b4dc	allowed	voter-id
+https://www.eci.gov.in/Documents/Final-ER-FAQ.pdf	eci.gov.in/electoral-roll-faq.pdf	2026-12-10T16:56:33+00:00	200	1395985	a660567efeb622d4155e383e3c7f2ef9c35ec085793e78274d932fafc0abe64e	allowed	voter-id
+https://dcs-dof.gujarat.gov.in/ration-card.htm	dcs-dof.gujarat.gov.in/ration-card-faq.html	2026-12-10T16:57:07+00:00	200	35515	d6d9fa29cded28b705573a2457bf19b42b7eebde21e6fe16414e64662546a764	allowed	ration-card
+https://dcs-dof.gujarat.gov.in/citizen-charter-eng.htm	dcs-dof.gujarat.gov.in/citizen-charter.html	2026-12-10T16:57:12+00:00	200	35515	d6d9fa29cded28b705573a2457bf19b42b7eebde21e6fe16414e64662546a764	allowed	ration-card
+https://dcs-dof.gujarat.gov.in/application-forms.htm	dcs-dof.gujarat.gov.in/application-forms.html	2026-12-10T16:57:17+00:00	200	35515	d6d9fa29cded28b705573a2457bf19b42b7eebde21e6fe16414e64662546a764	allowed	ration-card
+https://www.digitalgujarat.gov.in/Citizen/ServiceDescription.aspx?ServiceID=63	digitalgujarat.gov.in/income-certificate-service-63.html	2026-12-10T16:57:43+00:00	200	40608	96d90f946d4e33a0e48ab68a129b34d032026c78e89064dd121f2bf63d262364	allowed	income-certificate
+https://ahmedabad.gujarat.gov.in/salary-certificate	ahmedabad.gujarat.gov.in/income-certificate.html	2026-12-10T16:58:10+00:00	200	80726	29291b2f3ef70458ee7397f410b94ef642e256728f863f850f3b7684978c27f3	allowed	income-certificate
+https://morbi.nic.in/service/caste-certificate/						robots-unreadable	caste-certificate
+https://collectorgandhinagar.gujarat.gov.in/sc-st-certificate						robots-unreadable	caste-certificate
+https://collectorvadodara.gujarat.gov.in/binanamat-certificate						robots-unreadable	caste-certificate
+https://ahmedabad.gujarat.gov.in/domicil-certificate-issue	ahmedabad.gujarat.gov.in/domicile-certificate.html	2026-12-10T16:59:06+00:00	200	82131	41bdb3fdaeda2f713c7bbd1978d36a7aadf0c90aa71cd55b44de477f83f680fb	allowed	domicile-certificate
+https://morbi.nic.in/service/domicile-certificate/						robots-unreadable	domicile-certificate
+https://www.digitalgujarat.gov.in/Citizen/ServiceDescription.aspx?ServiceID=82	digitalgujarat.gov.in/non-creamy-layer-service-82.html	2026-12-10T16:59:29+00:00	200	40608	d68e807c415b7a9fdab77b096356a44624d240d315d4f28863998dc2e4895c5e	allowed	non-creamy-layer
+https://surat.gujarat.gov.in/non-crimilayer-certificate						robots-unreadable	non-creamy-layer
+https://sje.gujarat.gov.in/dsd/Schemes/2208?lang=english						robots-unreadable	pension
+https://scholarships.gov.in/public/FAQ/OTR%20FAQ%20v1.4.pdf	scholarships.gov.in/otr-faq.pdf	2026-12-10T17:01:03+00:00	200	455290	aab43eb8233e6ce2533bbb23c4e88e55545e1ae460af9501894a8ba736c61e93	allowed	scholarship
+https://scholarships.gov.in/public/FAQ/FAQ_NSP2.0_Students_Ver3_Updated.pdf	scholarships.gov.in/nsp-student-faq.pdf	2026-12-10T17:01:08+00:00	200	3184041	8b2b7c1a96b3bb02e820a559eb2a4e9932e9ea644e319f9ff22728b16e39f025	allowed	scholarship
