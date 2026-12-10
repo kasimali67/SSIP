@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F6">
+<title>EnigmaDoc · Offline</title>
+<link rel="icon" href="/icons/icon.svg">
+<!-- Offline fallback served by sw.js (feature `pwa`). Hindi/Gujarati text: TODO native review. -->
+<style>
+  :root { --bg:#FAF9F6; --surface:#FFFFFF; --ink:#0E1726; --muted:#5B6475; --line:#E7E4DD; --primary:#0F5F5C;
+          --primary-hover:#0B4B49; --accent-soft:#FCF3DC; --accent-line:#F0DDA8; --accent-ink:#7A4F00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 1.125rem/1.55 "Mukta", "Mukta Vaani", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif; }
+  .banner { display:flex; gap:8px; align-items:center; justify-content:center; padding:10px 16px; background:var(--accent-soft);
+            border-bottom:1px solid var(--accent-line); font-size:.9375rem; text-align:center; }
+  .banner b { color:var(--accent-ink); }
+  main { max-width:560px; margin:0 auto; padding:32px 16px 48px; display:flex; flex-direction:column; gap:16px; }
+  .mark { width:56px; height:56px; border-radius:14px; }
+  section { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px;
+            box-shadow:0 1px 2px rgba(14,23,38,.05), 0 1px 3px rgba(14,23,38,.06); }
+  h1 { margin:0 0 4px; font-size:1.5rem; line-height:1.2; font-weight:700; letter-spacing:-.02em; }
+  p { margin:0; color:var(--muted); }
+  button { margin-top:8px; min-height:56px; width:100%; border:0; border-radius:14px; background:var(--primary); color:#fff;
+           font:inherit; font-weight:700; cursor:pointer; }
+  button:hover { background:var(--primary-hover); }
+  button:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+  @media (prefers-reduced-motion: no-preference) { button:active { transform:scale(.98); } }
+</style>
+</head>
+<body>
+  <div class="banner" lang="en"><b>Demo</b> · Not a government site · No money charged</div>
+  <main>
+    <img class="mark" src="/icons/icon.svg" alt="" width="56" height="56">
+    <section lang="gu" data-lang="gu">
+      <h1>તમે ઑફલાઇન છો</h1>
+      <p>પ્રશ્ન પૂછવા કે દસ્તાવેજ વાંચવા માટે ઇન્ટરનેટ જોડો. તમે પહેલાં ખોલેલાં પાનાં કદાચ હજી ખૂલી શકે.</p>
+      <button type="button" data-retry>ફરી પ્રયાસ કરો</button>
+    </section>
+    <section lang="hi" data-lang="hi">
+      <h1>आप ऑफ़लाइन हैं</h1>
+      <p>प्रश्न पूछने या दस्तावेज़ पढ़ने के लिए इंटरनेट से जुड़ें। पहले खोले गए पेज शायद अभी भी खुल सकते हैं।</p>
+      <button type="button" data-retry>फिर से प्रयास करें</button>
+    </section>
+    <section lang="en" data-lang="en">
+      <h1>You are offline</h1>
+      <p>Connect to the internet to ask questions or read documents. Pages you opened before may still open.</p>
+      <button type="button" data-retry>Try again</button>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var chosen = null;
+      try { chosen = localStorage.getItem("preferred-language"); } catch (e) {}
+      var main = document.querySelector("main");
+      var first = chosen && document.querySelector('section[data-lang="' + chosen + '"]');
+      if (first) { main.insertBefore(first, main.querySelector("section")); document.documentElement.lang = chosen; }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-retry]"), function (button) {
+        button.addEventListener("click", function () { location.reload(); });
+      });
+    })();
+  </script>
+</body>
+</html>

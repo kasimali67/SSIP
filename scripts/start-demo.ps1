@@ -26,6 +26,11 @@
 .PARAMETER NoBrowser
   Do not open the browser.
 
+.PARAMETER Preset
+  round1 (default, the frozen round 1 feature set) or round2 (adds eligibility, feedback,
+  practice PDF, tracker, installable app, streaming, Impact page). Only FEATURE_PRESET for
+  these two processes changes; backend/.env is not touched.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1
 .EXAMPLE
@@ -37,7 +42,9 @@ param(
     [switch]$GroqFirst,
     [switch]$Restart,
     [switch]$Rebuild,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    [ValidateSet("round1", "round2")]
+    [string]$Preset = "round1"
 )
 
 $ErrorActionPreference = "Stop"
@@ -84,7 +91,7 @@ foreach ($port in 8000, 3000) {
 
 # Demo settings for the two child processes only.
 $env:APP_PROFILE = "demo"
-$env:FEATURE_PRESET = "round1"
+$env:FEATURE_PRESET = $Preset
 $env:DEMO_CACHE_RECORD = "false"
 $env:DEMO_OFFLINE = if ($Offline) { "true" } else { "false" }
 if ($GroqFirst) {
@@ -92,12 +99,16 @@ if ($GroqFirst) {
     $env:LLM_FALLBACK = "gemini"
 }
 $env:NEXT_PUBLIC_APP_PROFILE = "demo"
-$env:NEXT_PUBLIC_FEATURE_PRESET = "round1"
+$env:NEXT_PUBLIC_FEATURE_PRESET = $Preset
 
-if ($Rebuild -or -not (Test-Path (Join-Path $Frontend ".next\BUILD_ID"))) {
-    Write-Step "Building the frontend (about a minute)"
+# NEXT_PUBLIC_* values are fixed at build time, so a build made for the other preset is rebuilt.
+$PresetMarker = Join-Path $Frontend ".next\enigmadoc-preset.txt"
+$BuiltPreset = if (Test-Path $PresetMarker) { (Get-Content $PresetMarker -Raw).Trim() } else { "" }
+if ($Rebuild -or -not (Test-Path (Join-Path $Frontend ".next\BUILD_ID")) -or $BuiltPreset -ne $Preset) {
+    Write-Step "Building the frontend for preset $Preset (about a minute)"
     & npm.cmd --prefix $Frontend run build
     if ($LASTEXITCODE -ne 0) { throw "Frontend build failed." }
+    Set-Content -Path $PresetMarker -Value $Preset -Encoding ascii
 }
 
 Write-Step "Starting the backend on :8000"

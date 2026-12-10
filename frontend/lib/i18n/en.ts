@@ -414,7 +414,7 @@ export const en = {
   // Application tracker (round 2)
   "track.title": "My applications",
   "track.lead": "Keep track of your own steps. Saved only on this device.",
-  "track.notice": "Demo: EnigmaDoc cannot see the office's status. You tick each step yourself.",
+  "track.notice": "EnigmaDoc cannot see the office's status. You tick each step yourself.",
   "track.empty.title": "No applications yet",
   "track.empty.body": "Finish the demo steps of a service and it appears here.",
   "track.ref": "Reference (demo): {ref}",

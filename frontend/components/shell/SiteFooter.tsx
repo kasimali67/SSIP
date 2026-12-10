@@ -2,6 +2,7 @@
 
 import { Github, RotateCcw } from "lucide-react";
 
+import { InstallAppButton } from "@/components/shell/PwaSetup";
 import { useFeatures } from "@/lib/features";
 import { useLanguage } from "@/lib/LanguageContext";
 import { resetDemo } from "@/lib/resetDemo";
@@ -22,6 +23,7 @@ export function SiteFooter() {
         <p>{t("footer.poc")}</p>
         <p>{t("footer.demo")}</p>
         <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
+          <InstallAppButton />
           {showReset ? (
             <button type="button" onClick={resetDemo} title={t("footer.resetDemoHint")} className={LINK_CLASS}>
               <RotateCcw aria-hidden className="size-5" />
