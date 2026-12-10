@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 _BACKEND_DIR = Path(__file__).resolve().parents[2]
 _DEFAULT_BROWSERS_PATH = _BACKEND_DIR / ".playwright-browsers"
-_DEFAULT_PORTAL_URL = "http://localhost:3000/mock-uidai.html"
+_DEFAULT_PORTAL_URL = "http://localhost:3000/mock-id-portal.html"
 
 # Demo-sandbox origins only. Anything else is refused before Playwright runs.
 _ALLOWED_ORIGINS = frozenset({"http://localhost:3000", "http://127.0.0.1:3000"})

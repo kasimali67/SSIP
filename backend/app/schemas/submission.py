@@ -26,7 +26,7 @@ class SubmissionRequest(BaseModel):
 
     citizen: CitizenPayload
     portal_url: str = Field(
-        default="http://localhost:3000/mock-uidai.html",
+        default="http://localhost:3000/mock-id-portal.html",
         description="Target portal URL that Playwright will open.",
     )
 
