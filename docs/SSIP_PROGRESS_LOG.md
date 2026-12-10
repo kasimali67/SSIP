@@ -219,3 +219,62 @@ None for this phase: no screen changed. The Phase 0 baseline screenshots still d
 - Hindi and Gujarati text was written with AI help and needs a native speaker's review: `frontend/lib/i18n/hi.ts`, `frontend/lib/i18n/gu.ts`, `LANGUAGE_SAMPLES` in `lib/i18n/dictionaries.ts`, and the example screen in `components/home/HeroPhone.tsx`.
 - The service-page chat still uses a sample result for an attached document (clearly labelled "Sample details (demo)"). Phase 3 connects it to the real reading endpoint.
 - The knowledge base, embeddings and evaluation (known problems 4 to 6) are still open. They are planned for Phases 2 to 4.
+
+---
+
+## 2026-12-10 — Phase 2: architecture core (demo and full profiles)
+
+### What was built
+- **Two profiles behind one setting.** `APP_PROFILE=demo` runs on a laptop with no database server; `APP_PROFILE=full` uses Supabase Postgres, pgvector and Sarvam. Each part (database, retrieval, language model, translation, speech, OCR, sign-in) has a small interface, and a factory picks the implementation from the settings. The existing code was moved behind these interfaces; the 28 earlier tests still pass unchanged.
+- **Demo profile:**
+  - a SQLite database file, created at start-up;
+  - a local search index over the knowledge base and checklists, rebuilt automatically when the files change;
+  - a language-model chain, Gemini then Groq, with timeouts and retries;
+  - answers written directly in the user's language;
+  - Gemini reading document photos;
+  - a store of saved real answers, used when no provider can be reached.
+- **Full profile** (tested only with simulated network calls, no real calls): Supabase Postgres with pgvector search, Sarvam translation, Sarvam speech-to-text and text-to-speech endpoints, and Supabase sign-in tokens (JWKS or the older shared secret).
+- **Multilingual search.** The English-only embedding model was replaced by `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensions, about 50 languages including Hindi and Gujarati). A Gujarati or Hindi question is searched as asked, without translating it first. Known problem 5 is fixed.
+- **Every answer says who answered.** Responses carry `provider` (gemini, groq, saved_demo, or none) and `fallback_used`. If no official text matches the question, the language model is not called and the answer is "I could not find this in the official rules", in the chosen language.
+- **`GET /health`** reports the profile, the preset, the active implementation of each part, the embeddings model, the index size and the number of saved answers. It never shows key values.
+- **One ingest script** for both targets: `python scripts/ingest_documents.py --target local|pgvector`.
+- **Documentation:** `docs/ARCHITECTURE.md` (diagrams of both profiles and what each part does) and `docs/ROUND2_SETUP.md` (Supabase set-up, migrations, ingest, switching to the full profile, and how to switch back).
+- **Change after the real smoke test:** Gemini now asks for "low" thinking (`GEMINI_THINKING_LEVEL`). The time limit per call is 15 s, and a timed-out call is not retried, so the chain reaches Groq sooner.
+
+### Real provider check (run 2026-12-10, `backend/scripts/smoke_llm.py`, 4 calls in total)
+| Provider and model | First run | After the change |
+|---|---|---|
+| Groq `openai/gpt-oss-120b` | OK, 0.83 s | OK, 0.98 s |
+| Gemini `gemini-3.8-flash` | Failed: timed out twice at 20 s | OK, 13.13 s (the first try got a "high demand" error and was retried) |
+
+A separate diagnostic call with low thinking answered in 9.17 s; a call with default settings got a 503 "high demand" error. Gemini is slow and overloaded at the moment, so Groq answers faster. The provider order for the live demo is decided in Phase 4.
+
+### Files changed
+- New (backend): `app/services/llm/` (base, chain, gemini, openai_compatible), `app/services/retrieval/` (base, chunking, local_index, pgvector), `app/services/demo_cache.py`, `app/services/speech.py`, `app/services/system_status.py`, `app/routes/speech.py`, `app/schemas/speech.py`, `scripts/smoke_llm.py`, tests `test_auth.py`, `test_demo_profile_e2e.py`, `test_language_strategy.py`, `test_llm_chain.py`, `test_ocr_gemini.py`, `test_retrieval.py`, `test_sarvam.py`, `tests/conftest.py` (blocks real network calls in tests)
+- Changed (backend): `app/core/config.py`, `app/core/security.py`, `app/db.py`, `app/main.py`, all models (portable column types), `app/routes/ocr.py`, `app/routes/rag.py`, `app/schemas/rag.py`, `app/services/embeddings.py`, `i18n.py`, `llm_client.py`, `ocr/providers.py`, `rag_engine.py`, `structuring.py`, `scripts/ingest_documents.py`, `requirements.txt` (added `aiosqlite`, `numpy`; `python-jose` replaced by `pyjwt[crypto]`), `.env.example`
+- Changed (frontend): `lib/api.ts` (new response fields)
+- New docs: `docs/ARCHITECTURE.md`, `docs/ROUND2_SETUP.md`
+
+### How to demo it
+1. `cd backend; .venv\Scripts\python -m uvicorn app.main:app --port 8000`
+2. Open http://127.0.0.1:8000/health: profile `demo`, preset `round1`, LLM chain gemini → groq → saved_demo, OCR chain gemini_vision → tesseract → demo_fixture.
+3. `cd backend; .venv\Scripts\python scripts\smoke_llm.py` prints OK or FAILED per provider (never the keys).
+
+### Screenshots
+- `docs/screenshots/phase2/`: every route at 390 and 1440 px (landing also at 360 and 768) in EN, HI and GU, the language picker, the landing page at A++. No screen changed in this phase; these confirm nothing broke.
+- `docs/screenshots/phase2/health.json`: the `/health` response from 2026-12-10.
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 86 passed (28 earlier + 58 new), 3 warnings (2 library deprecations; fastembed notes the model's pooling), 8.25 s |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success (11 routes) |
+| `verify_ui.py` | 59 checks, 0 problems |
+
+### Open issues
+- The knowledge base is still tiny: the local index holds 7 chunks. Phase 7 replaces it with official public pages.
+- The OCR demo fixture still uses a realistic-looking name; Phase 3 changes it to specimen data.
+- The full profile has only been tested with simulated network calls. It needs a Supabase project and a Sarvam key (see `docs/ROUND2_SETUP.md`).
+- Gemini answered slowly on the test day (9 to 13 s).
