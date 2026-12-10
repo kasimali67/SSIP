@@ -37,3 +37,9 @@ tsconfig.tsbuildinfo
 
 # Private design reference material (never commit)
 design-refs/
+
+# Claude Code: personal overrides stay local (project settings.json is committed)
+.claude/settings.local.json
+
+# Local scratch space inside the repo (reads outside the repo are blocked)
+.tmp/
