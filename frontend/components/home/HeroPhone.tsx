@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpenCheck, Check, FileText, FlaskConical, Languages, ListChecks, Mic, SendHorizontal, ThumbsUp, Volume2 } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, Check, FileText, FlaskConical, Languages, ListChecks, Mic, SendHorizontal, Volume2 } from "lucide-react";
 
 /**
  * Static picture of the chat answer screen (Gujarati, specimen content) for the
@@ -72,7 +72,6 @@ export function HeroPhone() {
               </div>
               <div className="-mx-4 -mb-4 mt-4 flex gap-1 border-t border-line px-2 py-1 text-caption font-semibold text-muted">
                 <span className="inline-flex min-h-12 items-center gap-1.5 px-2.5"><Volume2 className="size-5" />સાંભળો</span>
-                <span className="inline-flex min-h-12 items-center gap-1.5 px-2.5"><ThumbsUp className="size-5" />ઉપયોગી</span>
                 <span className="ml-auto inline-flex min-h-12 items-center gap-1.5 px-2.5"><ListChecks className="size-5" />યાદી બનાવો</span>
               </div>
             </div>

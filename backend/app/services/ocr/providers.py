@@ -136,7 +136,8 @@ _GEMINI_OCR_PROMPT = (
     "lines: every printed text line, top to bottom, exactly as printed in its own script; "
     "clear=false when the line is blurred, cut off or partly guessed. "
     "line: the 0-based index in lines the value was read from. "
-    "name: the document holder's full name (not a father's/husband's name, not the authority). "
+    "name: the document holder's full name in Latin script if printed, copied exactly with every "
+    "word of its line, even a word such as Specimen (not a father's/husband's name, not the authority). "
     "dob: YYYY-MM-DD, or YYYY if only the year is printed. gender: M, F or T. "
     "Use null when a field is not printed. Never guess or invent text."
 )
@@ -245,7 +246,9 @@ async def run_ocr(image_png: bytes) -> OcrText:
         try:
             result = await asyncio.wait_for(provider.extract(image_png), timeout=settings.ocr_timeout_seconds)
         except Exception as exc:  # noqa: BLE001 - fall through to the next provider
-            logger.warning("ocr_provider_failed", extra={"provider": provider.name, "reason": type(exc).__name__})
+            reason = type(exc).__name__  # type only: exception text may contain request URLs
+            logger.warning("ocr_provider_failed provider=%s reason=%s", provider.name, reason,
+                           extra={"provider": provider.name, "reason": reason})
             continue
         if result.lines:
             return result

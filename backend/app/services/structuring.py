@@ -87,7 +87,8 @@ _SYSTEM_PROMPT = (
     "You extract fields from OCR text of Indian identity documents. Lines are numbered. "
     "Return ONLY a JSON object with keys name, dob, gender. Each value is an object "
     '{"value": string or null, "line": integer or null}, where line is the number of the '
-    "line the value was read from. name: the document holder's full name exactly as printed "
+    "line the value was read from. name: the document holder's full name exactly as printed, "
+    "every word of that line kept, even a word that looks like a label such as Specimen "
     "(not a father's or husband's name, not the issuing authority). dob: date of birth as "
     "YYYY-MM-DD, or YYYY if only the year is printed. gender: M, F or T. Use null when a "
     "field is not printed. Never guess. ID numbers appear as [ID]; ignore them."
@@ -178,13 +179,15 @@ def _extract_with_rules(lines: list[OcrLine]) -> tuple[ExtractedField, Extracted
         if gender.value is None and (code := _gender_in(line.text)):
             gender = ExtractedField(code, round(line.confidence * RULES_PENALTY, 2))
         is_candidate_name = (
-            name.value is None
-            and not any(ch.isdigit() for ch in line.text)
+            not any(ch.isdigit() for ch in line.text)
             and not upper_tokens & _HEADER_WORDS
             and 2 <= len(line.text.split()) <= 4
         )
-        if is_candidate_name:
-            name = ExtractedField(line.text.strip(), round(line.confidence * RULES_PENALTY, 2))
+        # The clearest candidate wins: a script the OCR cannot read (e.g. Gujarati without
+        # the guj language data) comes out as low-confidence noise before the real name.
+        candidate_confidence = round(line.confidence * RULES_PENALTY, 2)
+        if is_candidate_name and (name.value is None or candidate_confidence > name.confidence):
+            name = ExtractedField(line.text.strip(), candidate_confidence)
     return name, dob, gender
 
 

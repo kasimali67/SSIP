@@ -99,8 +99,10 @@ class GeminiProvider:
                     timeout=self._settings.llm_timeout_seconds,
                 )
             except Exception as exc:  # noqa: BLE001 - any SDK/network error is retryable once
-                last_reason = type(exc).__name__
-                logger.warning("gemini_error", extra={"reason": last_reason, "model": model})
+                code = getattr(exc, "code", None)  # google-genai APIError: HTTP status (429, 503, ...)
+                last_reason = type(exc).__name__ + (f":{code}" if isinstance(code, int) else "")
+                logger.warning("gemini_error model=%s reason=%s", model, last_reason,
+                               extra={"reason": last_reason, "model": model})
                 is_last = attempt == len(attempts) - 1
                 # A timeout already cost the full budget: retry only on a different model.
                 timed_out = isinstance(exc, asyncio.TimeoutError | TimeoutError)

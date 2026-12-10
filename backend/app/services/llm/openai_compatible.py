@@ -92,7 +92,8 @@ class OpenAICompatibleProvider:
                     last_reason = f"http_{response.status_code}"
                     if response.status_code not in _RETRYABLE_STATUS:
                         break
-                logger.warning("llm_provider_error", extra={"provider": self.name, "reason": last_reason})
+                logger.warning("llm_provider_error provider=%s reason=%s", self.name, last_reason,
+                               extra={"provider": self.name, "reason": last_reason})
                 if attempt < self._settings.llm_retries:
                     await asyncio.sleep(_BACKOFF_BASE * 2**attempt)
         raise LLMUnavailable(f"{self.name}_error:{last_reason}")

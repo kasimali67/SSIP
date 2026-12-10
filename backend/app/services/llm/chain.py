@@ -51,7 +51,8 @@ class LLMChain:
             try:
                 text = await provider.generate(system=system, user=user, json_mode=json_mode, image=image)
             except LLMUnavailable as exc:
-                logger.warning("llm_chain_provider_failed", extra={"provider": provider.name, "reason": str(exc)})
+                logger.warning("llm_chain_provider_failed provider=%s reason=%s", provider.name, exc,
+                               extra={"provider": provider.name, "reason": str(exc)})
                 reasons.append(str(exc))
                 continue
             return LLMResult(text=text, provider=provider.name, fallback_used=position > 0)

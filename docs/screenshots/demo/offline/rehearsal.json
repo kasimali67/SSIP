@@ -1,0 +1,69 @@
+{
+  "label": "offline",
+  "run_at": "2026-12-10T18:58:06",
+  "base_url": "http://127.0.0.1:3000",
+  "machine_seconds_total": 19.0,
+  "steps": [
+    {
+      "step": "language picker -> home",
+      "seconds": 2.7
+    },
+    {
+      "step": "sample document read",
+      "seconds": 2.6,
+      "read_name": "Specimen Kumar Patel",
+      "provider": "tesseract",
+      "is_demo": false
+    },
+    {
+      "step": "confirm + sandbox check",
+      "seconds": 1.5
+    },
+    {
+      "step": "document checklist",
+      "seconds": 0.98
+    },
+    {
+      "step": "ask (gu)",
+      "seconds": 3.08,
+      "provider": "saved_demo",
+      "fallback_used": true,
+      "found": true,
+      "sources": [
+        "checklists/ration-card.md",
+        "checklists/ration-card-renewal.md"
+      ]
+    },
+    {
+      "step": "ask (hi)",
+      "seconds": 1.6,
+      "provider": "saved_demo",
+      "fallback_used": true,
+      "found": true,
+      "sources": [
+        "checklists/ration-card-renewal.md"
+      ]
+    },
+    {
+      "step": "ask (en)",
+      "seconds": 1.62,
+      "provider": "saved_demo",
+      "fallback_used": true,
+      "found": true,
+      "sources": [
+        "checklists/ration-card.md",
+        "checklists/ration-card-renewal.md"
+      ]
+    },
+    {
+      "step": "ask (refused)",
+      "seconds": 1.07,
+      "provider": "none",
+      "found": false
+    },
+    {
+      "step": "reset demo",
+      "seconds": 0.59
+    }
+  ]
+}
