@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Camera, FileSearch, Loader2, ShieldCheck } from "lucide-react";
+
+import { IconTile } from "@/components/common/IconTile";
+import { EmptyState, ErrorState, SkeletonCard } from "@/components/common/States";
+import { BottomActionBar } from "@/components/shell/BottomActionBar";
 import { Button } from "@/components/ui/button";
-import { StepProgress } from "@/components/civic/StepProgress";
+import { Card } from "@/components/ui/card";
 import { VerificationResult } from "@/components/verification/VerificationResult";
 import { useLanguage } from "@/lib/LanguageContext";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
@@ -62,54 +66,61 @@ export function VerifyFlow() {
 
   return (
     <div className="flex flex-col gap-6">
-      <StepProgress current={3} />
-      <h1 className="text-2xl font-bold text-[var(--civic-ink)]">{t("verify.title")}</h1>
-
       {phase.kind === "idle" &&
         (phase.fields ? (
-          <>
-            <p className="text-lg">{t("verify.intro")}</p>
-            <Button onClick={begin} className="h-14 rounded-xl bg-[var(--civic-ink)] text-lg font-semibold text-white hover:bg-[var(--civic-ink-hover)]">
-              {t("actions.verifyDigilocker")}
-            </Button>
-          </>
+          <Card className="flex flex-col gap-4 p-4 md:p-6">
+            <div className="flex items-start gap-3">
+              <IconTile icon={ShieldCheck} />
+              <p className="text-body text-ink">{t("verify.intro")}</p>
+            </div>
+            <BottomActionBar>
+              <Button onClick={begin} className="flex-1 md:flex-none">
+                <ShieldCheck aria-hidden />
+                {t("actions.verifyDigilocker")}
+              </Button>
+            </BottomActionBar>
+          </Card>
         ) : (
           <NoDocument />
         ))}
 
       {(phase.kind === "redirecting" || phase.kind === "verifying") && (
-        <p role="status" className="flex items-center gap-3 text-lg font-medium">
-          <Loader2 aria-hidden className="h-6 w-6 animate-spin" />
-          {t(phase.kind === "redirecting" ? "verify.redirecting" : "verify.working")}
-        </p>
+        <div className="flex flex-col gap-3">
+          <p role="status" className="flex items-center gap-3 text-body font-semibold text-ink">
+            <Loader2 aria-hidden className="size-6 animate-spin text-primary" />
+            {t(phase.kind === "redirecting" ? "verify.redirecting" : "verify.working")}
+          </p>
+          <SkeletonCard lines={3} />
+        </div>
       )}
 
       {phase.kind === "done" && <VerificationResult result={phase.result} />}
 
-      {phase.kind === "error" && (
-        <div role="alert" className="flex flex-col gap-4">
-          <p className="text-lg">{t(phase.message)}</p>
-          {phase.canRetry ? (
-            <Button onClick={begin} variant="outline" className="h-14 rounded-xl border-2 border-slate-500 text-lg font-semibold">
-              {t("actions.tryAgain")}
-            </Button>
-          ) : (
-            <NoDocument />
-          )}
-        </div>
-      )}
+      {phase.kind === "error" &&
+        (phase.canRetry ? (
+          <ErrorState body={t(phase.message)} onRetry={begin} />
+        ) : (
+          <NoDocument message={phase.message} />
+        ))}
     </div>
   );
 }
 
-function NoDocument() {
+function NoDocument({ message = "verify.noDocument" }: { message?: TranslationKey }) {
   const { t } = useLanguage();
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-lg">{t("verify.noDocument")}</p>
-      <Button asChild className="h-14 rounded-xl bg-[var(--civic-ink)] text-lg font-semibold text-white hover:bg-[var(--civic-ink-hover)]">
-        <Link href="/upload">{t("actions.uploadDocument")}</Link>
-      </Button>
-    </div>
+    <EmptyState
+      icon={FileSearch}
+      title={t("state.emptyTitle")}
+      body={t(message)}
+      action={
+        <Button asChild>
+          <Link href="/upload">
+            <Camera aria-hidden />
+            {t("actions.uploadDocument")}
+          </Link>
+        </Button>
+      }
+    />
   );
 }

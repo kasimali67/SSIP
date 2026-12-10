@@ -8,22 +8,17 @@ import {
   useRef,
   useState,
   type ChangeEvent,
-  type DragEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import {
-  CircleCheck,
-  Mic,
-  Paperclip,
-  Send,
-  ShieldCheck,
-  TriangleAlert,
-  UploadCloud,
-} from "lucide-react";
+import { BookOpenCheck, CircleCheck, FileText, FlaskConical, Mic, MicOff, Paperclip, SendHorizontal, ShieldCheck, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { queryRag } from "@/lib/api";
+import { LOCALE_TAGS, type TranslationKey } from "@/lib/i18n/dictionaries";
+import { useLanguage } from "@/lib/LanguageContext";
+import { createSpeechRecognition, type SpeechRecognitionInstance } from "@/lib/speech";
+import { cn } from "@/lib/utils";
 
 export type OcrFields = {
   name: string;
@@ -32,8 +27,9 @@ export type OcrFields = {
 };
 
 export type BotContent =
-  | { type: "text"; text: string; sources?: string[] }
-  | { type: "uploadPrompt" }
+  | { type: "welcome" }
+  | { type: "text"; text: string; sources?: string[]; lang?: string }
+  | { type: "notice"; key: TranslationKey }
   | { type: "ocrResult" }
   | { type: "digilocker" }
   | { type: "receipt"; urn: string };
@@ -47,190 +43,89 @@ export type ChatHandle = {
   quickPrompt: (text: string) => void;
 };
 
-const MOCK_OCR: OcrFields = {
-  name: "Ramesh Kumar Patel",
-  dob: "15/08/1985",
-  idNumber: "XXXX-XXXX-4821",
+// TODO(Phase 3): replace this sample with the real result of POST /api/ocr/extract.
+// Obvious specimen data only; it is labelled "Sample details (demo)" on screen.
+const SAMPLE_OCR: OcrFields = {
+  name: "SPECIMEN PATEL",
+  dob: "01/01/1990",
+  idNumber: "XXXX-XXXX-4321",
 };
 
-const MOCK_CONFIDENCES: Record<keyof OcrFields, number> = {
+const SAMPLE_CONFIDENCES: Record<keyof OcrFields, number> = {
   name: 0.93,
   dob: 0.71,
   idNumber: 0.96,
 };
 
+const FIELD_LABELS: Record<keyof OcrFields, TranslationKey> = {
+  name: "fields.name",
+  dob: "fields.dob",
+  idNumber: "fields.idLast4",
+};
+
 const LOW_CONFIDENCE = 0.75;
 const OTP_LENGTH = 6;
 
-const DEMO_ADDRESS = "12, Gandhi Nagar, Ahmedabad, Gujarat - 380001";
-
-const CARD =
-  "max-w-[85%] rounded-2xl border border-slate-200 bg-white shadow-sm border-t-4 border-t-blue-600";
+const BOT_CARD = "max-w-[92%] rounded-[6px_20px_20px_20px] border border-line bg-surface p-4 shadow-1";
 
 function id(): string {
-  // Try to use crypto if available, otherwise fallback to Math.random
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-    return crypto.randomUUID();
-  }
-  return Math.random().toString(36).substring(2, 15);
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return Math.random().toString(36).slice(2, 15);
 }
 
-function initialMessages(): ChatMessage[] {
-  return [
-    {
-      id: id(),
-      role: "bot",
-      content: {
-        type: "text",
-        text: "Hi! Ask me about a government service, for example \u201cWhat documents do I need for a new PAN card?\u201d",
-      },
-    },
-  ];
-}
+const initialMessages = (): ChatMessage[] => [{ id: id(), role: "bot", content: { type: "welcome" } }];
 
-interface SpeechRecognitionEventLike {
-  results: ArrayLike<ArrayLike<{ transcript: string }>>;
-}
-
-interface SpeechRecognitionInstance {
-  lang: string;
-  interimResults: boolean;
-  continuous: boolean;
-  start: () => void;
-  stop: () => void;
-  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-}
-
-type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
-
-function createSpeechRecognition(): SpeechRecognitionInstance | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-  const scope = window as unknown as {
-    SpeechRecognition?: SpeechRecognitionConstructor;
-    webkitSpeechRecognition?: SpeechRecognitionConstructor;
-  };
-  const Constructor = scope.SpeechRecognition ?? scope.webkitSpeechRecognition;
-  return Constructor ? new Constructor() : null;
-}
-
-function UploadPrompt({ onFile }: { onFile: (file: File) => void }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  function handleDrop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    const dropped = event.dataTransfer.files.item(0);
-    if (dropped) {
-      onFile(dropped);
-    }
-  }
-
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const chosen = event.target.files?.item(0);
-    if (chosen) {
-      onFile(chosen);
-    }
-    event.target.value = "";
-  }
+function SampleResultCard({ onConfirm }: { onConfirm: () => void }) {
+  const { t } = useLanguage();
+  const [fields, setFields] = useState<OcrFields>(SAMPLE_OCR);
 
   return (
-    <div className="space-y-2">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={() => inputRef.current?.click()}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            inputRef.current?.click();
-          }
-        }}
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={handleDrop}
-        className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-center hover:border-blue-600"
-      >
-        <UploadCloud className="h-7 w-7 text-slate-500" />
-        <p className="text-sm font-medium text-slate-700">
-          Drop a document here or click to upload
-        </p>
-        <p className="text-xs text-slate-500">PNG, JPG or PDF</p>
-      </div>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*,.pdf"
-        className="hidden"
-        onChange={handleChange}
-      />
-    </div>
-  );
-}
-
-function OcrResultCard({ onConfirm }: { onConfirm: () => void }) {
-  const [fields, setFields] = useState<OcrFields>(MOCK_OCR);
-
-  function updateField(key: keyof OcrFields, value: string) {
-    setFields((current) => ({ ...current, [key]: value }));
-  }
-
-  return (
-    <div className={`${CARD} space-y-3 px-4 py-3`}>
-      <p className="text-sm font-medium text-slate-700">
-        I read these details from your document. Check and correct them.
+    <div className={cn(BOT_CARD, "flex w-full flex-col gap-3")}>
+      <p className="flex items-center gap-2 text-small font-semibold text-accent-ink">
+        <FlaskConical aria-hidden className="size-5 shrink-0" />
+        {t("chat.sample.title")}
       </p>
       {(Object.keys(fields) as Array<keyof OcrFields>).map((key) => {
-        const confidence = MOCK_CONFIDENCES[key];
+        const confidence = SAMPLE_CONFIDENCES[key];
         const low = confidence < LOW_CONFIDENCE;
+        const inputId = `sample-${key}`;
         return (
-          <div key={key} className="space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">
-                {key === "name" ? "Full name" : key === "dob" ? "Date of birth" : "ID number"}
-              </span>
+          <div key={key} className="flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor={inputId} className="text-small font-semibold text-ink">
+                {t(FIELD_LABELS[key])}
+              </label>
               <span
-                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs tracking-wider ${
-                  low
-                    ? "border-amber-400 bg-amber-50 text-amber-700"
-                    : "border-emerald-600 bg-emerald-50 text-emerald-700"
-                }`}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full border px-2.5 text-caption font-bold tabular-nums",
+                  low ? "border-accent-line bg-accent-soft text-accent-ink" : "border-primary-line bg-primary-soft text-primary",
+                )}
               >
-                {low ? <TriangleAlert className="h-3 w-3" /> : null}
+                {low ? <TriangleAlert aria-hidden className="size-4" /> : null}
                 {Math.round(confidence * 100)}%
               </span>
             </div>
             <Input
+              id={inputId}
               value={fields[key]}
               inputMode={key === "idNumber" ? "numeric" : "text"}
-              onChange={(event) => updateField(key, event.target.value)}
-              className={
-                low
-                  ? "border-amber-400 bg-white text-slate-900"
-                  : "bg-white text-slate-900"
-              }
+              aria-invalid={low || undefined}
+              onChange={(event) => setFields((current) => ({ ...current, [key]: event.target.value }))}
+              className={low ? "border-accent" : undefined}
             />
+            {low ? <p className="text-caption text-accent-ink">{t("status.lowConfidence")}</p> : null}
           </div>
         );
       })}
-      <Button
-        type="button"
-        className="w-full rounded-xl bg-blue-600 font-medium text-white transition-all hover:bg-blue-700"
-        onClick={onConfirm}
-      >
-        Confirm
+      <Button block size="sm" onClick={onConfirm}>
+        {t("chat.confirm")}
       </Button>
     </div>
   );
 }
 
-function DigiLockerCard({
-  onMatch,
-  onMismatch,
-}: {
-  onMatch: () => void;
-  onMismatch: () => void;
-}) {
+function SandboxOtpCard({ onMatch, onMismatch }: { onMatch: () => void; onMismatch: () => void }) {
+  const { t } = useLanguage();
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const inputs = useRef<Array<HTMLInputElement | null>>([]);
   const ready = digits.every((digit) => digit !== "");
@@ -238,93 +133,77 @@ function DigiLockerCard({
   function setDigit(index: number, value: string) {
     const digit = value.replace(/\D/g, "").slice(-1);
     setDigits((current) => current.map((d, i) => (i === index ? digit : d)));
-    if (digit && index < OTP_LENGTH - 1) {
-      inputs.current[index + 1]?.focus();
-    }
+    if (digit && index < OTP_LENGTH - 1) inputs.current[index + 1]?.focus();
   }
 
   function handleKeyDown(index: number, event: ReactKeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Backspace" && digits[index] === "" && index > 0) {
-      inputs.current[index - 1]?.focus();
-    }
+    if (event.key === "Backspace" && digits[index] === "" && index > 0) inputs.current[index - 1]?.focus();
   }
 
   return (
-    <div className={`${CARD} space-y-3 px-4 py-3`}>
-      <div className="flex items-center gap-2">
-        <ShieldCheck className="h-5 w-5 text-blue-600" />
-        <p className="text-sm font-medium text-slate-800">DigiLocker verification</p>
-      </div>
-      <p className="text-sm text-slate-600">
-        Enter the 6-digit OTP shown in your DigiLocker app.
+    <div className={cn(BOT_CARD, "flex w-full flex-col gap-3")}>
+      <p className="flex items-center gap-2 text-small font-bold text-primary">
+        <ShieldCheck aria-hidden className="size-5" />
+        {t("chat.otp.title")}
       </p>
-      <div className="flex justify-center gap-2">
+      <p className="text-small text-ink">{t("chat.otp.body")}</p>
+      <div className="grid grid-cols-6 gap-1.5">
         {digits.map((digit, index) => (
           <Input
             key={index}
-            ref={(el) => {
-              inputs.current[index] = el;
+            ref={(element) => {
+              inputs.current[index] = element;
             }}
             value={digit}
             inputMode="numeric"
             maxLength={1}
+            aria-label={t("chat.otp.digit", { n: index + 1 })}
             onChange={(event) => setDigit(index, event.target.value)}
             onKeyDown={(event) => handleKeyDown(index, event)}
-            className="h-14 w-12 rounded-lg border-slate-300 bg-white text-center text-xl font-bold text-slate-900 focus:ring-blue-600"
+            className="px-0 text-center text-[1.25rem] font-bold"
           />
         ))}
       </div>
-      <div className="flex gap-2">
-        <Button
-          type="button"
-          className="flex-1 rounded-xl bg-blue-600 font-medium text-white transition-all hover:bg-blue-700"
-          disabled={!ready}
-          onClick={onMatch}
-        >
-          Simulate Match
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button size="sm" className="flex-1" disabled={!ready} onClick={onMatch}>
+          {t("chat.otp.match")}
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="flex-1 rounded-xl border-slate-300 text-slate-600 hover:bg-slate-100"
-          disabled={!ready}
-          onClick={onMismatch}
-        >
-          Simulate Mismatch
+        <Button size="sm" variant="secondary" className="flex-1" disabled={!ready} onClick={onMismatch}>
+          {t("chat.otp.mismatch")}
         </Button>
       </div>
     </div>
   );
 }
 
-function ReceiptCard({ urn }: { urn: string }) {
+function SavedCard({ urn }: { urn: string }) {
+  const { t } = useLanguage();
   return (
-    <div className={`${CARD} flex items-start gap-3 px-4 py-4`}>
-      <CircleCheck className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" />
-      <div>
-        <p className="font-semibold text-emerald-700">Request submitted</p>
-        <p className="mt-1 text-sm text-slate-500">Your update request number is:</p>
-        <p className="mt-1 rounded-md border border-emerald-600 bg-emerald-50 px-2 py-1 font-mono tracking-wider text-emerald-700">
-          {urn}
-        </p>
+    <div className={cn(BOT_CARD, "flex items-start gap-3")}>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-white">
+        <CircleCheck aria-hidden className="size-[18px]" strokeWidth={2.25} />
+      </span>
+      <div className="min-w-0">
+        <p className="font-bold text-ink">{t("chat.saved.title")}</p>
+        <p className="mt-1 text-small text-muted">{t("chat.saved.body")}</p>
+        <p className="mt-1.5 inline-block rounded-mark bg-primary-soft px-2.5 py-1 font-bold tabular-nums tracking-[0.02em] text-primary">{urn}</p>
       </div>
     </div>
   );
 }
 
-export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
-  _props,
-  ref,
-) {
+/** Service-page assistant. Fills the height of its container. */
+export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(_props, ref) {
+  const { t, lang } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
   const [listening, setListening] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TranslationKey | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const appendUser = useCallback((text: string) => {
     setMessages((current) => [...current, { id: id(), role: "user", text }]);
@@ -339,23 +218,15 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
       setLoading(true);
       setError(null);
       try {
-        const response = await queryRag(question, "en");
-        appendBot({
-          type: "text",
-          text: response.answer,
-          sources: response.sources,
-        });
-      } catch (cause) {
-        setError(
-          cause instanceof Error
-            ? cause.message
-            : "The assistant is unavailable right now. Try again in a minute.",
-        );
+        const response = await queryRag(question, lang);
+        appendBot({ type: "text", text: response.answer, sources: response.sources, lang });
+      } catch {
+        setError("ask.error");
       } finally {
         setLoading(false);
       }
     },
-    [appendBot],
+    [appendBot, lang],
   );
 
   useImperativeHandle(
@@ -373,34 +244,27 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
     [appendUser, ask],
   );
 
+  // Scroll inside the chat panel only (scrollIntoView would also scroll the page).
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    const panel = scrollRef.current;
+    if (panel) panel.scrollTop = panel.scrollHeight;
   }, [messages, loading]);
 
-  function handleFile(file: File) {
-    appendUser(`Attached: ${file.name}`);
-    appendBot({ type: "ocrResult" });
-  }
+  useEffect(() => () => recognitionRef.current?.stop(), []);
 
   function handleSend() {
     const trimmed = input.trim();
-    if (!trimmed) {
-      return;
-    }
+    if (!trimmed || loading) return;
     appendUser(trimmed);
     setInput("");
     void ask(trimmed);
   }
 
-  function handleDigilockerMatch() {
-    const demoUrn = `DEMO-2026-${Math.random().toString(16).slice(2, 6).toUpperCase()}`;
-    appendBot({ type: "receipt", urn: demoUrn });
-  }
-
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const chosen = event.target.files?.item(0);
     if (chosen) {
-      handleFile(chosen);
+      appendUser(t("chat.attached", { name: chosen.name }));
+      appendBot({ type: "ocrResult" });
     }
     event.target.value = "";
   }
@@ -413,17 +277,15 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
     }
     const recognition = createSpeechRecognition();
     if (!recognition) {
-      setError("Speech recognition is not supported in this browser.");
+      setError("ask.micUnsupported");
       return;
     }
-    recognition.lang = "en-IN";
+    recognition.lang = LOCALE_TAGS[lang];
     recognition.interimResults = false;
     recognition.continuous = false;
     recognition.onresult = (event) => {
       const transcript = event.results[0]?.[0]?.transcript ?? "";
-      if (transcript) {
-        setInput((current) => (current ? `${current} ${transcript}` : transcript));
-      }
+      if (transcript) setInput((current) => (current ? `${current} ${transcript}` : transcript));
     };
     recognition.onend = () => setListening(false);
     recognition.onerror = () => setListening(false);
@@ -433,28 +295,49 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
   }
 
   return (
-    <div className="glass-panel flex h-[70vh] min-w-0 flex-col overflow-hidden">
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+    <div className="flex h-full min-w-0 flex-col bg-bg">
+      <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
         {messages.map((message) => {
           if (message.role === "user") {
             return (
               <div key={message.id} className="flex justify-end">
-                <div className="max-w-[75%] rounded-2xl rounded-tr-sm bg-blue-600 px-4 py-2 text-sm text-white shadow-sm">
+                <p className="ml-10 max-w-[85%] whitespace-pre-wrap rounded-[20px_20px_6px_20px] bg-primary px-4 py-2.5 text-body text-white">
                   {message.text}
-                </div>
+                </p>
               </div>
             );
           }
-
-          if (message.content.type === "text") {
+          const { content } = message;
+          if (content.type === "welcome" || content.type === "notice") {
             return (
-              <div key={message.id} className="flex justify-start">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm">
-                  <p className="whitespace-pre-wrap">{message.content.text}</p>
-                  {message.content.sources && message.content.sources.length > 0 ? (
-                    <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2 text-xs text-slate-500">
-                      {message.content.sources.map((source) => (
-                        <li key={source}>Source: {source}</li>
+              <div key={message.id} className="flex">
+                <p className={cn(BOT_CARD, "text-body text-ink")}>{t(content.type === "welcome" ? "chat.welcome" : content.key)}</p>
+              </div>
+            );
+          }
+          if (content.type === "text") {
+            return (
+              <div key={message.id} className="flex">
+                <div className={BOT_CARD}>
+                  <p className="flex items-center gap-2 text-small font-bold text-primary">
+                    <BookOpenCheck aria-hidden className="size-5" />
+                    {t("ask.answerLabel")}
+                  </p>
+                  <p lang={content.lang} className="mt-1.5 whitespace-pre-wrap text-body text-ink">
+                    {content.text}
+                  </p>
+                  {content.sources && content.sources.length > 0 ? (
+                    <ul className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3" aria-label={t("ask.sources")}>
+                      {content.sources.map((source, index) => (
+                        <li
+                          key={`${source}-${index}`}
+                          lang="en"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3 text-caption font-semibold text-primary"
+                        >
+                          <b className="font-extrabold">{index + 1}</b>
+                          <FileText aria-hidden className="size-4" />
+                          {source}
+                        </li>
                       ))}
                     </ul>
                   ) : null}
@@ -462,113 +345,87 @@ export const ChatInterface = forwardRef<ChatHandle>(function ChatInterface(
               </div>
             );
           }
-
-          if (message.content.type === "uploadPrompt") {
+          if (content.type === "ocrResult") {
             return (
-              <div key={message.id} className="flex justify-start">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                  <UploadPrompt onFile={handleFile} />
-                </div>
+              <div key={message.id} className="flex">
+                <SampleResultCard onConfirm={() => appendBot({ type: "digilocker" })} />
               </div>
             );
           }
-
-          if (message.content.type === "ocrResult") {
+          if (content.type === "digilocker") {
             return (
-              <div key={message.id} className="flex justify-start">
-                <OcrResultCard onConfirm={() => appendBot({ type: "digilocker" })} />
-              </div>
-            );
-          }
-
-          if (message.content.type === "digilocker") {
-            return (
-              <div key={message.id} className="flex justify-start">
-                <DigiLockerCard
-                  onMatch={handleDigilockerMatch}
-                  onMismatch={() =>
-                    appendBot({
-                      type: "text",
-                      text: "Some details do not match the official record. Please correct them and try again.",
-                    })
+              <div key={message.id} className="flex">
+                <SandboxOtpCard
+                  onMatch={() =>
+                    appendBot({ type: "receipt", urn: `DEMO-${new Date().getFullYear()}-${Math.random().toString(16).slice(2, 6).toUpperCase()}` })
                   }
+                  onMismatch={() => appendBot({ type: "notice", key: "chat.mismatch" })}
                 />
               </div>
             );
           }
-
           return (
-            <div key={message.id} className="flex justify-start">
-              <ReceiptCard urn={message.content.urn} />
+            <div key={message.id} className="flex">
+              <SavedCard urn={content.urn} />
             </div>
           );
         })}
 
         {loading ? (
-          <div className="flex justify-start">
-            <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">
-              Thinking…
-            </div>
+          <div className="flex">
+            <p role="status" className={cn(BOT_CARD, "text-small font-semibold text-primary")}>
+              {t("ask.thinking")}
+            </p>
           </div>
         ) : null}
-
-        <div ref={endRef} />
       </div>
 
       {error ? (
-        <p className="px-4 pb-1 text-xs text-destructive">{error}</p>
+        <p role="alert" className="mx-4 mb-2 rounded-btn bg-danger-soft px-3 py-2 text-caption font-medium text-danger">
+          {t(error)}
+        </p>
       ) : null}
 
-      <div className="sticky bottom-0 z-10 pb-2 pt-2">
-        <div className="mx-4 mb-4 flex items-center gap-1 rounded-full border border-slate-300 bg-white p-2 shadow-sm focus-within:border-blue-600">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Attach a document"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Paperclip className="h-5 w-5 text-slate-500" />
-          </Button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*,.pdf"
-            className="hidden"
-            onChange={handleFileChange}
-          />
-          <Input
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                handleSend();
-              }
-            }}
-            placeholder="Ask about a government service…"
-            className="flex-1 rounded-full border-0 bg-transparent text-slate-900 shadow-none placeholder:text-slate-400 focus-visible:ring-0"
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Voice input"
-            onClick={toggleMic}
-            className={listening ? "animate-pulse bg-red-100 text-red-600" : ""}
-          >
-            <Mic className="h-5 w-5" />
-          </Button>
-          <Button
-            type="button"
-            size="icon"
-            aria-label="Send"
-            disabled={input.trim().length === 0}
-            onClick={handleSend}
-            className="rounded-full bg-blue-600 text-white transition-all hover:bg-blue-700"
-          >
-            <Send className="h-5 w-5" />
-          </Button>
-        </div>
+      <div className="flex items-center gap-1.5 border-t border-line bg-surface p-2">
+        <Button variant="ghost" size="icon" aria-label={t("chat.attach")} onClick={() => fileInputRef.current?.click()}>
+          <Paperclip aria-hidden />
+        </Button>
+        <input ref={fileInputRef} type="file" accept="image/*,.pdf" className="hidden" onChange={handleFileChange} />
+        <label htmlFor="service-chat-input" className="sr-only">
+          {t("ask.inputLabel")}
+        </label>
+        <input
+          id="service-chat-input"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") handleSend();
+          }}
+          placeholder={t("ask.placeholder")}
+          autoComplete="off"
+          className="min-h-12 min-w-0 flex-1 rounded-full border border-line-strong bg-bg px-4 text-body text-ink placeholder:text-muted focus-visible:border-primary"
+        />
+        <button
+          type="button"
+          onClick={toggleMic}
+          aria-pressed={listening}
+          aria-label={listening ? t("ask.micStop") : t("ask.mic")}
+          className={cn(
+            "grid size-12 shrink-0 place-items-center rounded-full border transition-colors",
+            listening ? "border-danger bg-danger-soft text-danger" : "border-primary-line bg-primary-soft text-primary",
+          )}
+        >
+          {listening ? <MicOff aria-hidden className="size-5" /> : <Mic aria-hidden className="size-5" />}
+        </button>
+        <button
+          type="button"
+          onClick={handleSend}
+          disabled={loading || input.trim().length === 0}
+          aria-label={t("ask.send")}
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-white transition-colors hover:bg-primary-hover disabled:opacity-50"
+        >
+          <SendHorizontal aria-hidden className="size-5" />
+        </button>
       </div>
     </div>
   );

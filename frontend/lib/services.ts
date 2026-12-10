@@ -1,74 +1,88 @@
+import type { TranslationKey } from "@/lib/i18n/dictionaries";
+
 export type ServiceFieldSource = "ocr" | "manual";
 
 export interface ServiceField {
   key: string;
-  label: string;
+  /** Translation key of the field label. */
+  labelKey: TranslationKey;
   source: ServiceFieldSource;
   required: boolean;
   inputMode?: "text" | "numeric";
 }
 
+export type ServiceId = "pan-apply" | "aadhaar-update" | "ration-card" | "voter-id";
+export type ServiceIcon = "id-card" | "map-pin" | "wheat" | "vote";
+
 export interface Service {
-  id: string;
-  name: string;
-  department: string;
-  summary: string;
+  id: ServiceId;
+  icon: ServiceIcon;
+  /**
+   * Documents a citizen needs, counted from the procedure checklists in
+   * backend/data/checklists/ (PAN 3, Aadhaar update 2, ration card 4, voter ID 3).
+   */
+  documentsNeeded: number;
+  /** Shown only as "Fee (demo, not charged)". No money is ever charged. */
   demoFee: number;
   fields: ServiceField[];
 }
 
+/** Name, short description and issuing authority come from the dictionaries: service.<id>.name|sub|authority. */
+export const serviceKeys = (id: ServiceId) =>
+  ({
+    name: `service.${id}.name`,
+    sub: `service.${id}.sub`,
+    authority: `service.${id}.authority`,
+  }) as const satisfies Record<string, TranslationKey>;
+
 export const SERVICES: Service[] = [
   {
     id: "pan-apply",
-    name: "New PAN Card",
-    department: "Income Tax Department",
-    summary: "Apply for a new Permanent Account Number.",
+    icon: "id-card",
+    documentsNeeded: 3,
     demoFee: 50,
     fields: [
-      { key: "fullName", label: "Full name", source: "ocr", required: true },
-      { key: "fatherName", label: "Father's name", source: "manual", required: true },
-      { key: "dob", label: "Date of birth", source: "ocr", required: true },
-      { key: "mobile", label: "Mobile number", source: "manual", required: true, inputMode: "numeric" },
-      { key: "address", label: "Address", source: "manual", required: true },
-    ],
-  },
-  {
-    id: "aadhaar-update",
-    name: "Aadhaar Details Update",
-    department: "Unique Identification Authority of India",
-    summary: "Update address or identity details in Aadhaar.",
-    demoFee: 50,
-    fields: [
-      { key: "fullName", label: "Full name", source: "ocr", required: true },
-      { key: "dob", label: "Date of birth", source: "ocr", required: true },
-      { key: "address", label: "Address", source: "manual", required: true },
-      { key: "mobile", label: "Mobile number", source: "manual", required: true, inputMode: "numeric" },
+      { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
+      { key: "fatherName", labelKey: "field.fatherName", source: "manual", required: true },
+      { key: "dob", labelKey: "field.dob", source: "ocr", required: true },
+      { key: "mobile", labelKey: "field.mobile", source: "manual", required: true, inputMode: "numeric" },
+      { key: "address", labelKey: "field.address", source: "manual", required: true },
     ],
   },
   {
     id: "ration-card",
-    name: "Ration Card Update",
-    department: "Food and Civil Supplies Department",
-    summary: "Apply for or update a household ration card.",
+    icon: "wheat",
+    documentsNeeded: 4,
     demoFee: 50,
     fields: [
-      { key: "fullName", label: "Head of family name", source: "ocr", required: true },
-      { key: "familyMembers", label: "Number of family members", source: "manual", required: true, inputMode: "numeric" },
-      { key: "address", label: "Address", source: "manual", required: true },
-      { key: "mobile", label: "Mobile number", source: "manual", required: true, inputMode: "numeric" },
+      { key: "fullName", labelKey: "field.headOfFamily", source: "ocr", required: true },
+      { key: "familyMembers", labelKey: "field.familyMembers", source: "manual", required: true, inputMode: "numeric" },
+      { key: "address", labelKey: "field.address", source: "manual", required: true },
+      { key: "mobile", labelKey: "field.mobile", source: "manual", required: true, inputMode: "numeric" },
+    ],
+  },
+  {
+    id: "aadhaar-update",
+    icon: "map-pin",
+    documentsNeeded: 2,
+    demoFee: 50,
+    fields: [
+      { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
+      { key: "dob", labelKey: "field.dob", source: "ocr", required: true },
+      { key: "address", labelKey: "field.address", source: "manual", required: true },
+      { key: "mobile", labelKey: "field.mobile", source: "manual", required: true, inputMode: "numeric" },
     ],
   },
   {
     id: "voter-id",
-    name: "Voter ID Registration",
-    department: "Election Commission of India",
-    summary: "Register as a new voter.",
+    icon: "vote",
+    documentsNeeded: 3,
     demoFee: 50,
     fields: [
-      { key: "fullName", label: "Full name", source: "ocr", required: true },
-      { key: "dob", label: "Date of birth", source: "ocr", required: true },
-      { key: "relativeName", label: "Relative's name", source: "manual", required: true },
-      { key: "address", label: "Address", source: "manual", required: true },
+      { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
+      { key: "dob", labelKey: "field.dob", source: "ocr", required: true },
+      { key: "relativeName", labelKey: "field.relativeName", source: "manual", required: true },
+      { key: "address", labelKey: "field.address", source: "manual", required: true },
     ],
   },
 ];

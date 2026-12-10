@@ -1,11 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import { FlaskConical, ShieldCheck } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+
+import { ErrorState } from "@/components/common/States";
+import { IconTile } from "@/components/common/IconTile";
+import { BottomActionBar } from "@/components/shell/BottomActionBar";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/lib/LanguageContext";
+import { Card } from "@/components/ui/card";
+import { useFeature } from "@/lib/features";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
+import { useLanguage } from "@/lib/LanguageContext";
+import { cn } from "@/lib/utils";
 
 const PERSONAS = [
   { id: "match", label: "consent.persona.match" },
@@ -16,77 +23,76 @@ const PERSONAS = [
 const SHARED_FIELDS: TranslationKey[] = ["fields.name", "fields.dob", "fields.gender", "fields.idLast4"];
 
 /**
- * Simulated consent screen for DIGILOCKER_MODE=sandbox. Deliberately labelled
- * as simulated and styled as this app, not as DigiLocker, so it can never be
- * mistaken for the real government service.
+ * Simulated consent screen for DIGILOCKER_MODE=sandbox. Labelled as simulated and
+ * styled as this app (no DigiLocker branding), so it can never be mistaken for the
+ * real government service. Shown when the demo_mode feature is on.
  */
 export function SandboxConsent() {
   const { t } = useLanguage();
   const router = useRouter();
   const params = useSearchParams();
+  const demoMode = useFeature("demo_mode") || process.env.NEXT_PUBLIC_DEMO_MODE === "true";
   const [persona, setPersona] = useState<(typeof PERSONAS)[number]["id"]>("match");
   const state = params.get("state") ?? "";
 
-  if (process.env.NEXT_PUBLIC_DEMO_MODE !== "true") {
-    return <p className="text-lg">{t("consent.unavailable")}</p>;
-  }
-  if (!/^[A-Za-z0-9_-]{20,128}$/.test(state)) {
-    return <p className="text-lg">{t("consent.invalid")}</p>;
-  }
+  if (!demoMode) return <ErrorState title={t("consent.title")} body={t("consent.unavailable")} />;
+  if (!/^[A-Za-z0-9_-]{20,128}$/.test(state)) return <ErrorState title={t("consent.title")} body={t("consent.invalid")} />;
 
   const go = (query: Record<string, string>) => router.push(`/verify?${new URLSearchParams({ ...query, state })}`);
 
   return (
-    <section className="rounded-2xl border-2 border-slate-300 bg-[var(--civic-paper)] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-[var(--civic-ink)]">
-          <ShieldCheck aria-hidden className="h-7 w-7" />
-          {t("consent.title")}
-        </h1>
-        <span className="inline-flex items-center gap-1 rounded-full border-2 border-amber-600 bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-950">
-          <FlaskConical aria-hidden className="h-4 w-4" />
+    <Card className="flex flex-col gap-5 p-4 md:p-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <IconTile icon={ShieldCheck} />
+        <h2 className="type-h3 mr-auto text-ink">{t("consent.title")}</h2>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-caption font-bold text-accent-ink">
+          <FlaskConical aria-hidden className="size-4" />
           {t("consent.simulated")}
         </span>
       </div>
 
-      <p className="mt-4 text-lg">{t("consent.body")}</p>
-      <ul className="mt-2 list-disc pl-6 text-lg">
-        {SHARED_FIELDS.map((key) => (
-          <li key={key}>{t(key)}</li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-2">
+        <p className="text-body text-ink">{t("consent.body")}</p>
+        <ul className="flex flex-wrap gap-2">
+          {SHARED_FIELDS.map((key) => (
+            <li key={key} className="rounded-full bg-surface-2 px-3 py-1 text-caption font-semibold text-ink">
+              {t(key)}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <label htmlFor="persona" className="mt-5 block text-base font-semibold">
-        {t("consent.persona")}
-      </label>
-      <select
-        id="persona"
-        value={persona}
-        onChange={(event) => setPersona(event.target.value as typeof persona)}
-        className="mt-1 h-14 w-full rounded-xl border-2 border-slate-500 bg-white px-3 text-lg"
-      >
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-small font-semibold text-ink">{t("consent.persona")}</legend>
         {PERSONAS.map((item) => (
-          <option key={item.id} value={item.id}>
-            {t(item.label)}
-          </option>
+          <label
+            key={item.id}
+            className={cn(
+              "flex min-h-14 cursor-pointer items-center gap-3 rounded-btn border px-4 transition-colors",
+              persona === item.id ? "border-2 border-primary bg-primary-soft px-[15px]" : "border-line-strong bg-surface hover:bg-surface-2",
+            )}
+          >
+            <input
+              type="radio"
+              name="persona"
+              value={item.id}
+              checked={persona === item.id}
+              onChange={() => setPersona(item.id)}
+              className="size-5 accent-[var(--primary)]"
+            />
+            <span className="text-body font-semibold text-ink">{t(item.label)}</span>
+          </label>
         ))}
-      </select>
+      </fieldset>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Button
-          onClick={() => go({ code: `sandbox:${persona}` })}
-          className="h-14 flex-1 rounded-xl bg-[var(--civic-ink)] text-lg font-semibold text-white hover:bg-[var(--civic-ink-hover)]"
-        >
-          {t("consent.allow")}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => go({ error: "access_denied" })}
-          className="h-14 flex-1 rounded-xl border-2 border-slate-500 text-lg font-semibold"
-        >
+      <BottomActionBar>
+        <Button variant="secondary" onClick={() => go({ error: "access_denied" })} className="flex-1 md:flex-none">
           {t("consent.deny")}
         </Button>
-      </div>
-    </section>
+        <Button onClick={() => go({ code: `sandbox:${persona}` })} className="flex-1 md:flex-none">
+          {t("consent.allow")}
+        </Button>
+      </BottomActionBar>
+    </Card>
   );
 }

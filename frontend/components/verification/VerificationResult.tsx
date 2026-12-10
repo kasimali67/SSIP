@@ -3,8 +3,9 @@
 import { CircleCheck, CircleX, TriangleAlert } from "lucide-react";
 import { BilingualText } from "@/components/civic/BilingualText";
 import { StatusBadge, type CivicStatus } from "@/components/civic/StatusBadge";
-import { useLanguage } from "@/lib/LanguageContext";
+import { Card } from "@/components/ui/card";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
+import { useLanguage } from "@/lib/LanguageContext";
 import type { ComparedField, CrossVerificationResult, FieldStatus, OverallStatus } from "@/lib/api/verification";
 
 const FIELD_LABELS: Record<ComparedField, TranslationKey> = {
@@ -33,9 +34,9 @@ const FIELD_TO_CIVIC: Record<FieldStatus, CivicStatus> = {
 };
 
 const OVERALL = {
-  verified: { icon: CircleCheck, tone: "border-[var(--civic-verified)] bg-green-50 text-green-950", key: "overall.verified" },
-  needs_review: { icon: TriangleAlert, tone: "border-[var(--civic-review)] bg-orange-50 text-orange-950", key: "overall.needs_review" },
-  mismatch: { icon: CircleX, tone: "border-[var(--civic-mismatch)] bg-red-50 text-red-950", key: "overall.mismatch" },
+  verified: { icon: CircleCheck, tone: "border-primary-line bg-primary-soft text-ink [&>svg]:text-primary", key: "overall.verified" },
+  needs_review: { icon: TriangleAlert, tone: "border-accent-line bg-accent-soft text-ink [&>svg]:text-accent-ink", key: "overall.needs_review" },
+  mismatch: { icon: CircleX, tone: "border-danger/30 bg-danger-soft text-ink [&>svg]:text-danger", key: "overall.mismatch" },
 } satisfies Record<OverallStatus, { icon: typeof CircleCheck; tone: string; key: TranslationKey }>;
 
 export function VerificationResult({ result }: { result: CrossVerificationResult }) {
@@ -45,36 +46,36 @@ export function VerificationResult({ result }: { result: CrossVerificationResult
 
   return (
     <section aria-live="polite" className="flex flex-col gap-4">
-      <div className={`flex items-start gap-3 rounded-2xl border-2 p-5 ${summary.tone}`}>
-        <SummaryIcon aria-hidden className="mt-0.5 h-8 w-8 shrink-0" />
-        <p className="text-xl font-bold leading-snug">{t(summary.key)}</p>
+      <div className={`flex items-start gap-3 rounded-card border p-4 md:p-5 ${summary.tone}`}>
+        <SummaryIcon aria-hidden className="mt-0.5 size-7 shrink-0" />
+        <p className="type-h3">{t(summary.key)}</p>
       </div>
 
-      <ul className="flex flex-col gap-3">
+      <div role="list" className="flex flex-col gap-3">
         {result.fields.map((item) => (
-          <li key={item.field} className="rounded-2xl border-2 border-slate-300 bg-[var(--civic-paper)] p-4">
+          <Card key={item.field} role="listitem" className="p-4 md:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <BilingualText k={FIELD_LABELS[item.field]} />
               <StatusBadge status={FIELD_TO_CIVIC[item.status]} />
             </div>
             <dl className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
-                <dt className="text-sm text-[var(--civic-text-muted)]">{t("verify.yourDocument")}</dt>
-                <dd className="break-words text-lg font-semibold">{item.document_value ?? "—"}</dd>
+                <dt className="text-small text-muted">{t("verify.yourDocument")}</dt>
+                <dd className="break-words text-body font-semibold text-ink">{item.document_value ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-sm text-[var(--civic-text-muted)]">
+                <dt className="text-small text-muted">
                   {t("verify.official")}
                   {result.is_sandbox && ` (${t("demo.short")})`}
                 </dt>
-                <dd className="break-words text-lg font-semibold">{item.official_value ?? "—"}</dd>
+                <dd className="break-words text-body font-semibold text-ink">{item.official_value ?? "—"}</dd>
               </div>
             </dl>
-            <p className="mt-2 text-base">{t(REASON_KEYS[item.reason] ?? "reasons.not_found")}</p>
-          </li>
+            <p className="mt-3 border-t border-line pt-3 text-small text-muted">{t(REASON_KEYS[item.reason] ?? "reasons.not_found")}</p>
+          </Card>
         ))}
-      </ul>
-      <p className="text-sm text-[var(--civic-text-muted)]">{result.issuer}</p>
+      </div>
+      <p className="text-caption text-muted">{result.issuer}</p>
     </section>
   );
 }
