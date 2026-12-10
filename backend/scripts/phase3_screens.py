@@ -7,6 +7,9 @@ Real provider calls made: one question per language (3 LLM calls, or none when a
 question matches no official text), one off-topic question (normally no LLM call),
 and two document reads of the SPECIMEN card (vision). Prints what each answer
 reported (provider, fallback) so the screenshots can be described honestly.
+
+Set PHASE3_ONLY=checklist to re-take only the checklist screens (no provider calls);
+that run writes phase3_checklist_run.json and leaves phase3_run.json alone.
 """
 from __future__ import annotations
 
@@ -38,16 +41,27 @@ def new_page(browser, lang: str) -> Page:
     return page
 
 
+def shoot(page: Page, path: str) -> None:
+    """Full-page capture with the viewport grown to the page height, so sticky bars sit
+    at the real bottom instead of floating mid-page in the stitched image."""
+    height = page.evaluate("document.documentElement.scrollHeight")
+    page.set_viewport_size({"width": 390, "height": max(844, int(height))})
+    page.wait_for_timeout(300)
+    page.screenshot(path=path, full_page=True)
+    page.set_viewport_size({"width": 390, "height": 844})
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # Gujarati/Hindi in the printed log
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "docs" / "screenshots" / "phase3"
     out.mkdir(parents=True, exist_ok=True)
     log: list[dict[str, object]] = []
+    only_checklist = os.environ.get("PHASE3_ONLY") == "checklist"
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--disable-gpu", "--no-sandbox"])
 
-        for lang, label, question in QUESTIONS:
+        for lang, label, question in [] if only_checklist else QUESTIONS:
             page = new_page(browser, lang)
             answers: list[dict[str, object]] = []
             page.on(
@@ -65,8 +79,7 @@ def main() -> int:
                 timeout=90_000,
             )
             page.wait_for_timeout(500)
-            page.evaluate("window.scrollTo(0, 0)")
-            page.screenshot(path=str(out / f"{label}-390.png"), full_page=True)
+            shoot(page, str(out / f"{label}-390.png"))
             reply = answers[-1] if answers else {}
             log.append({"screen": label, "question": question, "provider": reply.get("provider"),
                         "fallback_used": reply.get("fallback_used"), "found": reply.get("found"),
@@ -74,32 +87,30 @@ def main() -> int:
             page.context.close()
 
         # Camera / upload: sample document in the photo editor, then the read result.
-        for lang in ("gu",):
+        for lang in () if only_checklist else ("gu",):
             page = new_page(browser, lang)
             page.goto(BASE_URL + "/upload", wait_until="networkidle")
-            page.evaluate("window.scrollTo(0, 0)")
-            page.screenshot(path=str(out / f"upload-camera-{lang}-390.png"), full_page=True)
+            shoot(page, str(out / f"upload-camera-{lang}-390.png"))
             page.get_by_role("button", name=SAMPLE_BUTTON[lang]).click()
             page.wait_for_selector("img[src^='data:image']", timeout=20_000)
             page.wait_for_timeout(400)
-            page.evaluate("window.scrollTo(0, 0)")
-            page.screenshot(path=str(out / f"upload-editor-{lang}-390.png"), full_page=True)
+            shoot(page, str(out / f"upload-editor-{lang}-390.png"))
             page.get_by_role("button", name=READ_BUTTON[lang]).click()
             page.wait_for_selector("#name", timeout=90_000)
             page.wait_for_timeout(400)
-            page.evaluate("window.scrollTo(0, 0)")
-            page.screenshot(path=str(out / f"upload-result-{lang}-390.png"), full_page=True)
+            shoot(page, str(out / f"upload-result-{lang}-390.png"))
             log.append({"screen": f"upload-result-{lang}", "name_field": page.input_value("#name")})
             page.context.close()
 
         # Service page chat: "Try with a sample document" -> real reading endpoint.
-        page = new_page(browser, "gu")
-        page.goto(BASE_URL + "/services/ration-card", wait_until="networkidle")
-        page.get_by_role("button", name=SAMPLE_BUTTON["gu"]).click()
-        page.wait_for_selector("#chat-ocr-name", timeout=90_000)
-        page.wait_for_timeout(400)
-        page.locator("aside").screenshot(path=str(out / "service-chat-sample-gu-390.png"))
-        page.context.close()
+        if not only_checklist:
+            page = new_page(browser, "gu")
+            page.goto(BASE_URL + "/services/ration-card", wait_until="networkidle")
+            page.get_by_role("button", name=SAMPLE_BUTTON["gu"]).click()
+            page.wait_for_selector("#chat-ocr-name", timeout=90_000)
+            page.wait_for_timeout(400)
+            page.locator("aside").screenshot(path=str(out / "service-chat-sample-gu-390.png"))
+            page.context.close()
 
         # Checklist, in each language, with one item ticked.
         for lang in ("gu", "hi", "en"):
@@ -107,15 +118,15 @@ def main() -> int:
             page.goto(BASE_URL + "/checklist/ration-card", wait_until="networkidle")
             page.locator("label[for='item-address']").click()
             page.wait_for_timeout(400)
-            page.evaluate("window.scrollTo(0, 0)")
-            page.screenshot(path=str(out / f"checklist-{lang}-390.png"), full_page=True)
+            shoot(page, str(out / f"checklist-{lang}-390.png"))
             href = page.get_by_role("link", name="WhatsApp").get_attribute("href") or ""
             log.append({"screen": f"checklist-{lang}", "whatsapp_link_ok": href.startswith("https://wa.me/?text=")})
             page.context.close()
 
         browser.close()
 
-    (out / "phase3_run.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    log_name = "phase3_checklist_run.json" if only_checklist else "phase3_run.json"
+    (out / log_name).write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(log, ensure_ascii=False, indent=2))
     return 0
 

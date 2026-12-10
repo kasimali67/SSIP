@@ -171,6 +171,7 @@ def rag_system_prompt(language: Language, strategy: str) -> str:
         "The question may be written in Gujarati, Hindi or English. "
         "Use short sentences and everyday words a first-time applicant understands. "
         "List required documents as a numbered list. "
+        "Write plain text: no Markdown symbols such as ** or #. "
         f"Write the answer in {_LANGUAGE_NAMES[output_language]}. "
         "Keep official document names in English inside brackets, e.g. (Ration Card)."
     )

@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpenCheck, ExternalLink, FileText, FlaskConical, LifeBuoy, SearchX, Square, Volume2 } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
 
 import { IconTile } from "@/components/common/IconTile";
 import type { AnswerProvider, RagQueryResponse, SourceRef } from "@/lib/api";
@@ -32,6 +33,36 @@ export function toAnswerData(response: RagQueryResponse, lang: Lang): AnswerData
     fallbackUsed: response.fallback_used ?? false,
     found: response.found ?? true,
   };
+}
+
+/**
+ * Answer text as React nodes: models sometimes still send Markdown, so "**bold**" becomes
+ * <strong> and leading "#" heading marks are dropped. Never uses raw HTML.
+ */
+export function renderAnswerText(text: string): ReactNode[] {
+  return text.split("\n").map((rawLine, lineIndex, lines) => {
+    const line = rawLine.replace(/^\s{0,3}#{1,6}\s+/, "");
+    const parts = line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
+      part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+        <strong key={partIndex} className="font-bold">
+          {part.slice(2, -2)}
+        </strong>
+      ) : (
+        part
+      ),
+    );
+    return (
+      <Fragment key={lineIndex}>
+        {parts}
+        {lineIndex < lines.length - 1 ? "\n" : null}
+      </Fragment>
+    );
+  });
+}
+
+/** The answer without Markdown marks, for speech. */
+export function plainAnswerText(text: string): string {
+  return text.replace(/\*\*/g, "").replace(/^\s{0,3}#{1,6}\s+/gm, "");
 }
 
 function ProviderTag({ provider, fallbackUsed }: { provider: AnswerProvider; fallbackUsed: boolean }) {
@@ -131,7 +162,7 @@ export function AnswerCard({ answer, compact = false }: { answer: AnswerData; co
           </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <ReadAloudButton text={answer.text} lang={answer.lang} />
+          <ReadAloudButton text={plainAnswerText(answer.text)} lang={answer.lang} />
           <ProviderTag provider={answer.provider} fallbackUsed={answer.fallbackUsed} />
         </div>
       </div>
@@ -148,10 +179,10 @@ export function AnswerCard({ answer, compact = false }: { answer: AnswerData; co
         <ProviderTag provider={answer.provider} fallbackUsed={answer.fallbackUsed} />
       </div>
       <p lang={answer.lang} className="mt-2 whitespace-pre-wrap text-body text-ink">
-        {answer.text}
+        {renderAnswerText(answer.text)}
       </p>
       <div className="mt-3">
-        <ReadAloudButton text={answer.text} lang={answer.lang} />
+        <ReadAloudButton text={plainAnswerText(answer.text)} lang={answer.lang} />
       </div>
       <SourceChips sources={answer.sources} />
     </div>

@@ -71,11 +71,11 @@ export const CHECKLISTS: Record<ServiceId, Checklist> = {
     required: [
       {
         id: "head-proof",
-        title: { en: "Proof of the head of family", hi: "परिवार के मुखिया का प्रमाण", gu: "કુટુંબના વડાનો પુરાવો" },
-        accepts: {
-          en: "Aadhaar card and a passport-size photograph",
-          hi: "आधार कार्ड और पासपोर्ट साइज़ फ़ोटो",
-          gu: "આધાર કાર્ડ અને પાસપોર્ટ સાઇઝ ફોટો",
+        // Both are needed (the source lists them together), so they are not an "any one of" list.
+        title: {
+          en: "Head of family: Aadhaar card and a passport-size photograph",
+          hi: "परिवार के मुखिया का आधार कार्ड और पासपोर्ट साइज़ फ़ोटो",
+          gu: "કુટુંબના વડાનું આધાર કાર્ડ અને પાસપોર્ટ સાઇઝ ફોટો",
         },
         fromIdentityPhoto: true,
       },

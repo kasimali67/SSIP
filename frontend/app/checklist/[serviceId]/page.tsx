@@ -22,11 +22,13 @@ function ItemRow({
   checked,
   fromPhoto,
   onToggle,
+  optional = false,
 }: {
   item: ChecklistItem;
   checked: boolean;
   fromPhoto: boolean;
   onToggle: () => void;
+  optional?: boolean;
 }) {
   const { t, lang } = useLanguage();
   const inputId = `item-${item.id}`;
@@ -55,7 +57,7 @@ function ItemRow({
             checked ? "border-primary bg-primary text-white" : "border-line-strong bg-surface",
           )}
         >
-          {checked ? <Check className="size-[18px]" strokeWidth={2.25} /> : <span className="size-2.5 rounded-full bg-accent" />}
+          {checked ? <Check className="size-[18px]" strokeWidth={2.25} /> : optional ? null : <span className="size-2.5 rounded-full bg-accent" />}
         </span>
         <span className="min-w-0 flex-1">
           <span lang={lang} className="block font-semibold text-ink">
@@ -68,14 +70,16 @@ function ItemRow({
           ) : null}
           {fromPhoto ? <span className="mt-1 block text-small font-semibold text-primary">{t("checklist.fromPhoto")}</span> : null}
         </span>
-        <span
-          className={cn(
-            "shrink-0 rounded-full px-2.5 py-0.5 text-caption font-semibold",
-            checked ? "bg-surface text-primary" : "bg-accent-soft text-accent-ink",
-          )}
-        >
-          {checked ? t("checklist.ready") : t("checklist.needed")}
-        </span>
+        {checked || !optional ? (
+          <span
+            className={cn(
+              "shrink-0 rounded-full px-2.5 py-0.5 text-caption font-semibold",
+              checked ? "bg-surface text-primary" : "bg-accent-soft text-accent-ink",
+            )}
+          >
+            {checked ? t("checklist.ready") : t("checklist.needed")}
+          </span>
+        ) : null}
       </label>
     </li>
   );
@@ -122,9 +126,9 @@ function ChecklistView({ serviceId }: { serviceId: ServiceId }) {
 
   const actions = (
     <>
-      <Button variant="secondary" onClick={() => window.print()}>
+      <Button variant="secondary" onClick={() => window.print()} aria-label={t("checklist.print")}>
         <Printer aria-hidden />
-        {t("checklist.print")}
+        <span className="max-md:hidden">{t("checklist.print")}</span>
       </Button>
       <Button asChild className="flex-1 md:flex-none">
         <a href={whatsappShareUrl(shareLines)} target="_blank" rel="noopener noreferrer">
@@ -179,7 +183,7 @@ function ChecklistView({ serviceId }: { serviceId: ServiceId }) {
             </h2>
             <ul className="flex flex-col gap-2">
               {checklist.optional.map((item) => (
-                <ItemRow key={item.id} item={item} checked={isChecked(item)} fromPhoto={false} onToggle={() => toggle(item.id)} />
+                <ItemRow key={item.id} item={item} checked={isChecked(item)} fromPhoto={false} optional onToggle={() => toggle(item.id)} />
               ))}
             </ul>
           </section>
