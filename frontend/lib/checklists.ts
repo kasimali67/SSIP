@@ -166,7 +166,7 @@ export const CHECKLISTS: Record<ServiceId, Checklist> = {
   },
 };
 
-const STORAGE_PREFIX = "enigmadoc.checklist.";
+export const STORAGE_PREFIX = "enigmadoc.checklist.";
 
 /** Ticks the person set by hand, kept on this device only. */
 export function loadTicks(serviceId: ServiceId): string[] {

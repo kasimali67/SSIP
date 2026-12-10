@@ -60,6 +60,8 @@ export const en = {
   "home.phone.caption": "Example screen with specimen data",
   "footer.poc": "EnigmaDoc is an SSIP 2.0 proof of concept at KPGU.",
   "footer.github": "Source code on GitHub",
+  "footer.resetDemo": "Reset demo",
+  "footer.resetDemoHint": "Clears the language, ticks and document details saved in this browser",
   "footer.demo": "Demo / sandbox. Not a government website. No money is charged.",
 
   // Services

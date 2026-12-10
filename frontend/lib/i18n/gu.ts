@@ -53,6 +53,9 @@ export const gu: Dictionary = {
   "home.phone.caption": "નમૂના ડેટા સાથે ઉદાહરણ સ્ક્રીન",
   "footer.poc": "EnigmaDoc એ KPGU ખાતે SSIP 2.0 નો પ્રૂફ ઓફ કોન્સેપ્ટ છે.",
   "footer.github": "GitHub પર સોર્સ કોડ",
+  // TODO native review
+  "footer.resetDemo": "ડેમો ફરી શરૂ કરો",
+  "footer.resetDemoHint": "આ બ્રાઉઝરમાં સાચવેલી ભાષા, ટિક અને દસ્તાવેજની વિગતો ભૂંસે છે",
   "footer.demo": "ડેમો / સેન્ડબોક્સ. સરકારી વેબસાઇટ નથી. કોઈ પૈસા લેવાતા નથી.",
 
   "service.pan-apply.name": "નવું PAN કાર્ડ",
