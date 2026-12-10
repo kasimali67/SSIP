@@ -1,0 +1,25 @@
+{
+  "question": "રેશન કાર્ડ રિન્યુ થવામાં કેટલો સમય લાગે?",
+  "language": "gu",
+  "recorded_at": "2026-12-10T12:42:56+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "રેશન કાર્ડનું નવું પ્રમાણપત્ર મેળવવામાં સામાન્ય રીતે 15 થી 30 કામદિવસો લાગે છે.",
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "language": "gu",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "source_details": [
+      {
+        "id": "checklists/ration-card-renewal.md",
+        "title": "Ration Card Renewal — Document Checklist",
+        "url": ""
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

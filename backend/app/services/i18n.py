@@ -167,7 +167,9 @@ def rag_system_prompt(language: Language, strategy: str) -> str:
     output_language = language if strategy == "native" else Language.EN
     return (
         "You help citizens in Gujarat understand government services. Answer only from the "
-        "provided context. If the context does not contain the answer, say so plainly. "
+        "provided context. Do not add anything the context does not say, such as sizes, "
+        "fees, time limits or extra documents. If the context does not contain the answer, "
+        "reply with exactly NOT_FOUND and nothing else. "
         "The question may be written in Gujarati, Hindi or English. "
         "Use short sentences and everyday words a first-time applicant understands. "
         "List required documents as a numbered list. "

@@ -1,7 +1,7 @@
-"""select_relevant: absolute cut-off plus a margin around the best match."""
+"""select_relevant (cut-off plus margin), same-document context, and the NOT_FOUND reply."""
 from __future__ import annotations
 
-from app.services.rag_engine import select_relevant
+from app.services.rag_engine import is_not_found_reply, select_relevant, with_same_source_context
 
 
 def _m(source: str, distance: float) -> tuple[str, str, float]:
@@ -27,3 +27,16 @@ def test_without_margin_only_the_absolute_cut_off_applies() -> None:
 
 def test_nothing_within_the_cut_off_returns_nothing() -> None:
     assert select_relevant([_m("voter-id", 0.912), _m("ration-card", 0.947)], 0.75, 0.08) == []
+
+
+def test_same_document_chunks_are_added_as_context_only() -> None:
+    # "How long does a ration card renewal take?": the chunk with the time was past the margin.
+    hits = [("a", "renewal", 0.30), ("b", "renewal", 0.36), ("c", "ration-card", 0.40), ("d", "renewal", 0.45)]
+    relevant = select_relevant(hits, 0.75, 0.08)
+    assert [m[0] for m in relevant] == ["a", "b"]
+    assert [m[0] for m in with_same_source_context(hits, relevant)] == ["a", "b", "d"]
+
+
+def test_not_found_reply_is_recognised_exactly() -> None:
+    assert is_not_found_reply("NOT_FOUND") and is_not_found_reply(" not_found. ")
+    assert not is_not_found_reply("The NOT_FOUND rule does not apply: bring your Aadhaar card.")

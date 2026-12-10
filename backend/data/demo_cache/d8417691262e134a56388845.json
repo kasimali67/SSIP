@@ -1,0 +1,25 @@
+{
+  "question": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
+  "language": "hi",
+  "recorded_at": "2026-12-10T12:42:42+00:00",
+  "recorded_provider": "gemini",
+  "answer": {
+    "answer": "राशन कार्ड (Ration Card) के लिए निम्नलिखित दस्तावेज़ चाहिए:\n\n1. परिवार के मुखिया का प्रमाण: आधार कार्ड (Aadhaar Card) और पासपोर्ट साइज फोटो।\n2. पते का प्रमाण: बिजली बिल (Electricity Bill), गैस कनेक्शन पासबुक (Gas Connection Passbook), या टैक्स रसीद (Tax Receipt)।\n3. आय का प्रमाण: मामलातदार द्वारा जारी आय प्रमाण पत्र (Income Certificate)।\n4. परिवार के सदस्य: सभी सदस्यों का आधार कार्ड (Aadhaar Card)।",
+    "sources": [
+      "checklists/ration-card.md"
+    ],
+    "language": "hi",
+    "translation_status": "success",
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "checklists/ration-card.md",
+        "title": "Ration Card Application",
+        "url": ""
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

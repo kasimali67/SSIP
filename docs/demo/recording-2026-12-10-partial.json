@@ -1,0 +1,55 @@
+[
+  {
+    "lang": "en",
+    "key": "ask.suggest.2",
+    "question": "How long does a ration card renewal take?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 6.99
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.2",
+    "question": "राशन कार्ड के नवीनीकरण में कितना समय लगता है?",
+    "status": 200,
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.0
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.3",
+    "question": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": false,
+    "sources": [],
+    "seconds": 2.78
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.3",
+    "question": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 4.12
+  },
+  {
+    "demo_cache_entries_after": 10
+  }
+]

@@ -199,9 +199,10 @@ export const hi: Dictionary = {
   "ask.answerLabel": "आधिकारिक नियमों से जवाब",
   "ask.sources": "स्रोत",
   "ask.suggestions": "यह भी पूछ सकते हैं",
-  "ask.suggest.1": "नए PAN कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
-  "ask.suggest.2": "राशन कार्ड में नाम कैसे जोड़ें?",
-  "ask.suggest.3": "आधार में पता कैसे बदलें?",
+  // Demo-story questions (Phase 4); answers are saved in backend/data/demo_cache. TODO native review
+  "ask.suggest.1": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
+  "ask.suggest.2": "राशन कार्ड के नवीनीकरण में कितना समय लगता है?",
+  "ask.suggest.3": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
   "ask.thinking": "जवाब ढूँढ रहे हैं…",
   "ask.error": "सहायक अभी जवाब नहीं दे सका। इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
   "ask.you": "आप",

@@ -1,0 +1,135 @@
+[
+  {
+    "lang": "en",
+    "key": "ask.suggest.1",
+    "question": "What documents do I need for a ration card?",
+    "status": 200,
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "checklists/ration-card.md"
+    ],
+    "seconds": 8.7
+  },
+  {
+    "lang": "en",
+    "key": "ask.suggest.2",
+    "question": "How long does a ration card renewal take?",
+    "status": 200,
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.59
+  },
+  {
+    "lang": "en",
+    "key": "ask.suggest.3",
+    "question": "How do I add a family member to my ration card?",
+    "status": 200,
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "checklists/ration-card.md",
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.59
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.1",
+    "question": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
+    "status": 200,
+    "provider": "gemini",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "checklists/ration-card.md"
+    ],
+    "seconds": 5.45
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.2",
+    "question": "राशन कार्ड के नवीनीकरण में कितना समय लगता है?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.19
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.3",
+    "question": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card.md"
+    ],
+    "seconds": 3.47
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.1",
+    "question": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card.md",
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.13
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.2",
+    "question": "રેશન કાર્ડ રિન્યુ થવામાં કેટલો સમય લાગે?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.64
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.3",
+    "question": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "sources": [
+      "checklists/ration-card-renewal.md"
+    ],
+    "seconds": 3.93
+  },
+  {
+    "lang": "en",
+    "key": "refuse",
+    "question": "Who won the cricket world cup in 2011?",
+    "status": 200,
+    "provider": "none",
+    "fallback_used": false,
+    "found": false,
+    "sources": [],
+    "seconds": 0.02
+  },
+  {
+    "demo_cache_entries_after": 10
+  }
+]

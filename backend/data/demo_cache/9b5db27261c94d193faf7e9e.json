@@ -1,0 +1,31 @@
+{
+  "question": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
+  "language": "gu",
+  "recorded_at": "2026-12-10T12:42:52+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "રેશન કાર્ડ માટે નીચેના દસ્તાવેજો જોઈએ:\n\n1. પરિવારના મુખ્યનું પ્રમાણપત્ર – (Aadhaar Card) અને પાસપોર્ટ સાઇઝ ફોટો.  \n2. સરનામાનું પ્રમાણપત્ર – વીજ બિલ, ગેસ કનેક્શન પાસબુક અથવા ટેક્સ રસીદમાંથી કોઈ એક.  \n3. આવકનું પ્રમાણપત્ર – મમલતદાર દ્વારા જારી કરાયેલ (Income Certificate).  \n4. પરિવારના સભ્યોનાં પ્રમાણપત્ર – બધા સભ્યોનાં (Aadhaar Card).  \n\nફી: ₹50 (ડેમો ફી).",
+    "sources": [
+      "checklists/ration-card.md",
+      "checklists/ration-card-renewal.md"
+    ],
+    "language": "gu",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": true,
+    "found": true,
+    "source_details": [
+      {
+        "id": "checklists/ration-card.md",
+        "title": "Ration Card Application",
+        "url": ""
+      },
+      {
+        "id": "checklists/ration-card-renewal.md",
+        "title": "Ration Card Renewal — Document Checklist",
+        "url": ""
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

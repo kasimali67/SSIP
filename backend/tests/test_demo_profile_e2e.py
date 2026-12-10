@@ -186,3 +186,16 @@ def test_offline_rehearsal_replays_saved_answer_without_calling_providers(
     assert refused["found"] is False and refused["provider"] == "none"  # refusal needs no provider
     assert generate.calls == []
     assert health["demo_offline"] is True and health["providers"]["llm"] == "none"
+
+
+def test_model_reply_not_found_is_reported_as_not_found(demo_env: dict[str, Path], monkeypatch: pytest.MonkeyPatch) -> None:
+    generate = fake_gemini("NOT_FOUND")
+    monkeypatch.setattr(GeminiProvider, "generate", generate)
+    with TestClient(app) as client:
+        body = client.post(
+            "/api/rag/query", json={"question": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?", "language": "gu"}
+        ).json()
+    assert len(generate.calls) == 1  # the model read the official text...
+    assert "NOT_FOUND" in generate.calls[0]["system"]
+    assert body["found"] is False and body["sources"] == []  # ...and found no answer: nothing cited
+    assert body["provider"] == "gemini" and "NOT_FOUND" not in body["answer"]

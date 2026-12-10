@@ -199,9 +199,10 @@ export const gu: Dictionary = {
   "ask.answerLabel": "સત્તાવાર નિયમોમાંથી જવાબ",
   "ask.sources": "સ્ત્રોત",
   "ask.suggestions": "આ પણ પૂછી શકો",
-  "ask.suggest.1": "નવા PAN કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
-  "ask.suggest.2": "રેશન કાર્ડમાં નામ કેવી રીતે ઉમેરવું?",
-  "ask.suggest.3": "આધારમાં સરનામું કેવી રીતે બદલવું?",
+  // Demo-story questions (Phase 4); answers are saved in backend/data/demo_cache. TODO native review
+  "ask.suggest.1": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
+  "ask.suggest.2": "રેશન કાર્ડ રિન્યુ થવામાં કેટલો સમય લાગે?",
+  "ask.suggest.3": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?",
   "ask.thinking": "જવાબ શોધી રહ્યા છીએ…",
   "ask.error": "સહાયક હાલ જવાબ આપી શક્યો નહીં. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
   "ask.you": "તમે",

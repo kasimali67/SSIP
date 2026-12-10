@@ -21,10 +21,13 @@ DEFAULT_MATCH_COUNT = 5
 NO_INFO_MESSAGE = (
     "No information is available in the indexed checklists to answer this question."
 )
+# The model replies with exactly this marker when the context does not answer the question;
+# the answer is then reported as not found (the UI shows its "could not find" card).
+NOT_FOUND_MARKER = "NOT_FOUND"
 DEFAULT_SYSTEM_PROMPT = (
     "You answer questions using only the provided context about Indian government "
-    "form applications. If the context does not contain the answer, state that the "
-    "information is not available. Never invent details."
+    "form applications. Never invent details. If the context does not contain the "
+    f"answer, reply with exactly {NOT_FOUND_MARKER} and nothing else."
 )
 
 
@@ -40,6 +43,21 @@ def select_relevant(matches: list[Any], max_distance: float, margin: float | Non
         return within
     best = min(float(match[2]) for match in within)
     return [match for match in within if float(match[2]) <= best + margin]
+
+
+def with_same_source_context(matches: list[Any], relevant: list[Any]) -> list[Any]:
+    """The relevant chunks, then the other retrieved chunks of the same documents.
+
+    Citations still come from `relevant` only; the extra chunks give the model the rest of
+    a short document (e.g. the sentence with the processing time) that the margin cut off.
+    """
+    sources = {str(match[1]) for match in relevant}
+    extra = [match for match in matches if str(match[1]) in sources and match not in relevant]
+    return list(relevant) + extra
+
+
+def is_not_found_reply(text: str) -> bool:
+    return text.strip().strip(".!*` ").upper() == NOT_FOUND_MARKER
 
 
 async def similarity_search(
@@ -91,10 +109,22 @@ async def answer_question(
 
     reply = await _call_llm(
         question,
-        [match[0] for match in relevant],
+        [match[0] for match in with_same_source_context(matches, relevant)],
         system_prompt or DEFAULT_SYSTEM_PROMPT,
     )
     result = reply if isinstance(reply, LLMResult) else LLMResult(text=str(reply), provider="unknown")
+
+    if is_not_found_reply(result.text):
+        # The model read the official text and found no answer: nothing to cite.
+        return {
+            "answer": NO_INFO_MESSAGE,
+            "sources": [],
+            "source_details": [],
+            "chunks_used": len(relevant),
+            "found": False,
+            "provider": result.provider,
+            "fallback_used": result.fallback_used,
+        }
 
     details = _source_details(relevant)
     return {

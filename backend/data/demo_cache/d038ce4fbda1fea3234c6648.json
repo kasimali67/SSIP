@@ -1,0 +1,17 @@
+{
+  "question": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
+  "language": "hi",
+  "recorded_at": "2026-12-10T13:06:03+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "मुझे यह जानकारी मेरे पास के आधिकारिक नियमों में नहीं मिली। कृपया कार्यालय से पुष्टि करें।",
+    "sources": [],
+    "language": "hi",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": true,
+    "found": false,
+    "source_details": [],
+    "translator": "llm_direct"
+  }
+}
