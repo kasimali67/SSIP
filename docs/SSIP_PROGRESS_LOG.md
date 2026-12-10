@@ -405,3 +405,47 @@ See `docs/DEMO_SCRIPT.md`. In short:
 - Saved answers exist only for the 9 suggestion chips. Typed questions need a live provider, except refusals.
 - The knowledge base is still the round 1 demo text ("Demo fee ₹50"). Phase 7 replaces it.
 - Needs native review: the new Hindi/Gujarati suggestion chips and the "Reset demo" strings (`frontend/lib/i18n/hi.ts`, `gu.ts`).
+
+## Phase 5 — Round 2 citizen features (2026-12-10)
+
+### What was built
+All five features are behind the round 2 preset (`FEATURE_PRESET=round2`); round 1 shows none of them.
+- **Eligibility helper** (`/eligibility`): five short questions (age group, lives in Gujarat, documents already held, moved house, wants ration). Typed rules in `frontend/lib/eligibility.ts`, no AI. Each result shows the reason, the documents to keep ready, links to the service and its checklist, the procedure note the rule comes from and the official site named in it. The page says it is a guide, not an official decision. Answers are not saved or sent.
+- **Answer feedback**: "Useful / Not useful" under every answer. Stored in `audit_log` (`answer_feedback`) with only: useful or not, language, provider, found, and the ids of the cited files. No question text, no user id, no IP. `GET /api/feedback/summary` gives counts per language for the Impact page (Phase 8).
+- **Practice PDF**: `/services/<id>/prefill` makes a one-page SPECIMEN practice copy of the citizen's details in the browser (pdf-lib). It says "SPECIMEN - PRACTICE COPY - NOT A GOVERNMENT FORM" and tells the citizen to copy the details onto the official form and submit it themselves. Nothing is submitted anywhere. Gujarati/Hindi values are left as "(write by hand)" because the PDF library cannot draw those scripts correctly.
+- **Application tracker** (`/track`): a timeline per demo application, stored only on the device. Only "details prepared" is automatic; the citizen ticks the later steps (documents ready, submitted, acknowledgement received, decision). The page says EnigmaDoc cannot see an office's status.
+- **Installable app**: web app manifest, icons made from the EnigmaDoc mark, a service worker and an offline page in Gujarati, Hindi and English. The worker caches pages and build files only, never answers or documents. With round 1 the worker is removed.
+- `scripts/start-demo.ps1 -Preset round2` starts the round 2 preset; the script rebuilds the frontend when the existing build was made for the other preset.
+
+### Files changed
+- New (frontend): `app/eligibility/page.tsx`, `app/track/page.tsx`, `app/services/[serviceId]/prefill/page.tsx`, `components/answer/FeedbackButtons.tsx`, `components/shell/PwaSetup.tsx`, `lib/eligibility.ts`, `lib/prefill.ts`, `lib/tracker.ts`, `public/manifest.webmanifest`, `public/sw.js`, `public/offline.html`, `public/icons/*`, tests `tests/eligibility.test.mjs`, `tests/prefill.test.mjs`, `tests/tracker.test.mjs`
+- Changed (frontend): `app/page.tsx` ("More help" section), `app/layout.tsx`, `app/services/[serviceId]/receipt/page.tsx`, `components/answer/AnswerCard.tsx`, `components/shell/SiteHeader.tsx`, `components/shell/SiteFooter.tsx`, `lib/api.ts`, `lib/resetDemo.ts`, `lib/i18n/en.ts`, `hi.ts`, `gu.ts`, `package.json` (pdf-lib)
+- New (backend): `app/routes/feedback.py`, `app/schemas/feedback.py`, `app/services/feedback.py`, `tests/test_feedback.py`, `scripts/make_pwa_icons.py`, `scripts/phase5_screens.py`
+- Changed: `backend/app/main.py`, `scripts/start-demo.ps1`
+
+### How to demo it
+1. `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Preset round2` (add `-Offline` to use only saved answers).
+2. Home page → "More help" → "What can I apply for?"; answer the five questions.
+3. Ask a question → tap "Useful".
+4. Go through a service to the demo acknowledgement → "Practice form (PDF)" → Download; then "My applications" and tick a step.
+5. In Chrome, the footer shows "Install app" when the browser offers installation.
+
+### Screenshots
+- `docs/screenshots/phase5/`: home, eligibility (question 1 and results), answer with feedback, practice PDF page, demo acknowledgement, tracker and offline page, each in EN/HI/GU at 390 px; `specimen-practice-form-ration-card.pdf` (sample output); `phase5_run.json` and `phase5_round1_check.json` (what was checked).
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 117 passed at the end of Phase 5 (114 + 3 feedback tests) |
+| Frontend rule tests (Node test runner) | 13 passed (eligibility 6, practice PDF 3, tracker 4) |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success (built by `start-demo.ps1` for round 2 and again for round 1) |
+| Round 2 screen run | 18 screens, no horizontal overflow at 390 px; service worker registered; manifest served |
+| Round 1 check | No manifest, no service worker, no "More help" section; `/eligibility`, `/track` and the practice PDF page show "Coming soon" |
+
+### Open issues
+- The first round 1 check found a service worker registered (the build-time fallback preset was round 2). Fixed: the app now waits for the backend's flags before registering, and the start script rebuilds when the preset changes. The re-check shows no worker.
+- Eligibility rules cover only the four services in the app and are based on the round 1 demo procedure notes; Phase 7 replaces those notes with official pages.
+- The practice PDF prints Latin letters only (Gujarati/Hindi values are left for handwriting).
+- Needs native review: all new Hindi/Gujarati strings (eligibility, feedback, practice PDF, tracker, offline page, "More help") in `frontend/lib/i18n/hi.ts`, `gu.ts` and `frontend/public/offline.html`.
