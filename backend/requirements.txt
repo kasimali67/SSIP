@@ -16,7 +16,7 @@ pytest
 llama-index-core
 llama-index-embeddings-fastembed
 fastembed
-pyjwt[crypto]
+pyjwt[crypto]>=2.15.0
 rapidfuzz
 httpx
 pytesseract
