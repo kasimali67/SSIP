@@ -119,3 +119,40 @@ The application was not re-screenshotted in English, Hindi and Gujarati in this 
 ### Open issues
 - All known problems listed in `CLAUDE.md` remain open except the fixed "1 Issue" overlay. Applying the approved design to the app starts in Phase 1.
 - The mockup loads fonts and icons from Google Fonts and unpkg, so it needs an internet connection. The app will bundle its own fonts and lucide-react icons.
+
+---
+
+## 2026-12-10 — Phase S: working setup and configuration skeleton
+
+### What was done
+- Saved the full build instructions for phases S to 9 as `docs/RUN_PROMPT.md`, created the step checklist `docs/PLAN.md` (Phases 0 and 0.5 ticked) and the decision log `docs/DECISIONS.md`.
+- Added Claude Code project settings, `.claude/settings.json`. Common development commands (npm, npx, node, python, pip, pytest, alembic, uvicorn, playwright and the everyday git commands) run without a prompt. `git push` is denied, as is reading or editing `backend/.env` and `frontend/.env.local`. Claude's file tools cannot read or write anything outside the repository.
+- Added a "Stop" notification. When Claude finishes and waits for input, the computer beeps once and shows a Windows notification, "EnigmaDoc: Claude is waiting" (`.claude/hooks/notify-waiting.ps1`). It runs in the background and needs no extra software.
+- Added two sections to `CLAUDE.md`: "Operating mode" (how phases are run and the decision rules) and "Architecture profiles" (the demo and full set-ups).
+- Extended the backend settings with the switches the later phases need: `APP_PROFILE` (demo or full), `FEATURE_PRESET` (round1 or round2), one `FEATURE_*` override per feature, the language-model chain (`LLM_PRIMARY`, `LLM_FALLBACK`, Gemini and Groq settings), and a SQLite file for the demo profile. All existing setting names still work. `backend/.env.example` and `frontend/.env.local.example` now list every setting with a comment.
+- No user-facing behaviour changed in this phase. The new settings are read and tested, and the components that use them are built from Phase 1 onwards.
+
+### Files changed
+- New: `docs/RUN_PROMPT.md`, `docs/PLAN.md`, `docs/DECISIONS.md`, `.claude/settings.json`, `.claude/hooks/notify-waiting.ps1`, `backend/tests/test_config.py`
+- Changed: `CLAUDE.md`, `.gitignore` (ignores `.claude/settings.local.json` and `.tmp/`), `backend/app/core/config.py`, `backend/app/config.py`, `backend/.env.example`, `frontend/.env.local.example`, `docs/SSIP_PROGRESS_LOG.md`
+
+### How to check it
+- Settings: `cd backend; .venv\Scripts\python -m pytest -q tests/test_config.py` (9 tests: presets, overrides, profile rules).
+- Notification: run `powershell -NoProfile -File .claude\hooks\notify-waiting.ps1`. You hear a short beep and see the notification.
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 26 passed (17 existing + 9 new), 2 library deprecation warnings, 9.57 s |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success |
+| Notification script | exit code 0 in 4 runs; 1.52 to 1.96 s per run (about 1.28 s of that is PowerShell starting) |
+
+### Screenshots
+None for this phase: no screen changed. The Phase 0 baseline screenshots still describe the app.
+
+### Open issues
+- The Groq default model (`openai/gpt-oss-120b`) has not yet been tested on Gujarati or Hindi. This is planned for Phase 2.
+- The demo-profile SQLite database is configured but not yet used by the app. The switch-over is in Phase 2.
+- All known problems listed in `CLAUDE.md` are still open. The redesign starts in Phase 1.
