@@ -190,13 +190,14 @@ class GeminiVisionProvider:
         return OcrText(lines=lines, provider=self.name, prefilled=prefilled or None)
 
 
-# Synthetic sample only. The ID uses a leading 0, which real Aadhaar numbers never have.
+# Synthetic SPECIMEN sample only (same person as the SPECIMEN card in docs/demo/ and the
+# sandbox records). The ID uses leading 0s, which real Aadhaar numbers never have.
 _DEMO_LINES = [
-    OcrLine("GOVERNMENT OF INDIA", 0.97),
-    OcrLine("Ramesh Kumar Patel", 0.93),
-    OcrLine("DOB: 15/08/1985", 0.71),
+    OcrLine("SPECIMEN - SAMPLE IDENTITY CARD (DEMO)", 0.97),
+    OcrLine("Specimen Kumar Patel", 0.93),
+    OcrLine("DOB: 15/08/1990", 0.71),
     OcrLine("Male", 0.95),
-    OcrLine("0000 0000 4821", 0.96),
+    OcrLine("0000 0000 4321", 0.96),
 ]
 
 

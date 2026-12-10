@@ -22,7 +22,7 @@ def _record(persona: str) -> OfficialRecord:
     return asyncio.run(client.fetch_record(f"sandbox:{persona}", "verifier", "aadhaar"))
 
 
-def _verify(persona: str, name: str = "Ramesh Kumar Patel", dob: str = "1985-08-15", last4: str = "4821", conf: float = 0.95):
+def _verify(persona: str, name: str = "Specimen Kumar Patel", dob: str = "1990-08-15", last4: str = "4321", conf: float = 0.95):
     service = CrossVerificationService()
     return asyncio.run(
         service.compare(
@@ -55,19 +55,19 @@ def test_dob_mismatch_is_flagged() -> None:
 
 
 def test_year_only_dob_needs_review() -> None:
-    assert _field(_verify("match", dob="1985"), "dob").reason is Reason.YEAR_ONLY
+    assert _field(_verify("match", dob="1990"), "dob").reason is Reason.YEAR_ONLY
 
 
 def test_day_first_user_edit_is_parsed() -> None:
-    assert _field(_verify("match", dob="15/08/1985"), "dob").status is FieldStatus.MATCH
+    assert _field(_verify("match", dob="15/08/1990"), "dob").status is FieldStatus.MATCH
 
 
 def test_honorific_is_ignored() -> None:
-    assert _field(_verify("match", name="Shri Ramesh Kumar Patel"), "name").reason is Reason.EXACT
+    assert _field(_verify("match", name="Shri Specimen Kumar Patel"), "name").reason is Reason.EXACT
 
 
 def test_gujarati_name_without_transliterator_needs_review() -> None:
-    assert _field(_verify("match", name="રમેશ કુમાર પટેલ"), "name").reason is Reason.DIFFERENT_SCRIPT
+    assert _field(_verify("match", name="નમૂનો કુમાર પટેલ"), "name").reason is Reason.DIFFERENT_SCRIPT
 
 
 def test_low_confidence_is_reported_but_official_match_wins() -> None:
@@ -85,17 +85,17 @@ def test_rules_extraction_masks_id_and_normalizes_dob() -> None:
     ocr = OcrText(
         lines=[
             OcrLine("GOVERNMENT OF INDIA", 0.97),
-            OcrLine("Ramesh Kumar Patel", 0.93),
-            OcrLine("DOB: 15/08/1985", 0.90),
+            OcrLine("Specimen Kumar Patel", 0.93),
+            OcrLine("DOB: 15/08/1990", 0.90),
             OcrLine("Male", 0.95),
-            OcrLine("2345 6789 4821", 0.96),
+            OcrLine("2345 6789 4321", 0.96),
         ],
         provider="test",
     )
     doc = asyncio.run(structure_document(ocr, use_llm=False))
-    assert doc.id_masked.value == "XXXX-XXXX-4821"
-    assert doc.id_last4 == "4821"
-    assert doc.dob.value == "1985-08-15"
-    assert doc.name.value == "Ramesh Kumar Patel"
+    assert doc.id_masked.value == "XXXX-XXXX-4321"
+    assert doc.id_last4 == "4321"
+    assert doc.dob.value == "1990-08-15"
+    assert doc.name.value == "Specimen Kumar Patel"
     assert doc.gender.value == "M"
     assert "2345" not in repr(doc)

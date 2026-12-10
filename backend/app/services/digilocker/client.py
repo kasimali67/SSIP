@@ -53,10 +53,13 @@ class DigiLockerClient(Protocol):
 
 
 # Synthetic personas for demos. Each one exercises a different verification outcome.
+# Obvious specimen data only (hard rule): the name says SPECIMEN, the issuer says sandbox,
+# and the ID digits match the SPECIMEN card in docs/demo/.
+SANDBOX_ISSUER = "Sample records (sandbox)"
 _SANDBOX_PERSONAS: dict[str, OfficialRecord] = {
-    "match": OfficialRecord("Ramesh Kumar Patel", "1985-08-15", "M", "4821", "aadhaar", "UIDAI (sandbox)", True),
-    "spelling_variant": OfficialRecord("Ramesh K. Patel", "1985-08-15", "M", "4821", "aadhaar", "UIDAI (sandbox)", True),
-    "dob_mismatch": OfficialRecord("Ramesh Kumar Patel", "1986-08-15", "M", "4821", "aadhaar", "UIDAI (sandbox)", True),
+    "match": OfficialRecord("Specimen Kumar Patel", "1990-08-15", "M", "4321", "aadhaar", SANDBOX_ISSUER, True),
+    "spelling_variant": OfficialRecord("Specimen K. Patel", "1990-08-15", "M", "4321", "aadhaar", SANDBOX_ISSUER, True),
+    "dob_mismatch": OfficialRecord("Specimen Kumar Patel", "1991-08-15", "M", "4321", "aadhaar", SANDBOX_ISSUER, True),
 }
 SANDBOX_CODE_PREFIX = "sandbox:"
 

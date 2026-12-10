@@ -9,11 +9,11 @@ from app.services.structuring import ExtractedField, StructuredDocument
 
 def _document(*, is_demo: bool = False, provider: str = "test") -> StructuredDocument:
     return StructuredDocument(
-        name=ExtractedField("Ramesh Kumar Patel", 0.93),
-        dob=ExtractedField("1985-08-15", 0.90),
+        name=ExtractedField("Specimen Kumar Patel", 0.93),
+        dob=ExtractedField("1990-08-15", 0.90),
         gender=ExtractedField("M", 0.95),
-        id_masked=ExtractedField("XXXX-XXXX-4821", 0.96),
-        id_last4="4821",
+        id_masked=ExtractedField("XXXX-XXXX-4321", 0.96),
+        id_last4="4321",
         id_type="aadhaar",
         extraction_method="rules",
         ocr_provider=provider,
@@ -39,9 +39,9 @@ def mock_pipeline(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_extract_fields_builds_extended_response(mock_pipeline: None) -> None:
     result = asyncio.run(ocr_engine.extract_fields(b"raw-image-bytes"))
 
-    assert result.name.value == "Ramesh Kumar Patel"
-    assert result.dob.value == "1985-08-15"
-    assert result.id_number.value == "XXXX-XXXX-4821"
+    assert result.name.value == "Specimen Kumar Patel"
+    assert result.dob.value == "1990-08-15"
+    assert result.id_number.value == "XXXX-XXXX-4321"
     assert result.gender.value == "M"
     assert result.ocr_provider == "test"
     assert result.extraction_method == "rules"

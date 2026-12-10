@@ -35,6 +35,8 @@ _GENDER_WORDS = {
 _HEADER_WORDS = {
     "GOVERNMENT", "INDIA", "AADHAAR", "DOB", "MALE", "FEMALE", "ADDRESS", "INCOME", "TAX",
     "DEPARTMENT", "भारत", "सरकार", "आधार", "ભારત", "સરકાર", "આધાર",
+    # Headings of the SPECIMEN demo card
+    "IDENTITY", "CARD", "SAMPLE", "DEMO", "નમૂના", "ઓળખ", "કાર્ડ",
 }
 
 ExtractionMethod = Literal["llm", "rules"]
