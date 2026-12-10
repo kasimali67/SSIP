@@ -12,6 +12,8 @@ class RagQueryRequest(BaseModel):
 
     question: str = Field(min_length=2, max_length=1000)
     language: Language = Language.EN
+    # Optional: the service page the question was asked on (part of the answer-cache key).
+    service_id: str | None = Field(default=None, pattern=r"^[a-z0-9-]{1,40}$")
 
 
 class SourceRef(BaseModel):
@@ -31,3 +33,5 @@ class RagQueryResponse(BaseModel):
     fallback_used: bool = False
     found: bool = True
     source_details: list[SourceRef] = Field(default_factory=list)
+    # True when the same question was answered in the last ANSWER_CACHE_SECONDS and reused.
+    cached: bool = False

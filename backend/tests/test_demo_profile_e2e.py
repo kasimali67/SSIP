@@ -50,6 +50,9 @@ def demo_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[dict[s
         "LLM_PRIMARY": "gemini",
         "LLM_FALLBACK": "groq",
         "LLM_RETRIES": "0",
+        # These tests ask one question twice under different provider conditions; the
+        # 10-minute answer cache (tested in test_answer_cache.py) would answer the second time.
+        "ANSWER_CACHE_SECONDS": "0",
     }
     for key, value in env.items():
         monkeypatch.setenv(key, value)

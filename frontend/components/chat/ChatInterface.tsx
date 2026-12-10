@@ -234,10 +234,12 @@ function SavedCard({ urn }: { urn: string }) {
 type ChatInterfaceProps = {
   /** Called when the person confirms the details read from their document. */
   onDocumentConfirmed?: (document: ConfirmedDocument) => void;
+  /** Service page the chat is on (part of the backend's 10-minute answer-cache key). */
+  serviceId?: string;
 };
 
 /** Service-page assistant. Fills the height of its container. */
-export const ChatInterface = forwardRef<ChatHandle, ChatInterfaceProps>(function ChatInterface({ onDocumentConfirmed }, ref) {
+export const ChatInterface = forwardRef<ChatHandle, ChatInterfaceProps>(function ChatInterface({ onDocumentConfirmed, serviceId }, ref) {
   const { t, lang } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
@@ -262,7 +264,7 @@ export const ChatInterface = forwardRef<ChatHandle, ChatInterfaceProps>(function
       setLoading("answer");
       setError(null);
       try {
-        const response = await queryRag(question, lang);
+        const response = await queryRag(question, lang, serviceId);
         appendBot({ type: "answer", answer: toAnswerData(response, lang) });
       } catch {
         setError("ask.error");
@@ -270,7 +272,7 @@ export const ChatInterface = forwardRef<ChatHandle, ChatInterfaceProps>(function
         setLoading(null);
       }
     },
-    [appendBot, lang],
+    [appendBot, lang, serviceId],
   );
 
   /** Sends the photo to the real reading endpoint (POST /api/ocr/extract). */

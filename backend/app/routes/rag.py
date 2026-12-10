@@ -29,6 +29,7 @@ from app.db import get_session, get_sessionmaker
 from app.models.audit_log import AuditLog
 from app.schemas.rag import RagQueryRequest, RagQueryResponse, SourceRef
 from app.services import demo_cache
+from app.services.answer_cache import get_answer_cache
 from app.services.embeddings import EmbeddingsUnavailable
 from app.services.i18n import Language, LocalizedAnswer, _localized, answer_in_language, get_translator, rag_system_prompt
 from app.services.llm_client import LLMUnavailable
@@ -48,6 +49,12 @@ async def query_rag(
     session: Annotated[AsyncSession, Depends(get_session)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> RagQueryResponse:
+    answers = get_answer_cache()
+    recent = answers.get(settings, body.question, body.language, body.service_id)
+    if recent is not None:
+        await _audit(session, user, recent)
+        return _response(recent, cached=True)
+
     result: LocalizedAnswer
     try:
         result = await answer_in_language(
@@ -67,6 +74,7 @@ async def query_rag(
             ) from exc
         result = cached
     else:
+        answers.put(settings, body.question, body.service_id, result)
         if settings.demo_cache_record:
             demo_cache.store(settings, body.question, result)
 
@@ -90,8 +98,9 @@ async def _audit(session: AsyncSession, user: CurrentUser, result: LocalizedAnsw
     await session.commit()
 
 
-def _response(result: LocalizedAnswer) -> RagQueryResponse:
+def _response(result: LocalizedAnswer, *, cached: bool = False) -> RagQueryResponse:
     return RagQueryResponse(
+        cached=cached,
         answer=result.answer,
         sources=result.sources,
         language=result.language,
@@ -109,6 +118,15 @@ def _sse(event: str, data: dict[str, Any]) -> str:
 
 async def _stream_events(body: RagQueryRequest, user: CurrentUser, settings: Settings) -> AsyncIterator[str]:
     language: Language = body.language
+    answers = get_answer_cache()
+    recent = answers.get(settings, body.question, language, body.service_id)
+    if recent is not None:
+        yield _sse("delta", {"text": recent.answer})
+        async with get_sessionmaker()() as session:
+            await _audit(session, user, recent)
+        yield _sse("done", _response(recent, cached=True).model_dump(mode="json"))
+        return
+
     sent_text = False
     result: LocalizedAnswer | None = None
     try:
@@ -142,8 +160,10 @@ async def _stream_events(body: RagQueryRequest, user: CurrentUser, settings: Set
         result = cached
         yield _sse("delta", {"text": result.answer})
     else:
-        if result is not None and settings.demo_cache_record:
-            demo_cache.store(settings, body.question, result)
+        if result is not None:
+            answers.put(settings, body.question, body.service_id, result)
+            if settings.demo_cache_record:
+                demo_cache.store(settings, body.question, result)
 
     if result is None:  # pragma: no cover - stream_answer always ends with "done"
         return

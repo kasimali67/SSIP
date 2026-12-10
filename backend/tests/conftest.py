@@ -13,6 +13,7 @@ import httpx
 import pytest
 
 from app.core.rate_limit import get_limiter
+from app.services.answer_cache import get_answer_cache
 from app.services.llm import LLMUnavailable
 from app.services.llm.gemini import GeminiProvider
 
@@ -35,3 +36,4 @@ def _no_real_network(monkeypatch: pytest.MonkeyPatch) -> None:
 def _fresh_rate_limits_and_answer_cache() -> None:
     """Per-IP limits and the answer cache are process-wide; every test starts empty."""
     get_limiter().reset()
+    get_answer_cache().clear()

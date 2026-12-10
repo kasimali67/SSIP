@@ -180,6 +180,7 @@ export default function ServiceDetailsPage() {
               </div>
               <div className="h-[520px]">
                 <ChatInterface
+                  serviceId={service.id}
                   onDocumentConfirmed={(document) =>
                     setFields((current) => {
                       const next = { ...current };

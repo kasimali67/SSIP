@@ -19,6 +19,8 @@ export interface OcrExtractResponse {
 export interface RagQueryRequest {
   question: string;
   language?: string;
+  /** Service page the question was asked on (answer-cache key on the backend). */
+  service_id?: string;
 }
 
 export interface SourceRef {
@@ -45,6 +47,8 @@ export interface RagQueryResponse {
   fallback_used?: boolean;
   found?: boolean;
   source_details?: SourceRef[];
+  /** True when the backend reused the same answer from the last 10 minutes. */
+  cached?: boolean;
 }
 
 interface ApiErrorBody {
@@ -146,10 +150,14 @@ export async function extractOcr(file: File): Promise<OcrExtractResponse> {
 export async function queryRag(
   question: string,
   language?: string,
+  serviceId?: string,
 ): Promise<RagQueryResponse> {
   const body: RagQueryRequest = { question };
   if (language) {
     body.language = language;
+  }
+  if (serviceId) {
+    body.service_id = serviceId;
   }
 
   return request<RagQueryResponse>("/api/rag/query", {
