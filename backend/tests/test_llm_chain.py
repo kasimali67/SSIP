@@ -244,3 +244,28 @@ def test_factory_builds_gemini_then_groq_and_reports_active_provider() -> None:
     swapped = build_llm_chain(make(llm_primary=ProviderName.OPENAI_COMPATIBLE, llm_fallback=ProviderName.NONE))
     assert [p.name for p in swapped.providers] == ["openai_compatible"]
     assert swapped.active_provider == "none"
+
+
+def test_demo_offline_builds_empty_chains_that_fail_fast() -> None:
+    from app.services.llm import build_vision_chain
+
+    settings = make(gemini_api_key="k", groq_api_key="k", demo_offline=True)
+    chain = build_llm_chain(settings)
+    assert chain.providers == [] and chain.active_provider == "none"
+    assert build_vision_chain(settings).providers == []
+    with pytest.raises(LLMUnavailable):
+        asyncio.run(chain.generate(system="s", user="u"))
+
+
+def test_demo_offline_is_refused_in_production() -> None:
+    with pytest.raises(ValueError, match="DEMO_OFFLINE"):
+        make(
+            app_env="production",
+            app_profile="full",
+            database_url="postgresql+asyncpg://u@h/db",
+            auth_mode="supabase",
+            supabase_url="https://example.supabase.co",
+            digilocker_mode="live",
+            ocr_provider_chain=["gemini_vision"],
+            demo_offline=True,
+        )

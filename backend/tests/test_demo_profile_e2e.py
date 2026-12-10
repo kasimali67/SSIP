@@ -160,3 +160,29 @@ def test_health_reports_demo_providers_without_secrets(demo_env: dict[str, Path]
     assert body["embeddings_model"] == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     assert isinstance(body["index_size"], int) and body["index_size"] > 0
     assert FAKE_GEMINI_KEY not in response.text
+
+
+def test_offline_rehearsal_replays_saved_answer_without_calling_providers(
+    demo_env: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    question = {"question": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?", "language": "gu"}
+    monkeypatch.setenv("DEMO_CACHE_RECORD", "true")
+    get_settings.cache_clear()
+    monkeypatch.setattr(GeminiProvider, "generate", fake_gemini("આધાર કાર્ડ અને ફોટો."))
+    with TestClient(app) as client:
+        assert client.post("/api/rag/query", json=question).json()["provider"] == "gemini"
+
+    # DEMO_OFFLINE: Gemini would answer, but must not be called.
+    monkeypatch.setenv("DEMO_CACHE_RECORD", "false")
+    monkeypatch.setenv("DEMO_OFFLINE", "true")
+    get_settings.cache_clear()
+    generate = fake_gemini("live answer: must not be used")
+    monkeypatch.setattr(GeminiProvider, "generate", generate)
+    with TestClient(app) as client:
+        body = client.post("/api/rag/query", json=question).json()
+        refused = client.post("/api/rag/query", json={"question": "What is the capital of France?", "language": "en"}).json()
+        health = client.get("/health").json()
+    assert body["provider"] == "saved_demo" and body["answer"] == "આધાર કાર્ડ અને ફોટો."
+    assert refused["found"] is False and refused["provider"] == "none"  # refusal needs no provider
+    assert generate.calls == []
+    assert health["demo_offline"] is True and health["providers"]["llm"] == "none"

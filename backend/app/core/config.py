@@ -156,6 +156,9 @@ class Settings(BaseSettings):
     # Saved demo outputs: used when every LLM provider fails (or there is no internet).
     demo_cache_dir: str = "data/demo_cache"
     demo_cache_record: bool = False  # true -> successful live answers are written to the cache
+    # Rehearsal switch (scripts/start-demo.ps1 -Offline): no live AI provider is called, so
+    # answers come from the saved demo outputs and document reading uses the local fallbacks.
+    demo_offline: bool = False
 
     # Groq (OpenAI-compatible; base URL from console.groq.com/docs/openai)
     groq_api_key: str = ""
@@ -206,6 +209,8 @@ class Settings(BaseSettings):
                 raise ValueError("DIGILOCKER_MODE=sandbox is forbidden when APP_ENV=production")
             if "demo_fixture" in self.effective_ocr_chain:
                 raise ValueError("The demo_fixture OCR provider is forbidden in production")
+            if self.demo_offline:
+                raise ValueError("DEMO_OFFLINE is forbidden when APP_ENV=production")
         if self.app_profile is AppProfile.FULL and not self.database_url:
             raise ValueError("DATABASE_URL is required when APP_PROFILE=full")
         if self.auth_mode is AuthMode.SUPABASE and not self.supabase_url:

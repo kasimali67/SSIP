@@ -49,6 +49,7 @@ async def system_status(settings: Settings) -> dict[str, Any]:
         "embeddings_model": settings.embeddings_model,
         "index_size": index_size,
         "demo_cache_entries": demo_cache.count(settings),
+        "demo_offline": settings.demo_offline,
         "shows_demo_data": settings.shows_demo_data,
         "full_profile": full,
     }

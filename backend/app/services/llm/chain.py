@@ -92,6 +92,8 @@ def build_provider(name: ProviderName, settings: Settings, *, vision: bool = Fal
 
 
 def build_llm_chain(settings: Settings) -> LLMChain:
+    if settings.demo_offline:
+        return LLMChain([])  # every call fails fast -> callers replay saved demo outputs
     providers: list[LLMProvider] = []
     for name in (settings.llm_primary, settings.llm_fallback):
         provider = build_provider(name, settings)
@@ -102,5 +104,7 @@ def build_llm_chain(settings: Settings) -> LLMChain:
 
 def build_vision_chain(settings: Settings) -> LLMChain:
     """Vision OCR uses Gemini only: the Groq production models are text-only."""
+    if settings.demo_offline:
+        return LLMChain([])  # the OCR chain moves on to Tesseract / the demo fixture
     provider = build_provider(ProviderName.GEMINI, settings, vision=True)
     return LLMChain([provider] if provider is not None else [])
