@@ -1,31 +1,31 @@
 {
   "label": "offline",
-  "run_at": "2026-12-10T18:58:06",
+  "run_at": "2026-12-10T19:39:32",
   "base_url": "http://127.0.0.1:3000",
-  "machine_seconds_total": 19.0,
+  "machine_seconds_total": 18.7,
   "steps": [
     {
       "step": "language picker -> home",
-      "seconds": 2.7
+      "seconds": 2.61
     },
     {
       "step": "sample document read",
-      "seconds": 2.6,
+      "seconds": 2.51,
       "read_name": "Specimen Kumar Patel",
       "provider": "tesseract",
       "is_demo": false
     },
     {
       "step": "confirm + sandbox check",
-      "seconds": 1.5
+      "seconds": 1.54
     },
     {
       "step": "document checklist",
-      "seconds": 0.98
+      "seconds": 0.97
     },
     {
       "step": "ask (gu)",
-      "seconds": 3.08,
+      "seconds": 2.97,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
@@ -36,7 +36,7 @@
     },
     {
       "step": "ask (hi)",
-      "seconds": 1.6,
+      "seconds": 1.57,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
@@ -46,7 +46,7 @@
     },
     {
       "step": "ask (en)",
-      "seconds": 1.62,
+      "seconds": 1.61,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
@@ -57,13 +57,13 @@
     },
     {
       "step": "ask (refused)",
-      "seconds": 1.07,
+      "seconds": 1.1,
       "provider": "none",
       "found": false
     },
     {
       "step": "reset demo",
-      "seconds": 0.59
+      "seconds": 0.61
     }
   ]
 }

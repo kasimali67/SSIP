@@ -333,3 +333,75 @@ A separate diagnostic call with low thinking answered in 9.17 s; a call with def
 - The image-quality limits were measured on synthetic images only, not on real phone photos.
 - Gemini 3.8 was overloaded on the test day (503 errors in the diagnostic calls); the screenshot run's answers still came from Gemini. The provider order for the live demo is set in Phase 4.
 - Needs native review (Hindi and Gujarati written by the assistant): the Phase 3 strings in `frontend/lib/i18n/hi.ts` and `gu.ts`, the Hindi/Gujarati text in `frontend/lib/checklists.ts`, and the Gujarati lines on the SPECIMEN card.
+
+## 2026-12-10 · Phase 4 · Round 1 demo pack
+
+### What was built
+- **Demo defaults.** The backend, both `.env.example` files and the frontend fallback all default to `APP_PROFILE=demo` and `FEATURE_PRESET=round1`.
+- **Demo story.** The ration card is the best-covered service (new card and renewal texts). The Ask page suggestions are now three ration-card questions in each language. `backend/scripts/record_demo_cache.py` recorded live answers to all 9 of them, plus one off-topic question, into `backend/data/demo_cache/` (10 files). A test keeps the recorded questions identical to the on-screen suggestions. The SPECIMEN card is `docs/demo/specimen-card.png`.
+- **One-command start.** `scripts/start-demo.ps1`:
+  - sets the demo profile for the two servers only, without touching `.env`;
+  - builds the frontend if needed, starts the backend and frontend, waits until both answer, prints what the backend reports and opens the browser.
+  - Options: `-Offline` (no AI provider is called; saved answers are used and labelled), `-GroqFirst` (for days when Gemini is rate-limited), `-Restart`, `-Rebuild`, `-NoBrowser`.
+  - `scripts/stop-demo.ps1` stops both servers.
+- **Reset demo.** A footer link, shown only in the demo profile. It clears the language, text size, checklist ticks and read details, then reloads at the language picker.
+- **Improvements found while rehearsing:**
+  - When the official text does not answer a question, the AI now replies with a fixed marker and the app shows its "could not find this" card. Before, two answers said so in free text but were still shown as found, with sources.
+  - The AI now sees the rest of a cited document. "How long does a ration card renewal take?" had been answered "not in the context" although the text says fifteen to thirty working days.
+  - Offline document reading picks the clearest name line, not the first one. Without Gujarati language data, Tesseract turns the Gujarati name into noise.
+  - Name extraction keeps every printed word (the AI had dropped "Specimen").
+  - The AI is told to write every sentence in the user's language.
+  - The home page illustration no longer shows a round-2 button.
+  - Provider failures are logged with their HTTP code.
+- **Demo script:** `docs/DEMO_SCRIPT.md`, round 1 section. It covers what to click and say per step (5 minutes), what to do if something fails, and six likely faculty questions with honest answers.
+
+### Rehearsals (run 2026-12-10, `backend/scripts/demo_rehearsal.py`)
+| Run | Machine time | Document read | Answers |
+|---|---|---|---|
+| Online | 36.9 s | Tesseract (Gemini vision returned 429), name "Specimen Kumar Patel" | Gujarati, Hindi, English all answered by Groq (Gemini returned 429), with sources; cricket question refused without any AI call |
+| Offline (`-Offline`) | 18.7 s | Tesseract, name "Specimen Kumar Patel" | All three replayed and labelled "Saved demo result"; cricket question refused |
+
+The machine time is the time the app itself needs. The talk track in `docs/DEMO_SCRIPT.md` is planned for 5:00.
+
+### Real provider calls this phase
+- About 23 answered calls, slightly over the ~20 guideline:
+  - 13 recording the demo answers;
+  - 1 diagnostic;
+  - 4 in a first online rehearsal;
+  - 1 in a rehearsal that stopped on a script error;
+  - 4 in the final online rehearsal.
+- Mostly Groq, plus 5 answers from Gemini. Further Gemini attempts were refused with HTTP 429 "too many requests" on both `gemini-3.8-flash` and `gemini-3.5-flash`.
+- The off-topic question never calls an AI.
+
+### Files changed
+- New: `scripts/start-demo.ps1`, `scripts/stop-demo.ps1`, `backend/scripts/record_demo_cache.py`, `backend/scripts/demo_rehearsal.py`, `backend/data/demo_cache/*.json` (10), `docs/demo/recording-2026-12-10*.json`, `docs/DEMO_SCRIPT.md`, `frontend/lib/resetDemo.ts`, tests `test_demo_story.py`, `test_structuring_rules.py`
+- Changed (backend): `app/core/config.py` (`DEMO_OFFLINE`), `app/services/llm/chain.py`, `gemini.py`, `openai_compatible.py`, `rag_engine.py`, `i18n.py`, `structuring.py`, `ocr/providers.py`, `system_status.py`, `.env.example`, tests `test_llm_chain.py`, `test_demo_profile_e2e.py`, `test_relevance_filter.py`
+- Changed (frontend): `components/shell/SiteFooter.tsx`, `components/home/HeroPhone.tsx`, `lib/checklists.ts`, `lib/i18n/en.ts`, `hi.ts`, `gu.ts`
+
+### How to demo it
+See `docs/DEMO_SCRIPT.md`. In short:
+1. `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1`.
+2. Follow the story.
+3. Press **Reset demo** between runs.
+
+### Screenshots
+- `docs/screenshots/demo/online/`: every story step at 390 px, plus the desktop home page, with `rehearsal.json`.
+- `docs/screenshots/demo/offline/`: the same steps with the providers off.
+- `docs/screenshots/demo/verify/`: every route at 390 and 1440 px in EN/HI/GU (65 screens).
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| `pytest -q` (backend) | 114 passed (105 earlier + 9 new), 3 warnings (library deprecations) |
+| `npm run lint` | No ESLint warnings or errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success |
+| `verify_ui.py` | 65 checks, 0 problems |
+
+### Open issues
+- The Gemini key returned HTTP 429 for most of the day. The cause (per-minute or daily free-tier limit) is not confirmed. Groq answered instead, and the app showed the "backup service" tag.
+- With Groq, one live Gujarati answer kept long English phrases. The prompt now asks for every sentence in the user's language; this has not been re-checked with a real call yet.
+- Tesseract on this laptop has no Gujarati or Hindi language data, so offline reading gets only the English lines of a card.
+- Saved answers exist only for the 9 suggestion chips. Typed questions need a live provider, except refusals.
+- The knowledge base is still the round 1 demo text ("Demo fee ₹50"). Phase 7 replaces it.
+- Needs native review: the new Hindi/Gujarati suggestion chips and the "Reset demo" strings (`frontend/lib/i18n/hi.ts`, `gu.ts`).
