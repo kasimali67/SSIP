@@ -449,3 +449,45 @@ All five features are behind the round 2 preset (`FEATURE_PRESET=round2`); round
 - Eligibility rules cover only the four services in the app and are based on the round 1 demo procedure notes; Phase 7 replaces those notes with official pages.
 - The practice PDF prints Latin letters only (Gujarati/Hindi values are left for handwriting).
 - Needs native review: all new Hindi/Gujarati strings (eligibility, feedback, practice PDF, tracker, offline page, "More help") in `frontend/lib/i18n/hi.ts`, `gu.ts` and `frontend/public/offline.html`.
+
+## Phase 6 — Backend polish (2026-12-10)
+
+### What was built
+- One error shape for every failure: `{code, message, details}`, with `details.request_id`. Validation errors list only the field, type and message; unexpected errors return a generic message.
+- Request IDs: every response carries `X-Request-ID` (a valid incoming one is kept). The backend writes one JSON log line per request (method, route, status, duration in ms); no IP address or query text is logged.
+- Streamed answers (round 2 `streaming` flag): `POST /api/rag/stream` sends the answer as it is written (Groq and Gemini streams). If no provider answers, it replays the saved demo answer. The `/ask` page shows the text as it arrives; the service-page chat keeps the normal request.
+- Per-IP limits: 10 document readings and 30 answers per minute (configurable). Uploads must be JPG, PNG or WebP (checked by the file's first bytes) and at most 10 MB.
+- A 10-minute in-memory answer cache keyed on question, language and service. Saved demo replays are never cached.
+- Dependency audit: safe npm and Python security updates applied; the remaining items need major upgrades (Next 16, ESLint 9, Pillow 13, filelock 4) and are listed in DECISIONS.md.
+
+### Files changed
+- Backend: `app/core/request_context.py`, `app/core/errors.py`, `app/core/rate_limit.py`, `app/core/uploads.py`, `app/services/answer_cache.py`, `app/services/rag_engine.py`, `app/services/llm/{base,openai_compatible,gemini,chain}.py`, `app/routes/{rag,ocr,image_quality}.py`, `app/schemas/rag.py`, `app/core/config.py`, `app/main.py`, `.env.example`, `requirements.txt`, new `requirements-dev.txt`.
+- Tests: `tests/conftest.py`, new `test_errors_and_request_ids.py`, `test_streaming.py`, `test_rate_limit_and_uploads.py`, `test_answer_cache.py`; `test_demo_profile_e2e.py` turns the cache off in its environment.
+- Frontend: `lib/api.ts` (`streamRag`, `askQuestion`), `components/ask/AskChat.tsx`, `components/chat/ChatInterface.tsx`, `app/services/[serviceId]/page.tsx`, dictionaries (`ask.rateLimited`), `package-lock.json`.
+- Check script: `backend/scripts/phase6_check.py`.
+
+### How to demo it
+1. `powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1 -Preset round2 -Offline -NoBrowser`
+2. Open http://localhost:3000/ask and ask "What documents do I need for a ration card?". The answer arrives through the stream (offline it is the saved demo answer, with its tag).
+3. `backend/.venv/Scripts/python backend/scripts/phase6_check.py` repeats this in EN/HI/GU at 390 and 1440 px and checks the request ID and the error shape for a renamed text file.
+
+### Screenshots
+- `docs/screenshots/phase6/ask-stream-{en,hi,gu}-{390,1440}.png`, results in `docs/screenshots/phase6/phase6_run.json`.
+
+### Test results (run 2026-12-10)
+| Check | Result |
+|---|---|
+| Backend `pytest -q` | 138 passed |
+| Frontend `npx tsc --noEmit` | no errors |
+| Frontend `npm run lint` | no warnings or errors |
+| Frontend `npm run build` | built (Next.js 15.5.29) |
+| Browser check (offline, round 2) | 6 of 6 screens used `/api/rag/stream` (200, `text/event-stream`, request ID present), no fallback to `/query`, 0 px horizontal overflow; `X-Request-ID` echoed; a text file named `.png` got 415 with `{code, message, details.request_id}` |
+| `pip check` / `pip-audit -r requirements.txt` | no broken requirements / no known vulnerabilities |
+| `npm audit` after non-forced fix | 7 left (1 high in the postcss copy inside Next, 6 moderate in eslint 8's glob); fixes need major upgrades |
+
+No live AI provider was called in this phase; the browser check ran offline.
+
+### Open issues
+- Rate limits and the answer cache live in one process's memory; a multi-instance or proxied deployment needs a shared store and the proxy's client address header.
+- The npm and Python items that need major upgrades (see DECISIONS.md).
+- Needs native review: the new `ask.rateLimited` strings in Hindi and Gujarati.
