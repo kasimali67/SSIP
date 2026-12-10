@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
+from app.routes.app_config import router as app_config_router
 from app.routes.ocr import router as ocr_router
 from app.routes.rag import router as rag_router
 from app.routes.verification import router as verification_router
@@ -41,6 +42,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(app_config_router)
 app.include_router(ocr_router)
 app.include_router(rag_router)
 app.include_router(verification_router)
