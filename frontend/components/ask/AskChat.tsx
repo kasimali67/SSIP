@@ -10,7 +10,7 @@ import { IconTile } from "@/components/common/IconTile";
 import { ErrorState } from "@/components/common/States";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { askQuestion } from "@/lib/api";
+import { ApiError, askQuestion } from "@/lib/api";
 import { useFeature } from "@/lib/features";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -34,6 +34,7 @@ export function AskChat() {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+  const [rateLimited, setRateLimited] = useState(false);
   // Text received so far while an answer streams in (feature `streaming`).
   const [partial, setPartial] = useState<string | null>(null);
   const streaming = useFeature("streaming");
@@ -49,12 +50,14 @@ export function AskChat() {
     if (!trimmed || loading) return;
     setQuestion("");
     setFailed(null);
+    setRateLimited(false);
     setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", text: trimmed }]);
     setLoading(true);
     try {
       const response = await askQuestion(trimmed, lang, { streaming, onDelta: setPartial });
       setMessages((current) => [...current, { id: crypto.randomUUID(), role: "answer", answer: toAnswerData(response, lang) }]);
-    } catch {
+    } catch (error) {
+      setRateLimited(error instanceof ApiError && error.status === 429);
       setFailed(trimmed);
     } finally {
       setPartial(null);
@@ -118,7 +121,7 @@ export function AskChat() {
         </Card>
       ) : null}
 
-      {failed && !loading ? <ErrorState body={t("ask.error")} onRetry={() => void ask(failed)} /> : null}
+      {failed && !loading ? <ErrorState body={rateLimited ? t("ask.rateLimited") : t("ask.error")} onRetry={() => void ask(failed)} /> : null}
       <div ref={endRef} />
 
       {/* Composer: suggestions live inside it, so the input can never cover them. */}

@@ -118,7 +118,7 @@ export const en = {
   "service.assistant.sub": "Answers only from official rules",
   "service.upload.title": "Your document",
   "service.upload.drop": "Drop your document here or choose a file",
-  "service.upload.types": "PNG, JPG or PDF, up to 10 MB",
+  "service.upload.types": "JPG, PNG or WebP photo, up to 10 MB",
   "service.upload.remove": "Remove file",
   "service.upload.preview": "Document preview",
   "service.fromDocument.title": "From your document",
@@ -227,6 +227,7 @@ export const en = {
   "ask.suggest.3": "How do I add a family member to my ration card?",
   "ask.thinking": "Finding the answer…",
   "ask.error": "The assistant could not answer right now. Check your internet connection and try again.",
+  "ask.rateLimited": "Too many questions in one minute. Please wait a minute and try again.",
   "ask.you": "You",
 
   // Service-page chat (demo flow)

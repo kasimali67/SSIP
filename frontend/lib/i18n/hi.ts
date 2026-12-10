@@ -107,7 +107,7 @@ export const hi: Dictionary = {
   "service.assistant.sub": "जवाब केवल आधिकारिक नियमों से",
   "service.upload.title": "आपका दस्तावेज़",
   "service.upload.drop": "दस्तावेज़ यहाँ छोड़ें या फ़ाइल चुनें",
-  "service.upload.types": "PNG, JPG या PDF, 10 MB तक",
+  "service.upload.types": "JPG, PNG या WebP फ़ोटो, 10 MB तक",
   "service.upload.remove": "फ़ाइल हटाएँ",
   "service.upload.preview": "दस्तावेज़ का पूर्वावलोकन",
   "service.fromDocument.title": "आपके दस्तावेज़ से",
@@ -208,6 +208,7 @@ export const hi: Dictionary = {
   "ask.suggest.3": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
   "ask.thinking": "जवाब ढूँढ रहे हैं…",
   "ask.error": "सहायक अभी जवाब नहीं दे सका। इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "ask.rateLimited": "एक मिनट में बहुत अधिक प्रश्न। कृपया एक मिनट रुककर फिर से प्रयास करें।",
   "ask.you": "आप",
 
   "chat.welcome": "नमस्ते! इस सेवा के बारे में पूछें, जैसे: “कौन से दस्तावेज़ चाहिए?”",

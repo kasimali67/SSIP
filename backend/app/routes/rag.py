@@ -22,6 +22,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import rate_limit
 from app.core.security import CurrentUser, get_current_user
 from app.core.request_context import current_request_id
 from app.db import get_session, get_sessionmaker
@@ -40,7 +41,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/rag", tags=["rag"])
 
 
-@router.post("/query", response_model=RagQueryResponse)
+@router.post("/query", response_model=RagQueryResponse, dependencies=[Depends(rate_limit("rag", "rate_limit_rag_per_minute"))])
 async def query_rag(
     body: RagQueryRequest,
     user: Annotated[CurrentUser, Depends(get_current_user)],
@@ -151,7 +152,7 @@ async def _stream_events(body: RagQueryRequest, user: CurrentUser, settings: Set
     yield _sse("done", _response(result).model_dump(mode="json"))
 
 
-@router.post("/stream")
+@router.post("/stream", dependencies=[Depends(rate_limit("rag", "rate_limit_rag_per_minute"))])
 async def stream_rag(
     body: RagQueryRequest,
     user: Annotated[CurrentUser, Depends(get_current_user)],

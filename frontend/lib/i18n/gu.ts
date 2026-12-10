@@ -107,7 +107,7 @@ export const gu: Dictionary = {
   "service.assistant.sub": "જવાબ ફક્ત સત્તાવાર નિયમોમાંથી",
   "service.upload.title": "તમારો દસ્તાવેજ",
   "service.upload.drop": "દસ્તાવેજ અહીં મૂકો અથવા ફાઇલ પસંદ કરો",
-  "service.upload.types": "PNG, JPG કે PDF, 10 MB સુધી",
+  "service.upload.types": "JPG, PNG કે WebP ફોટો, 10 MB સુધી",
   "service.upload.remove": "ફાઇલ દૂર કરો",
   "service.upload.preview": "દસ્તાવેજનું પૂર્વાવલોકન",
   "service.fromDocument.title": "તમારા દસ્તાવેજમાંથી",
@@ -208,6 +208,7 @@ export const gu: Dictionary = {
   "ask.suggest.3": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?",
   "ask.thinking": "જવાબ શોધી રહ્યા છીએ…",
   "ask.error": "સહાયક હાલ જવાબ આપી શક્યો નહીં. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+  "ask.rateLimited": "એક મિનિટમાં ઘણા બધા પ્રશ્નો. કૃપા કરીને એક મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો.",
   "ask.you": "તમે",
 
   "chat.welcome": "નમસ્તે! આ સેવા વિશે પૂછો, જેમ કે: “કયા દસ્તાવેજ જોઈએ?”",

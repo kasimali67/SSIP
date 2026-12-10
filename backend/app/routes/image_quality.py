@@ -6,24 +6,21 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 
+from app.core.config import Settings, get_settings
 from app.core.security import CurrentUser, get_current_user
+from app.core.uploads import read_image_upload
 from app.schemas.image_quality import ImageQualityResponse
-from app.services.image_quality import MAX_IMAGE_BYTES, InvalidImage, assess_image
+from app.services.image_quality import InvalidImage, assess_image
 
 router = APIRouter(prefix="/api/image", tags=["image"])
-
-_ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
-
 
 @router.post("/quality", response_model=ImageQualityResponse)
 async def image_quality(
     file: Annotated[UploadFile, File()],
     _user: Annotated[CurrentUser, Depends(get_current_user)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> ImageQualityResponse:
-    if file.content_type not in _ALLOWED_TYPES:
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Please choose a JPG, PNG or WebP photo.")
-    image_bytes = await file.read(MAX_IMAGE_BYTES + 1)
-    await file.close()
+    image_bytes = await read_image_upload(file, int(settings.max_upload_mb * 1024 * 1024))
     try:
         report = await run_in_threadpool(assess_image, image_bytes)
     except InvalidImage as exc:

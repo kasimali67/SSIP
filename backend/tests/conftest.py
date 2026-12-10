@@ -12,6 +12,7 @@ from typing import Any
 import httpx
 import pytest
 
+from app.core.rate_limit import get_limiter
 from app.services.llm import LLMUnavailable
 from app.services.llm.gemini import GeminiProvider
 
@@ -28,3 +29,9 @@ def _no_real_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", blocked_transport)
     monkeypatch.setattr(GeminiProvider, "_get_client", blocked_gemini_client)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits_and_answer_cache() -> None:
+    """Per-IP limits and the answer cache are process-wide; every test starts empty."""
+    get_limiter().reset()
