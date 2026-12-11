@@ -50,3 +50,8 @@ backend/data/models/
 backend/data/index/
 backend/data/*.db
 backend/data/*.db-journal
+
+# Raw official pages fetched for the knowledge base (Phase 7): kept on this machine only.
+# The manifest (url, fetched_at, sha256) is committed; the cleaned text is in backend/data/kb/.
+backend/data/sources/*
+!backend/data/sources/MANIFEST.tsv

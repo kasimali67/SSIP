@@ -31,10 +31,14 @@ CONTENT_SELECTORS: dict[str, tuple[str, ...]] = {
     "digitalgujarat.gov.in": ("div#ContentPlaceHolder1_divServiceDesc", "form", "body"),
     "sje.gujarat.gov.in": ("div.inner-page", "div.container", "main"),
     "morbi.nic.in": ("div#SkipContent", "main", "div#content"),
+    # Gujarat Collectorate sites (showpage.aspx layout): the page text sits in div.editor_content.
+    "ahmedabad.gujarat.gov.in": ("div.editor_content", "div#print_data"),
 }
 # Gov S3WaaS district sites (*.gujarat.gov.in, *.nic.in) share one layout.
 S3WAAS = ("div#SkipContent", "div.entry-content", "main")
 DROP_TAGS = ("script", "style", "noscript", "iframe", "svg", "form input", "nav", "header", "footer", "button", "select")
+# Soft 404s and placeholders answer HTTP 200; never let them into the knowledge base.
+NOT_CONTENT = re.compile(r"(page not found|under construction|something went wrong)", re.I)
 DROP_CLASSES = re.compile(r"(breadcrumb|share|social|menu|navbar|skip|footer|header|sidebar|visually-hidden|sr-only|print|feedback|rating)", re.I)
 
 
@@ -48,12 +52,10 @@ def detect_language(text: str) -> str:
             counts["hi"] += 1
         elif ch.isascii() and ch.isalpha():
             counts["en"] += 1
+    """Languages whose script makes up at least 20% of the letters, main one first (e.g. "en,hi")."""
     total = sum(counts.values()) or 1
-    if counts["gu"] / total > 0.25:
-        return "gu"
-    if counts["hi"] / total > 0.25:
-        return "hi"
-    return "en"
+    present = [lang for lang, count in sorted(counts.items(), key=lambda item: -item[1]) if count / total >= 0.2]
+    return ",".join(present) or "en"
 
 
 def tidy(text: str) -> str:
@@ -97,8 +99,9 @@ def html_to_markdown(raw: bytes, host: str) -> tuple[str, str]:
     for node in list(root.find_all(True)):
         if not isinstance(node, Tag) or node.attrs is None:
             continue
-        classes = " ".join(node.get("class") or []) + " " + str(node.get("id") or "")
-        if DROP_CLASSES.search(classes):
+        class_list = node.get("class") or []
+        classes = " ".join(class_list) + " " + str(node.get("id") or "")
+        if DROP_CLASSES.search(classes) or "hide" in class_list:
             node.decompose()
 
     lines: list[str] = []
@@ -170,6 +173,10 @@ def main() -> int:
         if len(cols) < 8 or not cols[1]:
             continue
         url, file, fetched_at, _status, _size, digest, _robots, service = cols[:8]
+        note = cols[8] if len(cols) > 8 else ""
+        if note.startswith("dropped"):
+            print(f"dropped, not used: {url}")
+            continue
         raw_path = SOURCES / file
         host = urlsplit(url).hostname or ""
         host = host.removeprefix("www.")
@@ -180,6 +187,9 @@ def main() -> int:
         title = titles.get(url, title) or raw_path.stem
         if len(text) < 200:
             print(f"too little text, skipped: {url} ({len(text)} chars)")
+            continue
+        if NOT_CONTENT.search(text[:3000]):
+            print(f"looks like an error or placeholder page, skipped: {url}")
             continue
         fields = {
             "title": title,
