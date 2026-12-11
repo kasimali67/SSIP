@@ -2,14 +2,17 @@
 
 ## Round 1 (5 minutes)
 
-Rehearsed on 2026-12-10 with `backend/scripts/demo_rehearsal.py`: every step below passed
-online and with the AI providers switched off. Machine time for the whole story was 36.9 s
-online and 19.0 s offline (`docs/screenshots/demo/online/rehearsal.json`, `.../offline/rehearsal.json`),
-so the 5 minutes are almost all talking. Step screenshots: `docs/screenshots/demo/online/`.
+Rehearsed on 2026-12-11 with `backend/scripts/demo_rehearsal.py`, after the saved answers were
+re-recorded from the official pages: every step below passed online and with the AI providers
+switched off. Machine time for the whole story was 29.0 s online and 20.0 s offline
+(`docs/screenshots/demo/online/rehearsal.json`, `.../offline/rehearsal.json`), so the 5 minutes
+are almost all talking. Step screenshots: `docs/screenshots/demo/online/`. In both runs Gemini
+vision did not answer and Tesseract read the SPECIMEN card correctly; the answers came from Groq
+online and from the saved answers offline.
 
 ### The day before
 1. Run `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Rebuild` once **with internet**. The first start downloads the language model (240 MB on disk) into `backend/data/models/`. After that the demo also works offline.
-2. Check the printed report: `Saved answers : 10`, `Knowledge chunks : 7`.
+2. Check the printed report: `Saved answers : 10`, `Knowledge chunks : 387`.
 3. Open http://localhost:3000, go through the story once, then press **Reset demo** at the bottom of any page.
 4. Stop with `scripts\stop-demo.ps1`.
 
@@ -37,6 +40,8 @@ so the 5 minutes are almost all talking. Step screenshots: `docs/screenshots/dem
 | 4:35–5:00 | Scroll to the footer. | "What you saw: document reading, answers in three languages from official text with sources, a checklist, and honest labels for everything that is a sandbox. Round 2 adds an eligibility helper, PDF pre-fill, an application tracker, voice in Indian languages and measured accuracy." |
 
 Note: since Phase 7 (2026-12-11) the answers come from 14 official public pages. The ration-card page is the Ahmedabad Collectorate's procedure (apply to the taluka Mamlatdar); other districts may differ. Say so if asked.
+
+Known wording slip in the saved answers (recorded 2026-12-11, not edited by hand): the Hindi answer to the fee chip (**नए राशन कार्ड की फ़ीस कितनी है?**) calls the Antyodaya category "अत्यधिक". The official page itself spells it "અત્યોદય", and a second recording gave the same word. The story uses the Hindi *time* chip, so this answer only appears if someone taps the Hindi fee chip; if it does, say that the model mistranslated the category name and that the figures (₹5 / free / ₹10 / ₹20) match the page.
 
 ### If something fails
 
@@ -74,7 +79,23 @@ Note: since Phase 7 (2026-12-11) the answers come from 14 official public pages.
    - Eligibility helper, answer feedback, PDF pre-fill of a specimen form, an application tracker, an installable app that works offline, streaming answers, Sarvam voice in Indian languages, Supabase login and database, and an Impact page with measured results.
    - More official sources (other districts, state portals) and a native-speaker review of all Hindi and Gujarati text.
    - Setup steps: `docs/ROUND2_SETUP.md`.
-6. **How accurate is it?**
-   - There are no accuracy numbers yet, and we do not quote any.
-   - Phase 8 measures it: about 100 questions in English, Hindi and Gujarati (about 15% deliberately unanswerable, to test refusals), and document reading on 50 synthetic SPECIMEN cards. Results will be saved with the run date and shown on the Impact page.
-   - What we checked so far: the demo questions retrieve the right documents, and the off-topic question is refused (2026-12-10, `docs/demo/recording-2026-12-10.json`).
+6. **How accurate is it?** (measured 2026-12-11; files in `backend/eval/results/`)
+   - Search, 103 questions (37 English, 33 Hindi, 33 Gujarati; 15 deliberately unanswerable): the right official page is in the top 5 for 89.8% of the answerable questions (English 96.9%, Hindi 92.9%, Gujarati 78.6%) and first for 81.8%. Search by meaning alone: 84.1% in the top 5, so the keyword blend helps.
+   - Full answers, a sample of 18 questions (free API limits allow about 20 calls per test): the key fact was in the answer for 13 of 15 answerable questions, and all 3 unanswerable questions got "not in the official pages". Median answer time about 1.1 s.
+   - Document reading, 50 synthetic SPECIMEN cards with Tesseract: all four fields right on 88% of cards; blurred photos are the weak case (58.3%). Gemini vision was not available during that run, so there is no Gemini figure.
+   - Weak spots we say openly: Gujarati questions, unanswerable questions that still reach the AI (it must decline them), and the cards are computer images, not phone photos. The Hindi and Gujarati test questions still need a native speaker's review.
+
+## Round 2 (5 minutes, `-Preset round2`)
+
+Start with `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Preset round2 -GroqFirst -Restart` (the first start after switching presets rebuilds the frontend, about a minute). The demo banner and specimen data rules are the same as in round 1. Not rehearsed with a script; walk through it once before presenting.
+
+| Time | Click | Say |
+|---|---|---|
+| 0:00–0:40 | Home → **More help** → **What can I apply for?** Answer the 5 questions (for example: 18-59, Gujarat, has Aadhaar, no PAN). | "Round 2 starts before the application: a short eligibility helper. Every result cites the official page its rule comes from, and it never decides for the office." |
+| 0:40–1:30 | Ask a question on the **Ask** page; the answer appears word by word. Tap **Useful** under it. | "Answers now stream as they are written, and citizens can rate them. A rating stores only thumbs up or down, the language and the cited pages, never the question." |
+| 1:30–2:30 | Ration card service → sample document → Confirm → fee (sandbox) → acknowledgement page → **Practice form (PDF)**. | "The confirmed details are filled into a one-page practice form marked SPECIMEN. Gujarati and Hindi values are left blank for handwriting rather than printed wrongly." |
+| 2:30–3:15 | Header → **Track application** (My applications). Mark "Documents ready". | "After applying, the citizen ticks their own steps. EnigmaDoc cannot see the office's status and says so; everything stays on the phone." |
+| 3:15–4:30 | Footer → **How well it works** (Impact page). | "This page shows measured results only, each with its date and size: search accuracy per language, the live-answer sample, document reading per photo condition, and how data is protected. Where we are weak, for example Gujarati search and blurred photos, it shows that too." |
+| 4:30–5:00 | Footer → **Install app** (if offered by the browser). | "It installs like an app and opens offline. Sarvam voice and Supabase login are built and tested with mocked calls; they switch on with the full profile in `docs/ROUND2_SETUP.md`." |
+
+Do not claim live Sarvam voice or Supabase login on stage unless the full profile is configured and checked that day.

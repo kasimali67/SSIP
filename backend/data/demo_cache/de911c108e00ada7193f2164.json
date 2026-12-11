@@ -1,0 +1,25 @@
+{
+  "question": "नया राशन कार्ड बनने में कितना समय लगता है?",
+  "language": "hi",
+  "recorded_at": "2026-12-11T05:29:35+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "नया राशन कार्ड बनने में कुल 15 दिन लगते हैं।",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "hi",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

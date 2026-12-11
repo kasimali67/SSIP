@@ -1,8 +1,8 @@
 {
   "label": "online",
-  "run_at": "2026-12-10T18:59:12",
+  "run_at": "2026-12-11T11:03:23",
   "base_url": "http://127.0.0.1:3000",
-  "machine_seconds_total": 36.9,
+  "machine_seconds_total": 29.0,
   "steps": [
     {
       "step": "language picker -> home",
@@ -10,60 +10,58 @@
     },
     {
       "step": "sample document read",
-      "seconds": 9.18,
+      "seconds": 5.63,
       "read_name": "Specimen Kumar Patel",
       "provider": "tesseract",
       "is_demo": false
     },
     {
       "step": "confirm + sandbox check",
-      "seconds": 1.52
+      "seconds": 1.55
     },
     {
       "step": "document checklist",
-      "seconds": 0.97
+      "seconds": 0.98
     },
     {
       "step": "ask (gu)",
-      "seconds": 6.95,
+      "seconds": 5.58,
       "provider": "groq",
-      "fallback_used": true,
+      "fallback_used": false,
       "found": true,
       "sources": [
-        "checklists/ration-card.md",
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (hi)",
-      "seconds": 4.7,
+      "seconds": 2.8,
       "provider": "groq",
-      "fallback_used": true,
+      "fallback_used": false,
       "found": true,
       "sources": [
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (en)",
-      "seconds": 5.26,
+      "seconds": 3.13,
       "provider": "groq",
-      "fallback_used": true,
+      "fallback_used": false,
       "found": true,
       "sources": [
-        "checklists/ration-card.md",
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (refused)",
-      "seconds": 1.07,
-      "provider": "none",
+      "seconds": 1.77,
+      "provider": "groq",
       "found": false
     },
     {
       "step": "reset demo",
-      "seconds": 0.59
+      "seconds": 0.65
     }
   ]
 }

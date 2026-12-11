@@ -1,0 +1,25 @@
+{
+  "question": "What documents do I need for a ration card?",
+  "language": "en",
+  "recorded_at": "2026-12-11T05:29:28+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "1. Certificate from employer with salary details if you are working.  \n2. Proof of Income Tax PAN if you file income tax.  \n3. Proof of Sales Tax number if you file sales tax.  \n4. Details of entry for land‑less agricultural laborer.  \n5. Certificate of cancelled ration card or name correction.  \n6. Proof of residence.  \n7. Proof from gas agency if you have a gas connection.  \n8. Details of previous residence in another state if you lived there earlier.  \n9. Affidavit (sogandnamu) as per sample 82 if you have never had a ration card before.",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "en",
+    "translation_status": "skipped",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

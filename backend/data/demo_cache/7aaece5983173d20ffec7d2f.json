@@ -1,0 +1,25 @@
+{
+  "question": "How long does it take to get a new ration card?",
+  "language": "en",
+  "recorded_at": "2026-12-11T05:29:30+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "It takes up to 15 days.",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "en",
+    "translation_status": "skipped",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "question": "What is the fee for a new ration card?",
+  "language": "en",
+  "recorded_at": "2026-12-11T05:29:31+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "The fee for a new ration card depends on the category:  \n\n- BPL – Rs 5  \n- Atyodaya – free (no charge)  \n- APL 1 – Rs 10  \n- APL 2 – Rs 20",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "en",
+    "translation_status": "skipped",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

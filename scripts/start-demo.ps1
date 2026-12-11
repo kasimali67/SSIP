@@ -17,6 +17,10 @@
   Ask Groq first and Gemini second (LLM_PRIMARY=groq, LLM_FALLBACK=gemini), for days when
   Gemini is slow. Document reading still uses Gemini vision.
 
+.PARAMETER Record
+  Save every live answer as a demo output (DEMO_CACHE_RECORD=true), for
+  backend/scripts/record_demo_cache.py --record. Restart without -Record afterwards.
+
 .PARAMETER Restart
   Stop whatever is listening on ports 8000 and 3000 first.
 
@@ -40,6 +44,7 @@
 param(
     [switch]$Offline,
     [switch]$GroqFirst,
+    [switch]$Record,
     [switch]$Restart,
     [switch]$Rebuild,
     [switch]$NoBrowser,
@@ -92,7 +97,7 @@ foreach ($port in 8000, 3000) {
 # Demo settings for the two child processes only.
 $env:APP_PROFILE = "demo"
 $env:FEATURE_PRESET = $Preset
-$env:DEMO_CACHE_RECORD = "false"
+$env:DEMO_CACHE_RECORD = if ($Record) { "true" } else { "false" }
 $env:DEMO_OFFLINE = if ($Offline) { "true" } else { "false" }
 if ($GroqFirst) {
     $env:LLM_PRIMARY = "groq"
@@ -136,6 +141,7 @@ Write-Host ("  Document reading : {0}" -f ($health.providers.ocr_chain -join " -
 Write-Host ("  Saved answers    : {0}" -f $health.demo_cache_entries)
 Write-Host ("  Knowledge chunks : {0}" -f $health.index_size)
 if ($health.demo_offline) { Write-Host "  OFFLINE rehearsal: no AI provider is called" -ForegroundColor Yellow }
+if ($Record) { Write-Host "  RECORDING: live answers are saved to backend/data/demo_cache" -ForegroundColor Yellow }
 Write-Host "  Open $FrontendUrl   (stop: scripts\stop-demo.ps1)"
 
 if (-not $NoBrowser) { Start-Process $FrontendUrl }

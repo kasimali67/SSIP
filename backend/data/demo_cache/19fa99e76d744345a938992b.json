@@ -1,0 +1,17 @@
+{
+  "question": "Who won the cricket world cup in 2011?",
+  "language": "en",
+  "recorded_at": "2026-12-11T05:29:42+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "I could not find this in the official rules I have. Please check with the office.",
+    "sources": [],
+    "language": "en",
+    "translation_status": "skipped",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": false,
+    "source_details": [],
+    "translator": "llm_direct"
+  }
+}

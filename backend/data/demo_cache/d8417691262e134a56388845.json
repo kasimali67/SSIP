@@ -1,0 +1,25 @@
+{
+  "question": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
+  "language": "hi",
+  "recorded_at": "2026-12-11T05:29:33+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "राशन कार्ड के लिए आवश्यक दस्तावेज़:\n\n1. यदि आप नौकरी करते हैं तो संबंधित संस्थान का वेतन विवरण सहित प्रमाणपत्र।  \n2. यदि आयकर भरते हैं तो आयकर PAN का प्रमाण।  \n3. यदि बिक्री कर (सेल्स टैक्स) भरते हैं तो बिक्री कर नंबर का प्रमाण।  \n4. यदि आप ज़मीनी‑रहित कृषि मजदूर हैं तो उसकी प्रविष्टि का विवरण।  \n5. रद्द किए गए राशन कार्ड या नाम सुधार के प्रमाणपत्र।  \n6. निवास का प्रमाण।  \n7. यदि गैस कनेक्शन है तो संबंधित गैस एजेंसी का प्रमाण।  \n8. यदि पहले किसी अन्य राज्य में रहे हैं तो उस राज्य में पूर्व निवास का विवरण।  \n9. यदि पहले कोई राशन कार्ड नहीं था तो सोगंदनाम (अफ़िडेविट) नमूना ८२ के अनुसार।",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "hi",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

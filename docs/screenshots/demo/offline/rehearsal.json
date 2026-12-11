@@ -1,16 +1,16 @@
 {
   "label": "offline",
-  "run_at": "2026-12-10T19:39:32",
+  "run_at": "2026-12-11T11:04:12",
   "base_url": "http://127.0.0.1:3000",
-  "machine_seconds_total": 18.7,
+  "machine_seconds_total": 20.0,
   "steps": [
     {
       "step": "language picker -> home",
-      "seconds": 2.61
+      "seconds": 2.72
     },
     {
       "step": "sample document read",
-      "seconds": 2.51,
+      "seconds": 2.59,
       "read_name": "Specimen Kumar Patel",
       "provider": "tesseract",
       "is_demo": false
@@ -21,49 +21,47 @@
     },
     {
       "step": "document checklist",
-      "seconds": 0.97
+      "seconds": 0.98
     },
     {
       "step": "ask (gu)",
-      "seconds": 2.97,
+      "seconds": 3.65,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
       "sources": [
-        "checklists/ration-card.md",
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (hi)",
-      "seconds": 1.57,
+      "seconds": 1.65,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
       "sources": [
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (en)",
-      "seconds": 1.61,
+      "seconds": 1.64,
       "provider": "saved_demo",
       "fallback_used": true,
       "found": true,
       "sources": [
-        "checklists/ration-card.md",
-        "checklists/ration-card-renewal.md"
+        "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
       ]
     },
     {
       "step": "ask (refused)",
-      "seconds": 1.1,
-      "provider": "none",
+      "seconds": 1.09,
+      "provider": "saved_demo",
       "found": false
     },
     {
       "step": "reset demo",
-      "seconds": 0.61
+      "seconds": 0.68
     }
   ]
 }

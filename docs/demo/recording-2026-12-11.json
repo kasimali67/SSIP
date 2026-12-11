@@ -1,0 +1,133 @@
+[
+  {
+    "lang": "en",
+    "key": "ask.suggest.1",
+    "question": "What documents do I need for a ration card?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 5.9
+  },
+  {
+    "lang": "en",
+    "key": "ask.suggest.2",
+    "question": "How long does it take to get a new ration card?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.36
+  },
+  {
+    "lang": "en",
+    "key": "ask.suggest.3",
+    "question": "What is the fee for a new ration card?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.59
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.1",
+    "question": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 2.22
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.2",
+    "question": "नया राशन कार्ड बनने में कितना समय लगता है?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.11
+  },
+  {
+    "lang": "hi",
+    "key": "ask.suggest.3",
+    "question": "नए राशन कार्ड की फ़ीस कितनी है?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.64
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.1",
+    "question": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.9
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.2",
+    "question": "નવું રેશન કાર્ડ મળવામાં કેટલો સમય લાગે?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.19
+  },
+  {
+    "lang": "gu",
+    "key": "ask.suggest.3",
+    "question": "નવા રેશન કાર્ડની ફી કેટલી છે?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 1.44
+  },
+  {
+    "lang": "en",
+    "key": "refuse",
+    "question": "Who won the cricket world cup in 2011?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": false,
+    "sources": [],
+    "seconds": 1.63
+  },
+  {
+    "demo_cache_entries_after": 10
+  }
+]

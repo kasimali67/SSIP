@@ -136,7 +136,7 @@ def main() -> int:
         t0 = time.perf_counter()
         page.get_by_role("link", name=words["gu"]["checklist.open"]).first.click()
         page.wait_for_url("**/checklist/ration-card")
-        page.locator("label[for='item-address']").click()
+        page.locator("label[for='item-residence']").click()  # "Proof of residence" (official list)
         page.wait_for_timeout(400)
         shoot(page, out / "07-checklist-gu.png")
         step("document checklist", t0)

@@ -1,0 +1,25 @@
+{
+  "question": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
+  "language": "gu",
+  "recorded_at": "2026-12-11T05:29:38+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "1. નોકરી કરતા હોય તો સંબંધિત સંસ્થાના પગારની વિગત સહિતનું પ્રમાણપત્ર.  \n2. ઈન્કમટેક્ષ ભરતા હોય તો ઈન્કમટેક્ષ PAN નો પુરાવો.  \n3. સેલ્સટેક્ષ ભરતા હોય તો સેલ્સટેક્ષનો નંબરનો પુરાવો.  \n4. જમીન વિહોણા ખેત મજુર હોય તો તે અંગેના દાખલાની વિગત.  \n5. રદ કરાવેલ રેશનકાર્ડ અથવા નામ કમી કર્યાના પ્રમાણપત્રો.  \n6. રહેઠાણનો પુરાવો.  \n7. ગેસ જોડાણ ધરાવતા હોય તો સંબંધિત ગેસ એજન્સીની પહોચ.  \n8. બહારના રાજ્યમાં અગાઉ રહેતા હોય તો તે રાજ્યમાં અગાઉ રહેવાસ કરેલ હોય તેની વિગત.  \n9. અગાઉ કોઈ રેશનકાર્ડ ન હોય તો સોગંદનામું, નમુના ૮૨ મુજબનું.",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "gu",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}

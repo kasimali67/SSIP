@@ -1,0 +1,18 @@
+[
+  {
+    "lang": "hi",
+    "key": "ask.suggest.3",
+    "question": "नए राशन कार्ड की फ़ीस कितनी है?",
+    "status": 200,
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "seconds": 4.86
+  },
+  {
+    "demo_cache_entries_after": 10
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "question": "નવું રેશન કાર્ડ મળવામાં કેટલો સમય લાગે?",
+  "language": "gu",
+  "recorded_at": "2026-12-11T05:29:39+00:00",
+  "recorded_provider": "groq",
+  "answer": {
+    "answer": "નવું રેશન કાર્ડ મેળવવામાં કુલ ૧૫ દિવસ લાગે.",
+    "sources": [
+      "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+    ],
+    "language": "gu",
+    "translation_status": "success",
+    "provider": "groq",
+    "fallback_used": false,
+    "found": true,
+    "source_details": [
+      {
+        "id": "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+        "title": "નવું રેશન કાર્ડ મેળવવા બાબત",
+        "url": "https://ahmedabad.gujarat.gov.in/new-ration-card"
+      }
+    ],
+    "translator": "llm_direct"
+  }
+}
