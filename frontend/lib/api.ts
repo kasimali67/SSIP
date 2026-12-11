@@ -319,6 +319,87 @@ export async function getFeedbackSummary(signal?: AbortSignal): Promise<Feedback
   return request<FeedbackSummary>("/api/feedback/summary", { method: "GET", signal });
 }
 
+export interface RetrievalScore {
+  language: string;
+  n: number;
+  hit_at_1: number | null;
+  hit_at_5: number | null;
+  mrr: number | null;
+  correct_refusal: number | null;
+  latency_ms_median: number | null;
+}
+
+export interface AnswerScore {
+  language: string;
+  n_sent: number;
+  answered: number | null;
+  key_fact_match: number | null;
+  correct_refusal: number | null;
+  latency_ms_median: number | null;
+  latency_ms_p90: number | null;
+}
+
+export interface RagEvaluation {
+  date: string;
+  run_at: string;
+  commit: string;
+  n_questions: number;
+  n_answerable: number;
+  n_unanswerable: number;
+  n_per_language: Record<string, number>;
+  index_chunks: number | null;
+  dense: RetrievalScore[];
+  blended: RetrievalScore[];
+  answers: AnswerScore[];
+  answer_providers: Record<string, number>;
+}
+
+export interface OcrScore {
+  slice: string;
+  cards: number;
+  name: number | null;
+  dob: number | null;
+  gender: number | null;
+  id_last4: number | null;
+  all_fields: number | null;
+  wrong_not_flagged: number;
+  wrong_values: number;
+}
+
+export interface OcrEvaluation {
+  date: string;
+  run_at: string;
+  commit: string;
+  n_cards: number;
+  provider: string;
+  scores: OcrScore[];
+  tesseract_installed_langs: string[];
+}
+
+export interface SystemSummary {
+  profile: string;
+  preset: string;
+  llm: string;
+  llm_chain: string[];
+  retrieval: string;
+  ocr: string[];
+  translation: string;
+  speech: string;
+  embeddings_model: string;
+  index_size: number | null;
+}
+
+export interface ImpactResponse {
+  rag: RagEvaluation | null;
+  ocr: OcrEvaluation | null;
+  system: SystemSummary;
+}
+
+/** Latest dated evaluation results and system status (feature `impact`). */
+export async function getImpact(signal?: AbortSignal): Promise<ImpactResponse> {
+  return request<ImpactResponse>("/api/impact", { method: "GET", signal });
+}
+
 export interface DemoPortalPayload {
   fullName: string;
   dob: string;

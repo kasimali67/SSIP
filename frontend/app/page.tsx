@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ClipboardList,
   FileText,
+  Gauge,
   ListChecks,
   Lock,
   MessageCircle,
@@ -157,14 +158,17 @@ export default function HomePage() {
       </Section>
 
       {/* ── More help (round 2 features) ─────────────────── */}
-      {features.eligibility || features.tracker ? (
+      {features.eligibility || features.tracker || features.impact ? (
         <Section id="more" title={t("home.more.title")}>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {features.eligibility ? (
               <MoreLink href="/eligibility" icon={ListChecks} title={t("elig.title")} body={t("home.more.elig.body")} />
             ) : null}
             {features.tracker ? (
               <MoreLink href="/track" icon={ClipboardList} title={t("track.title")} body={t("home.more.track.body")} />
+            ) : null}
+            {features.impact ? (
+              <MoreLink href="/impact" icon={Gauge} title={t("impact.title")} body={t("home.more.impact.body")} />
             ) : null}
           </ul>
         </Section>

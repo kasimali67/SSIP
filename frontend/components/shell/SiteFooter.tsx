@@ -1,6 +1,7 @@
 "use client";
 
-import { Github, RotateCcw } from "lucide-react";
+import { Gauge, Github, RotateCcw } from "lucide-react";
+import Link from "next/link";
 
 import { InstallAppButton } from "@/components/shell/PwaSetup";
 import { useFeatures } from "@/lib/features";
@@ -29,6 +30,12 @@ export function SiteFooter() {
               <RotateCcw aria-hidden className="size-5" />
               {t("footer.resetDemo")}
             </button>
+          ) : null}
+          {features.impact ? (
+            <Link href="/impact" className={LINK_CLASS}>
+              <Gauge aria-hidden className="size-5" />
+              {t("footer.impact")}
+            </Link>
           ) : null}
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={LINK_CLASS}>
             <Github aria-hidden className="size-5" />

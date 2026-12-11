@@ -56,6 +56,7 @@ ROUTES: list[tuple[str, str, list[int]]] = [
     ("verify", "/verify", KEY_WIDTHS),
     ("login", "/login", KEY_WIDTHS),
     ("checklist", "/checklist/ration-card", KEY_WIDTHS),
+    ("impact", "/impact", KEY_WIDTHS),  # round 2 page; "coming soon" in round 1
 ]
 
 AUDIT_JS = r"""

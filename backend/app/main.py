@@ -13,6 +13,7 @@ from app.db import init_demo_database
 from app.routes.app_config import router as app_config_router
 from app.routes.feedback import router as feedback_router
 from app.routes.image_quality import router as image_quality_router
+from app.routes.impact import router as impact_router
 from app.routes.ocr import router as ocr_router
 from app.routes.rag import router as rag_router
 from app.routes.speech import router as speech_router
@@ -74,6 +75,7 @@ install_error_handlers(app)
 app.include_router(app_config_router)
 app.include_router(feedback_router)
 app.include_router(image_quality_router)
+app.include_router(impact_router)
 app.include_router(ocr_router)
 app.include_router(rag_router)
 app.include_router(speech_router)
