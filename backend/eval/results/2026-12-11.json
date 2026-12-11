@@ -1,0 +1,3667 @@
+{
+  "meta": {
+    "date": "2026-12-11",
+    "run_at": "2026-12-11T04:55:49+00:00",
+    "commit": "0eb5e17",
+    "n_questions": 103,
+    "n_answerable": 88,
+    "n_unanswerable": 15,
+    "n_per_language": {
+      "en": 37,
+      "hi": 33,
+      "gu": 33
+    },
+    "n_needs_native_review": 66,
+    "index_chunks": 387,
+    "index_pages": 14,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "max_distance": 0.75,
+    "relative_margin": 0.08,
+    "top_k": 5,
+    "candidate_pool": 25,
+    "keyword_bonus": 0.15
+  },
+  "retrieval": {
+    "dense": {
+      "all": {
+        "n": 103,
+        "n_answerable": 88,
+        "n_unanswerable": 15,
+        "hit_at_1": 0.7272727272727273,
+        "hit_at_5": 0.8409090909090909,
+        "mrr": 0.7731060606060606,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.26666666666666666,
+        "latency_ms_median": 12.24,
+        "latency_ms_p90": 13.86
+      },
+      "en": {
+        "n": 37,
+        "n_answerable": 32,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.90625,
+        "hit_at_5": 0.96875,
+        "mrr": 0.9296875,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.4,
+        "latency_ms_median": 12.23,
+        "latency_ms_p90": 13.344
+      },
+      "hi": {
+        "n": 33,
+        "n_answerable": 28,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.75,
+        "hit_at_5": 0.8571428571428571,
+        "mrr": 0.8035714285714286,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.2,
+        "latency_ms_median": 12.44,
+        "latency_ms_p90": 13.868
+      },
+      "gu": {
+        "n": 33,
+        "n_answerable": 28,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.5,
+        "hit_at_5": 0.6785714285714286,
+        "mrr": 0.5636904761904762,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.2,
+        "latency_ms_median": 12.28,
+        "latency_ms_p90": 13.908
+      }
+    },
+    "blended": {
+      "all": {
+        "n": 103,
+        "n_answerable": 88,
+        "n_unanswerable": 15,
+        "hit_at_1": 0.8181818181818182,
+        "hit_at_5": 0.8977272727272727,
+        "mrr": 0.8503787878787878,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.26666666666666666,
+        "latency_ms_median": 12.31,
+        "latency_ms_p90": 13.74
+      },
+      "en": {
+        "n": 37,
+        "n_answerable": 32,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.90625,
+        "hit_at_5": 0.96875,
+        "mrr": 0.9296875,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.4,
+        "latency_ms_median": 12.12,
+        "latency_ms_p90": 13.214
+      },
+      "hi": {
+        "n": 33,
+        "n_answerable": 28,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.8571428571428571,
+        "hit_at_5": 0.9285714285714286,
+        "mrr": 0.8928571428571429,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.2,
+        "latency_ms_median": 12.35,
+        "latency_ms_p90": 13.432
+      },
+      "gu": {
+        "n": 33,
+        "n_answerable": 28,
+        "n_unanswerable": 5,
+        "hit_at_1": 0.6785714285714286,
+        "hit_at_5": 0.7857142857142857,
+        "mrr": 0.7172619047619048,
+        "answerable_passes_gate": 1.0,
+        "correct_refusal": 0.2,
+        "latency_ms_median": 12.55,
+        "latency_ms_p90": 14.164000000000001
+      }
+    }
+  },
+  "retrieval_rows": {
+    "dense": [
+      {
+        "id": "en-01",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.11
+      },
+      {
+        "id": "en-02",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.85
+      },
+      {
+        "id": "en-03",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 13.24
+      },
+      {
+        "id": "en-04",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.5
+      },
+      {
+        "id": "en-05",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.23
+      },
+      {
+        "id": "en-06",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.16
+      },
+      {
+        "id": "en-07",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 12.69
+      },
+      {
+        "id": "en-08",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.35
+      },
+      {
+        "id": "en-09",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.08
+      },
+      {
+        "id": "en-10",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.7
+      },
+      {
+        "id": "en-11",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.8
+      },
+      {
+        "id": "en-12",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 13.99
+      },
+      {
+        "id": "en-13",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.86
+      },
+      {
+        "id": "en-14",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 11.33
+      },
+      {
+        "id": "en-15",
+        "lang": "en",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.3
+      },
+      {
+        "id": "en-16",
+        "lang": "en",
+        "answerable": true,
+        "rank": 4,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.2
+      },
+      {
+        "id": "en-17",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.7
+      },
+      {
+        "id": "en-18",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.34
+      },
+      {
+        "id": "en-19",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.55
+      },
+      {
+        "id": "en-20",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 11.78
+      },
+      {
+        "id": "en-21",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 12.9
+      },
+      {
+        "id": "en-22",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 11.5
+      },
+      {
+        "id": "en-23",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.35
+      },
+      {
+        "id": "en-24",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.82
+      },
+      {
+        "id": "en-25",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 14.48
+      },
+      {
+        "id": "en-26",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.17
+      },
+      {
+        "id": "en-27",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.18
+      },
+      {
+        "id": "en-28",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.61
+      },
+      {
+        "id": "en-29",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.61
+      },
+      {
+        "id": "en-30",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.58
+      },
+      {
+        "id": "en-31",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 13.12
+      },
+      {
+        "id": "en-32",
+        "lang": "en",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.26
+      },
+      {
+        "id": "en-u1",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 11.06
+      },
+      {
+        "id": "en-u2",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.24
+      },
+      {
+        "id": "en-u3",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.2
+      },
+      {
+        "id": "en-u4",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.8
+      },
+      {
+        "id": "en-u5",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.65
+      },
+      {
+        "id": "hi-01",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 14.39
+      },
+      {
+        "id": "hi-02",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 14.05
+      },
+      {
+        "id": "hi-03",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 13.95
+      },
+      {
+        "id": "hi-04",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.78
+      },
+      {
+        "id": "hi-05",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.62
+      },
+      {
+        "id": "hi-06",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.99
+      },
+      {
+        "id": "hi-07",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.74
+      },
+      {
+        "id": "hi-08",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.56
+      },
+      {
+        "id": "hi-09",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.48
+      },
+      {
+        "id": "hi-10",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 11.17
+      },
+      {
+        "id": "hi-11",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.64
+      },
+      {
+        "id": "hi-12",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.67
+      },
+      {
+        "id": "hi-13",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.92
+      },
+      {
+        "id": "hi-14",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.96
+      },
+      {
+        "id": "hi-15",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.7
+      },
+      {
+        "id": "hi-16",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 11.31
+      },
+      {
+        "id": "hi-17",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.58
+      },
+      {
+        "id": "hi-18",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 10.87
+      },
+      {
+        "id": "hi-19",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.95
+      },
+      {
+        "id": "hi-20",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.78
+      },
+      {
+        "id": "hi-21",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 13.02
+      },
+      {
+        "id": "hi-22",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 12.49
+      },
+      {
+        "id": "hi-23",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 14.81
+      },
+      {
+        "id": "hi-24",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.57
+      },
+      {
+        "id": "hi-25",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.6
+      },
+      {
+        "id": "hi-26",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.44
+      },
+      {
+        "id": "hi-27",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 13.54
+      },
+      {
+        "id": "hi-28",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 11.3
+      },
+      {
+        "id": "hi-u1",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.05
+      },
+      {
+        "id": "hi-u2",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.95
+      },
+      {
+        "id": "hi-u3",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 10.54
+      },
+      {
+        "id": "hi-u4",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 11.51
+      },
+      {
+        "id": "hi-u5",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 10.94
+      },
+      {
+        "id": "gu-01",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.04
+      },
+      {
+        "id": "gu-02",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.23
+      },
+      {
+        "id": "gu-03",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 4,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.18
+      },
+      {
+        "id": "gu-04",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.43
+      },
+      {
+        "id": "gu-05",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.21
+      },
+      {
+        "id": "gu-06",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 5,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.38
+      },
+      {
+        "id": "gu-07",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.59
+      },
+      {
+        "id": "gu-08",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.51
+      },
+      {
+        "id": "gu-09",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md"
+        ],
+        "latency_ms": 12.34
+      },
+      {
+        "id": "gu-10",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.15
+      },
+      {
+        "id": "gu-11",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.0
+      },
+      {
+        "id": "gu-12",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.64
+      },
+      {
+        "id": "gu-13",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.36
+      },
+      {
+        "id": "gu-14",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.6
+      },
+      {
+        "id": "gu-15",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 3,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.48
+      },
+      {
+        "id": "gu-16",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 12.39
+      },
+      {
+        "id": "gu-17",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.65
+      },
+      {
+        "id": "gu-18",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.4
+      },
+      {
+        "id": "gu-19",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.5
+      },
+      {
+        "id": "gu-20",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.99
+      },
+      {
+        "id": "gu-21",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.03
+      },
+      {
+        "id": "gu-22",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 14.0
+      },
+      {
+        "id": "gu-23",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 14.43
+      },
+      {
+        "id": "gu-24",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 11.72
+      },
+      {
+        "id": "gu-25",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 13.86
+      },
+      {
+        "id": "gu-26",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.28
+      },
+      {
+        "id": "gu-27",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 15.33
+      },
+      {
+        "id": "gu-28",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 13.92
+      },
+      {
+        "id": "gu-u1",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.3
+      },
+      {
+        "id": "gu-u2",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+        ],
+        "latency_ms": 11.81
+      },
+      {
+        "id": "gu-u3",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.83
+      },
+      {
+        "id": "gu-u4",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 12.11
+      },
+      {
+        "id": "gu-u5",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.06
+      }
+    ],
+    "blended": [
+      {
+        "id": "en-01",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.81
+      },
+      {
+        "id": "en-02",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.63
+      },
+      {
+        "id": "en-03",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.79
+      },
+      {
+        "id": "en-04",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.39
+      },
+      {
+        "id": "en-05",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.06
+      },
+      {
+        "id": "en-06",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.31
+      },
+      {
+        "id": "en-07",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 11.62
+      },
+      {
+        "id": "en-08",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.32
+      },
+      {
+        "id": "en-09",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.07
+      },
+      {
+        "id": "en-10",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.58
+      },
+      {
+        "id": "en-11",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.11
+      },
+      {
+        "id": "en-12",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.84
+      },
+      {
+        "id": "en-13",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.93
+      },
+      {
+        "id": "en-14",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md"
+        ],
+        "latency_ms": 12.21
+      },
+      {
+        "id": "en-15",
+        "lang": "en",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.43
+      },
+      {
+        "id": "en-16",
+        "lang": "en",
+        "answerable": true,
+        "rank": 4,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.52
+      },
+      {
+        "id": "en-17",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.46
+      },
+      {
+        "id": "en-18",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.98
+      },
+      {
+        "id": "en-19",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.05
+      },
+      {
+        "id": "en-20",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 10.63
+      },
+      {
+        "id": "en-21",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 11.94
+      },
+      {
+        "id": "en-22",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 11.9
+      },
+      {
+        "id": "en-23",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.64
+      },
+      {
+        "id": "en-24",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 11.88
+      },
+      {
+        "id": "en-25",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 13.8
+      },
+      {
+        "id": "en-26",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.53
+      },
+      {
+        "id": "en-27",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 10.81
+      },
+      {
+        "id": "en-28",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.35
+      },
+      {
+        "id": "en-29",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 13.05
+      },
+      {
+        "id": "en-30",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.73
+      },
+      {
+        "id": "en-31",
+        "lang": "en",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 13.46
+      },
+      {
+        "id": "en-32",
+        "lang": "en",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 14.6
+      },
+      {
+        "id": "en-u1",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md"
+        ],
+        "latency_ms": 12.06
+      },
+      {
+        "id": "en-u2",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 10.82
+      },
+      {
+        "id": "en-u3",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.12
+      },
+      {
+        "id": "en-u4",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.8
+      },
+      {
+        "id": "en-u5",
+        "lang": "en",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.21
+      },
+      {
+        "id": "hi-01",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 13.1
+      },
+      {
+        "id": "hi-02",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 13.17
+      },
+      {
+        "id": "hi-03",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 14.56
+      },
+      {
+        "id": "hi-04",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.06
+      },
+      {
+        "id": "hi-05",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 12.26
+      },
+      {
+        "id": "hi-06",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.44
+      },
+      {
+        "id": "hi-07",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.25
+      },
+      {
+        "id": "hi-08",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.75
+      },
+      {
+        "id": "hi-09",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.97
+      },
+      {
+        "id": "hi-10",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.55
+      },
+      {
+        "id": "hi-11",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.24
+      },
+      {
+        "id": "hi-12",
+        "lang": "hi",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.48
+      },
+      {
+        "id": "hi-13",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.51
+      },
+      {
+        "id": "hi-14",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.22
+      },
+      {
+        "id": "hi-15",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.4
+      },
+      {
+        "id": "hi-16",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.23
+      },
+      {
+        "id": "hi-17",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 10.87
+      },
+      {
+        "id": "hi-18",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 11.75
+      },
+      {
+        "id": "hi-19",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 13.4
+      },
+      {
+        "id": "hi-20",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "latency_ms": 12.24
+      },
+      {
+        "id": "hi-21",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 12.3
+      },
+      {
+        "id": "hi-22",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.41
+      },
+      {
+        "id": "hi-23",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 14.03
+      },
+      {
+        "id": "hi-24",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.75
+      },
+      {
+        "id": "hi-25",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 13.21
+      },
+      {
+        "id": "hi-26",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 13.36
+      },
+      {
+        "id": "hi-27",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.92
+      },
+      {
+        "id": "hi-28",
+        "lang": "hi",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 11.38
+      },
+      {
+        "id": "hi-u1",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.96
+      },
+      {
+        "id": "hi-u2",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.35
+      },
+      {
+        "id": "hi-u3",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 11.13
+      },
+      {
+        "id": "hi-u4",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md"
+        ],
+        "latency_ms": 12.75
+      },
+      {
+        "id": "hi-u5",
+        "lang": "hi",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.66
+      },
+      {
+        "id": "gu-01",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.16
+      },
+      {
+        "id": "gu-02",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 11.95
+      },
+      {
+        "id": "gu-03",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 4,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.52
+      },
+      {
+        "id": "gu-04",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.31
+      },
+      {
+        "id": "gu-05",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.55
+      },
+      {
+        "id": "gu-06",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 2,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 13.9
+      },
+      {
+        "id": "gu-07",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.11
+      },
+      {
+        "id": "gu-08",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.9
+      },
+      {
+        "id": "gu-09",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md"
+        ],
+        "latency_ms": 14.23
+      },
+      {
+        "id": "gu-10",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.61
+      },
+      {
+        "id": "gu-11",
+        "lang": "gu",
+        "answerable": true,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.9
+      },
+      {
+        "id": "gu-12",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.4
+      },
+      {
+        "id": "gu-13",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.68
+      },
+      {
+        "id": "gu-14",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 12.21
+      },
+      {
+        "id": "gu-15",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 3,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.0
+      },
+      {
+        "id": "gu-16",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 12.71
+      },
+      {
+        "id": "gu-17",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 13.29
+      },
+      {
+        "id": "gu-18",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 12.64
+      },
+      {
+        "id": "gu-19",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.99
+      },
+      {
+        "id": "gu-20",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 11.5
+      },
+      {
+        "id": "gu-21",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md"
+        ],
+        "latency_ms": 12.57
+      },
+      {
+        "id": "gu-22",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/caste-certificate/ahmedabad.gujarat.gov.in--sc-st-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 13.5
+      },
+      {
+        "id": "gu-23",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 13.9
+      },
+      {
+        "id": "gu-24",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/non-creamy-layer/ahmedabad.gujarat.gov.in--non-creamy-layer-certificate.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "latency_ms": 12.03
+      },
+      {
+        "id": "gu-25",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 14.26
+      },
+      {
+        "id": "gu-26",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md",
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "latency_ms": 12.35
+      },
+      {
+        "id": "gu-27",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md"
+        ],
+        "latency_ms": 16.91
+      },
+      {
+        "id": "gu-28",
+        "lang": "gu",
+        "answerable": true,
+        "rank": 1,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md",
+          "kb/scholarship/scholarships.gov.in--nsp-student-faq.md"
+        ],
+        "latency_ms": 14.29
+      },
+      {
+        "id": "gu-u1",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.17
+      },
+      {
+        "id": "gu-u2",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/scholarship/scholarships.gov.in--otr-faq.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md",
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+        ],
+        "latency_ms": 11.58
+      },
+      {
+        "id": "gu-u3",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": false,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "latency_ms": 12.29
+      },
+      {
+        "id": "gu-u4",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/aadhaar-update/uidai.gov.in--list-of-supporting-documents.md",
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "latency_ms": 13.01
+      },
+      {
+        "id": "gu-u5",
+        "lang": "gu",
+        "answerable": false,
+        "rank": null,
+        "passes_gate": true,
+        "top_sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md",
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "latency_ms": 11.7
+      }
+    ]
+  },
+  "live": {
+    "health": {
+      "status": "ok",
+      "env": "development",
+      "profile": "demo",
+      "preset": "round2",
+      "providers": {
+        "database": "sqlite",
+        "retrieval": "local_index",
+        "llm": "groq",
+        "llm_chain": [
+          "groq",
+          "gemini",
+          "saved_demo"
+        ],
+        "llm_configured": {
+          "groq": true,
+          "gemini": true
+        },
+        "translation": "llm_direct",
+        "speech": "browser",
+        "ocr": [
+          "gemini_vision",
+          "tesseract",
+          "demo_fixture"
+        ],
+        "ocr_chain": [
+          "gemini_vision",
+          "tesseract",
+          "demo_fixture"
+        ],
+        "auth": "mock",
+        "records": "digilocker_sandbox"
+      },
+      "embeddings_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "index_size": 387,
+      "demo_cache_entries": 0,
+      "demo_offline": false,
+      "shows_demo_data": true,
+      "full_profile": false
+    },
+    "by_language": {
+      "all": {
+        "n_sent": 18,
+        "n_ok": 18,
+        "n_errors": 0,
+        "n_answerable": 15,
+        "n_unanswerable": 3,
+        "answered": 0.8666666666666667,
+        "key_fact_match": 0.8666666666666667,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "groq": 16,
+          "none": 2
+        },
+        "latency_ms_median": 1093.35,
+        "latency_ms_p90": 1724.44
+      },
+      "en": {
+        "n_sent": 6,
+        "n_ok": 6,
+        "n_errors": 0,
+        "n_answerable": 5,
+        "n_unanswerable": 1,
+        "answered": 1.0,
+        "key_fact_match": 1.0,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "groq": 5,
+          "none": 1
+        },
+        "latency_ms_median": 1067.6999999999998,
+        "latency_ms_p90": 1152.4
+      },
+      "hi": {
+        "n_sent": 6,
+        "n_ok": 6,
+        "n_errors": 0,
+        "n_answerable": 5,
+        "n_unanswerable": 1,
+        "answered": 1.0,
+        "key_fact_match": 1.0,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "groq": 6
+        },
+        "latency_ms_median": 1167.1,
+        "latency_ms_p90": 1486.8000000000002
+      },
+      "gu": {
+        "n_sent": 6,
+        "n_ok": 6,
+        "n_errors": 0,
+        "n_answerable": 5,
+        "n_unanswerable": 1,
+        "answered": 0.6,
+        "key_fact_match": 0.6,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "groq": 5,
+          "none": 1
+        },
+        "latency_ms_median": 1218.9499999999998,
+        "latency_ms_p90": 1900.3
+      }
+    },
+    "by_provider": {
+      "groq": {
+        "n_sent": 16,
+        "n_ok": 16,
+        "n_errors": 0,
+        "n_answerable": 15,
+        "n_unanswerable": 1,
+        "answered": 0.8666666666666667,
+        "key_fact_match": 0.8666666666666667,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "groq": 16
+        },
+        "latency_ms_median": 1145.4499999999998,
+        "latency_ms_p90": 1738.6
+      },
+      "none": {
+        "n_sent": 2,
+        "n_ok": 2,
+        "n_errors": 0,
+        "n_answerable": 0,
+        "n_unanswerable": 2,
+        "answered": null,
+        "key_fact_match": null,
+        "correct_refusal": 1.0,
+        "fallback_used": 0,
+        "providers": {
+          "none": 2
+        },
+        "latency_ms_median": 22.6,
+        "latency_ms_p90": 22.68
+      }
+    },
+    "rows": [
+      {
+        "id": "en-01",
+        "lang": "en",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1073.3,
+        "answer": "No, there is no fee. The Instant e‑PAN service is free of cost.",
+        "sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "en-08",
+        "lang": "en",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1099.1,
+        "answer": "Adults should update their Aadhaar biometrics every 10 years.",
+        "sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "en-14",
+        "lang": "en",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1205.7,
+        "answer": "The photograph must be passport size, 4.5 cm × 3.5 cm.",
+        "sources": [
+          "kb/voter-id/voters.eci.gov.in--form-6-guidelines.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "en-20",
+        "lang": "en",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 944.0,
+        "answer": "The fee is Rs 20.",
+        "sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "en-24",
+        "lang": "en",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1062.1,
+        "answer": "It takes a total of 15 days to get a new ration card.",
+        "sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "en-u3",
+        "lang": "en",
+        "answerable": false,
+        "status": 200,
+        "provider": "none",
+        "fallback_used": false,
+        "found": false,
+        "cached": false,
+        "key_fact_match": null,
+        "latency_ms": 22.7,
+        "answer": "I could not find this in the official rules I have. Please check with the office.",
+        "sources": [],
+        "error": ""
+      },
+      {
+        "id": "hi-01",
+        "lang": "hi",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1087.6,
+        "answer": "नहीं, इंस्टेंट ई‑पैन बनाने की कोई फ़ीस नहीं है; यह सेवा मुफ्त है।",
+        "sources": [
+          "kb/pan-apply/incometax.gov.in--instant-e-pan.md",
+          "kb/pan-apply/incometax.gov.in--instant-e-pan-user-manual.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "hi-06",
+        "lang": "hi",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1270.4,
+        "answer": "आधार में बायोमेट्रिक हर 10 साल में अपडेट करना चाहिए।",
+        "sources": [
+          "kb/aadhaar-update/uidai.gov.in--updating-data-on-aadhaar.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "hi-12",
+        "lang": "hi",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1703.2,
+        "answer": "हाँ, छात्र अपने हॉस्टल/मेस के पते पर मतदाता बन सकते हैं, यदि वह कोर्स मान्य और कम से कम एक साल का हो।\n\nआवश्यक दस्तावेज़:\n1. फॉर्म‑6\n2. बोनाफाइड प्रमाणपत्र (Annexure II के नमूने के अनुसार) हेडमास्टर/प्रिंसिपल/डायरेक्टर/रजिस्ट्रार/डीन से।",
+        "sources": [
+          "kb/voter-id/eci.gov.in--electoral-roll-faq.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "hi-18",
+        "lang": "hi",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1027.6,
+        "answer": "डोमिसाइल प्रमाणपत्र की फ़ीस 20 रुपये है।",
+        "sources": [
+          "kb/domicile-certificate/ahmedabad.gujarat.gov.in--domicile-certificate.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "hi-24",
+        "lang": "hi",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 973.6,
+        "answer": "वृद्धावस्था पेंशन के लिए न्यूनतम आयु 60 वर्ष है।",
+        "sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "hi-u2",
+        "lang": "hi",
+        "answerable": false,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": false,
+        "cached": false,
+        "key_fact_match": null,
+        "latency_ms": 1246.6,
+        "answer": "मुझे यह जानकारी मेरे पास के आधिकारिक नियमों में नहीं मिली। कृपया कार्यालय से पुष्टि करें।",
+        "sources": [],
+        "error": ""
+      },
+      {
+        "id": "gu-02",
+        "lang": "gu",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": false,
+        "cached": false,
+        "key_fact_match": false,
+        "latency_ms": 1774.0,
+        "answer": "મને આ માહિતી મારી પાસેના સત્તાવાર નિયમોમાં મળી નથી. કૃપા કરીને કચેરીમાં પૂછો.",
+        "sources": [],
+        "error": ""
+      },
+      {
+        "id": "gu-06",
+        "lang": "gu",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": false,
+        "cached": false,
+        "key_fact_match": false,
+        "latency_ms": 966.0,
+        "answer": "મને આ માહિતી મારી પાસેના સત્તાવાર નિયમોમાં મળી નથી. કૃપા કરીને કચેરીમાં પૂછો.",
+        "sources": [],
+        "error": ""
+      },
+      {
+        "id": "gu-14",
+        "lang": "gu",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 2026.6,
+        "answer": "આવકનું પ્રમાણપત્ર મેળવવા માટે તમને નીચેની વસ્તુઓ જોઈએ:\n\n1. કુટુંબના સભ્યોની વિગતો દર્શાવતું પત્રક\n2. અરજદારનો તલાટી સમક્ષ રૂબરૂ જવાબ\n3. પંચનામું\n4. રહેઠાણ અંગેનું પુરાવો\n5. રેશનકાર્ડ\n6. છેલ્લા માસનું ટેલીફોન બીલ (લેન્ડલાઈન અને મોબાઇલ ફોનનાં બિલ)\n7. છેલ્લા માસનું લાઈટ બીલ\n8. નોકરી કરતાં હોય તો આવકનો પુરાવો\n9. ધંધો/વ્યવસાયનો પુરાવો\n10. ધંધો/વ્યવસાયની આવકના છેલ્લા વર્ષનું સરવૈયાની નકલ અને ઇન્કમટેક્ષની નકલ\n\nઅરજી માટે એપ્લીકેશન ફોર્મ જોઈએ. ફી રૂ. ૨૦/- છે. નિકાલની સમયમર્યાદા કુલ ૧ દિવસ.",
+        "sources": [
+          "kb/income-certificate/ahmedabad.gujarat.gov.in--income-certificate.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "gu-19",
+        "lang": "gu",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1191.8,
+        "answer": "નવું રેશન કાર્ડ મેળવવામાં કુલ ૧૫ દિવસ લાગે.",
+        "sources": [
+          "kb/ration-card/ahmedabad.gujarat.gov.in--new-ration-card.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "gu-26",
+        "lang": "gu",
+        "answerable": true,
+        "status": 200,
+        "provider": "groq",
+        "fallback_used": false,
+        "found": true,
+        "cached": false,
+        "key_fact_match": true,
+        "latency_ms": 1246.1,
+        "answer": "રાષ્ટ્રીય કુટુંબ સહાય યોજનામાં ૨૦,૦૦૦ રૂપિયા મળે છે.",
+        "sources": [
+          "kb/pension/ahmedabad.gujarat.gov.in--social-security.md"
+        ],
+        "error": ""
+      },
+      {
+        "id": "gu-u3",
+        "lang": "gu",
+        "answerable": false,
+        "status": 200,
+        "provider": "none",
+        "fallback_used": false,
+        "found": false,
+        "cached": false,
+        "key_fact_match": null,
+        "latency_ms": 22.5,
+        "answer": "મને આ માહિતી મારી પાસેના સત્તાવાર નિયમોમાં મળી નથી. કૃપા કરીને કચેરીમાં પૂછો.",
+        "sources": [],
+        "error": ""
+      }
+    ]
+  }
+}
