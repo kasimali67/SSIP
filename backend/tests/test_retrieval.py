@@ -150,6 +150,17 @@ def test_pgvector_retriever_maps_rows_and_orders_by_cosine_distance() -> None:
     assert "ORDER BY" in sql and "LIMIT" in sql
 
 
+def test_pgvector_retriever_returns_page_title_and_official_url() -> None:
+    from types import SimpleNamespace
+
+    row = SimpleNamespace(
+        content="c1", source="kb/ration-card/x.md", distance=0.1, title="New ration card", source_url="https://ahmedabad.gujarat.gov.in/new-ration-card"
+    )
+    hits = asyncio.run(PgVectorRetriever(lambda: lambda: FakeSession([row])).search([0.0] * 384, 3))
+    assert hits[0].title == "New ration card"
+    assert hits[0].source_url == "https://ahmedabad.gujarat.gov.in/new-ration-card"
+
+
 def test_pgvector_retriever_database_error_is_retrieval_unavailable() -> None:
     session = FakeSession([], error=OperationalError("select", {}, Exception("down")))
     with pytest.raises(RetrievalUnavailable):

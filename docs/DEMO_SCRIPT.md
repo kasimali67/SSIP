@@ -29,14 +29,14 @@ so the 5 minutes are almost all talking. Step screenshots: `docs/screenshots/dem
 | 0:50–1:50 | **સેવાઓ** → **રેશન કાર્ડ**. In the chat on the right (below on a phone) tap **નમૂના દસ્તાવેજથી અજમાવો** (Try with a sample document). | "A citizen photographs an ID card. We use a SPECIMEN card made for this demo. The app reads the name, date of birth and the last 4 digits of the ID number. Only the last 4 digits are ever shown. Each field has a confidence: a yellow field means 'please check this'." |
 | | Tap **પુષ્ટિ કરો** (Confirm). | "The citizen confirms or corrects the fields, and they are filled into the application form automatically." |
 | 1:50–2:20 | In the record-check card type any 6 digits, tap **મેળનું અનુકરણ (ડેમો)** (Simulate match). | "Next, the details are checked against official records. Real DigiLocker access needs government partner registration, so this is a sandbox with sample records, and it is labelled as one." |
-| 2:20–2:50 | Tap **દસ્તાવેજ યાદી જુઓ** (See document checklist). Tick **Proof of address**. Point at Print and WhatsApp. | "Before going to the office, the citizen gets a checklist of what to carry, in their language. Ticks stay on the phone. They can print it or send it on WhatsApp to a family member." |
+| 2:20–2:50 | Tap **દસ્તાવેજ યાદી જુઓ** (See document checklist). Tick **રહેઠાણનો પુરાવો** (Proof of residence). Point at Print, WhatsApp and the link to the official page. | "Before going to the office, the citizen gets a checklist of what to carry, in their language, taken from the official page that is linked at the bottom. Ticks stay on the phone. They can print it or send it on WhatsApp to a family member." |
 | 2:50–3:20 | Header: **પ્રશ્ન પૂછો** (Ask a question). Tap the chip **રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?** | "Now questions. The answer comes only from the official procedure text we hold, in Gujarati, and the chips at the bottom show exactly which documents it used." |
-| 3:20–3:45 | Language pill (top right) → **हिन्दी**. Tap the chip **राशन कार्ड के नवीनीकरण में कितना समय लगता है?** | "Same app in Hindi: fifteen to thirty working days, with its source." |
-| 3:45–4:10 | Language pill → **English**. Tap the chip **How do I add a family member to my ration card?** Tap **Read aloud** if the laptop has a voice. | "And English. Read aloud helps citizens who find reading hard." |
+| 3:20–3:45 | Language pill (top right) → **हिन्दी**. Tap the chip **नया राशन कार्ड बनने में कितना समय लगता है?** | "Same app in Hindi. The source page is in Gujarati; the answer still comes in Hindi, with the page linked." |
+| 3:45–4:10 | Language pill → **English**. Tap the chip **What is the fee for a new ration card?** Tap **Read aloud** if the laptop has a voice. | "And English: the fee by card category, straight from the Collectorate page. Read aloud helps citizens who find reading hard." |
 | 4:10–4:35 | Type `Who won the cricket world cup in 2011?` and press Enter. | "When the official rules do not contain the answer, EnigmaDoc says so instead of guessing. That matters more for a government service than a clever answer." |
 | 4:35–5:00 | Scroll to the footer. | "What you saw: document reading, answers in three languages from official text with sources, a checklist, and honest labels for everything that is a sandbox. Round 2 adds an eligibility helper, PDF pre-fill, an application tracker, voice in Indian languages and measured accuracy." |
 
-Note for step 2:50: the knowledge base is still the round 1 demo text, so the answer may mention "Demo fee ₹50". Say so if asked: Phase 7 replaces these files with official public pages.
+Note: since Phase 7 (2026-12-11) the answers come from 14 official public pages. The ration-card page is the Ahmedabad Collectorate's procedure (apply to the taluka Mamlatdar); other districts may differ. Say so if asked.
 
 ### If something fails
 
@@ -56,11 +56,12 @@ Note for step 2:50: the knowledge base is still the round 1 demo text, so the an
 
 1. **What is real and what is sandbox?**
    - Real: document reading (Gemini vision, with local Tesseract as backup), answers from the stored procedure text with sources, the three languages, the checklist, read aloud and voice input in the browser.
-   - Sandbox: the record check (DigiLocker needs government partner registration), the payment and receipt pages (no money moves), and the knowledge base. It is 5 short demo checklists today; official public pages come in Phase 7.
+   - Sandbox: the record check (DigiLocker needs government partner registration) and the payment and receipt pages (no money moves).
+   - The knowledge base is real: 14 official public pages (UIDAI, Income Tax e-Filing, Election Commission, National Scholarship Portal, Ahmedabad Collectorate), fetched once on 10-11 Dec 2026 and cleaned to text. Every answer links the page it used. Topics with no usable official page (for example other caste categories) are left out rather than guessed.
    - All personal data is specimen data.
 2. **Which models, and why?**
    - Answers: Google Gemini (`gemini-3.8-flash`, retrying on `gemini-3.5-flash`), then Groq (`openai/gpt-oss-120b`), then saved answers. Free tiers, fast, multilingual, and the chain means one outage does not stop the service. On 2026-12-10 Gemini's free tier returned "429 too many requests" after a few calls and Groq answered; the app showed that each time.
-   - Search: a multilingual embedding model (`paraphrase-multilingual-MiniLM-L12-v2`) that runs on the laptop. A Gujarati question finds the right English rule without translation, and it works offline.
+   - Search: a multilingual embedding model (`paraphrase-multilingual-MiniLM-L12-v2`) that runs on the laptop. A Gujarati question finds the right English rule without translation, and it works offline. A keyword step that knows each service's name in English, Hindi and Gujarati is blended in, so a Hindi question about a Gujarati-only page still finds it ("blended retrieval").
    - Document reading: Gemini vision, then Tesseract.
 3. **What about privacy?**
    - The app shows only the last 4 digits of an ID number. When the text AI structures what Tesseract read, ID numbers are replaced by [ID] first. Gemini vision does see the whole photo.
@@ -71,7 +72,7 @@ Note for step 2:50: the knowledge base is still the round 1 demo text, so the an
 4. **How is the grant money used?** *[Fill in from the sanction letter before the review; no figures are stored in this repository.]* Honest current state: round 1 runs entirely on free tiers and on the laptop. Nothing has been spent on APIs so far.
 5. **What comes in round 2?**
    - Eligibility helper, answer feedback, PDF pre-fill of a specimen form, an application tracker, an installable app that works offline, streaming answers, Sarvam voice in Indian languages, Supabase login and database, and an Impact page with measured results.
-   - A real knowledge base from official public pages.
+   - More official sources (other districts, state portals) and a native-speaker review of all Hindi and Gujarati text.
    - Setup steps: `docs/ROUND2_SETUP.md`.
 6. **How accurate is it?**
    - There are no accuracy numbers yet, and we do not quote any.

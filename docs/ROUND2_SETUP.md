@@ -58,7 +58,7 @@ cd backend
 .\.venv\Scripts\alembic.exe upgrade head
 ```
 
-This creates `profile`, `document`, `ocr_extraction`, `audit_log` and `document_chunk` (vector(384) with an HNSW cosine index).
+This creates `profile`, `document`, `ocr_extraction`, `audit_log` and `document_chunk` (vector(384) with an HNSW cosine index, plus the page `title` and official `source_url` of each chunk since migration `b7e4c2d9a1f6`, so answer source chips link to the official page as in the demo profile).
 
 ## 5. Load the knowledge base into pgvector
 
@@ -66,7 +66,7 @@ This creates `profile`, `document`, `ocr_extraction`, `audit_log` and `document_
 .\.venv\Scripts\python.exe scripts\ingest_documents.py --target pgvector
 ```
 
-This replaces every row in `document_chunk`. Run it again whenever `backend/data/kb/` changes. Earlier rows were made with the English-only model, and the replace step removes them, so always use this script rather than inserting by hand.
+This replaces every row in `document_chunk` with the chunks of the official pages in `backend/data/kb/` (14 pages, 387 chunks on 2026-12-11; the local index has the same chunks). Run it again whenever `backend/data/kb/` changes. To refresh the pages themselves: `backend/scripts/fetch_sources.py` (polite fetch, 25-page limit, raw files stay git-ignored), then `backend/scripts/build_kb.py`. Earlier rows were made with the English-only model, and the replace step removes them, so always use this script rather than inserting by hand.
 
 ## 6. Start and check `/health`
 

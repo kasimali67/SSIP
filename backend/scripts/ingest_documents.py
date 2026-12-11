@@ -61,7 +61,13 @@ async def ingest_pgvector() -> int:
             batch = chunks[start : start + BATCH_SIZE]
             embeddings = await asyncio.to_thread(get_embeddings_batch, [chunk.content for chunk in batch])
             session.add_all(
-                DocumentChunk(content=chunk.content, embedding=embedding, source=chunk.source)
+                DocumentChunk(
+                    content=chunk.content,
+                    embedding=embedding,
+                    source=chunk.source,
+                    title=chunk.title or None,
+                    source_url=chunk.source_url or None,
+                )
                 for chunk, embedding in zip(batch, embeddings, strict=True)
             )
             inserted += len(batch)

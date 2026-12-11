@@ -45,7 +45,7 @@ design-refs/
 .tmp/
 
 # Backend runtime data (derived or local): embedding model cache, local vector
-# index (rebuilt from data/kb + data/checklists), demo SQLite database
+# index (rebuilt from data/kb), demo SQLite database
 backend/data/models/
 backend/data/index/
 backend/data/*.db

@@ -21,7 +21,13 @@ class PgVectorRetriever:
     async def search(self, query_embedding: list[float], k: int) -> list[RetrievedChunk]:
         distance = DocumentChunk.embedding.cosine_distance(query_embedding)
         statement = (
-            select(DocumentChunk.content, DocumentChunk.source, distance.label("distance"))
+            select(
+                DocumentChunk.content,
+                DocumentChunk.source,
+                DocumentChunk.title,
+                DocumentChunk.source_url,
+                distance.label("distance"),
+            )
             .order_by(distance)
             .limit(k)
         )
@@ -30,7 +36,16 @@ class PgVectorRetriever:
                 rows: Any = (await session.execute(statement)).all()
         except (SQLAlchemyError, OSError) as exc:
             raise RetrievalUnavailable(f"pgvector_error:{type(exc).__name__}") from exc
-        return [RetrievedChunk(row.content, row.source, float(row.distance), title=row.source) for row in rows]
+        return [
+            RetrievedChunk(
+                row.content,
+                row.source,
+                float(row.distance),
+                title=getattr(row, "title", None) or row.source,
+                source_url=getattr(row, "source_url", None) or "",
+            )
+            for row in rows
+        ]
 
     async def size(self) -> int | None:
         try:

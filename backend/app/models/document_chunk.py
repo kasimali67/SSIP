@@ -32,6 +32,9 @@ class DocumentChunk(Base):
         nullable=False,
     )
     source: Mapped[str] = mapped_column(String(255), nullable=False)
+    # Official page the chunk comes from (front-matter of data/kb/*.md), for linked source chips.
+    title: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    source_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
