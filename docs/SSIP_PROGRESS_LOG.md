@@ -491,3 +491,51 @@ No live AI provider was called in this phase; the browser check ran offline.
 - Rate limits and the answer cache live in one process's memory; a multi-instance or proxied deployment needs a shared store and the proxy's client address header.
 - The npm and Python items that need major upgrades (see DECISIONS.md).
 - Needs native review: the new `ask.rateLimited` strings in Hindi and Gujarati.
+
+## Phase 7 — Real knowledge base from official public pages (2026-12-10 to 2026-12-11)
+
+### What was built
+- The assistant now answers only from 14 official public pages, replacing the 5 short demo checklists. Sources: UIDAI (Aadhaar update process and the list of accepted documents), Income Tax e-Filing (Instant e-PAN help and user manual), Election Commission (Form 6 guidelines and electoral-roll FAQ), National Scholarship Portal (two FAQs), and the Ahmedabad Collectorate (new ration card, income, domicile, SC/ST and non-creamy-layer certificates, and the Social Security branch for pensions).
+- Pages were fetched once by `backend/scripts/fetch_sources.py`: official government domains only, robots.txt read first, one request every 5 seconds, a descriptive user agent with no personal details, at most 25 pages. 20 pages were requested in total. Every URL, date, hash and robots verdict is in `backend/data/sources/MANIFEST.tsv`.
+- Pages that were not what we asked for were dropped and are never cited: three ration-card pages that returned the site's "Page Not Found" page, two Digital Gujarat pages that said "under construction", and one myScheme page whose text loads only with JavaScript. One replacement page was tried per affected topic.
+- `backend/scripts/build_kb.py` turns each page into clean markdown in `backend/data/kb/<service>/` with front-matter (title, official URL, fetch date, language, service, publisher, hash). The raw downloads stay on the laptop and are not committed.
+- The old demo checklists were retired. They are now test fixtures only and are no longer indexed or cited.
+- Blended retrieval: the multilingual search is combined with a keyword step that recognises service names in English, Hindi and Gujarati, and every chunk carries a three-language service label. On 16 development questions (not an evaluation), search alone put the right page first for 13 of them and the blended search for all 16; the off-topic question is still refused. Phase 8 measures both properly.
+- Citizen screens follow the official pages: the document checklists are rewritten item by item and link to their pages, "N documents needed" is computed from the checklist (PAN 3, ration card 2, Aadhaar update 1, voter ID 3), and the eligibility rules cite the official page. Instant e-PAN is no longer suggested to under-18s, because the page says minors are not eligible. The Ask-page suggestions and the landing-page example now use questions the official ration-card page answers.
+- Answer source chips link to the official page in both profiles: a new database migration stores the page title and URL with each chunk for the Supabase (pgvector) setup.
+
+### Files changed
+- Knowledge base: new `backend/data/kb/` (14 pages + README), `backend/data/sources/MANIFEST.tsv`, `.gitignore` (raw sources ignored).
+- Backend: new `app/services/retrieval/blend.py`, `app/services/retrieval/chunking.py`, `app/services/rag_engine.py`, `app/services/retrieval/pgvector.py`, `app/models/document_chunk.py`, new migration `alembic/versions/b7e4c2d9a1f6_chunk_title_and_source_url.py`, `app/core/config.py`, `.env.example`.
+- Scripts: `fetch_sources.py`, `build_kb.py`, `ingest_documents.py`, `record_demo_cache.py`, new `kb_probe.py`, `peek_html.py`, `find_in_html.py`, `phase7_screens.py`.
+- Tests: new `tests/test_blend.py`; the old checklists moved to `tests/fixtures/checklists/` (four tests read them from there; no assertion changed); `test_retrieval.py` (pgvector title and URL).
+- Frontend: `lib/checklists.ts`, `lib/services.ts`, `lib/eligibility.ts`, `app/checklist/[serviceId]/page.tsx`, `app/eligibility/page.tsx`, `app/page.tsx`, `components/home/HeroPhone.tsx`, dictionaries, `tests/eligibility.test.mjs`.
+- Docs: `DECISIONS.md`, `DEMO_SCRIPT.md`, `ARCHITECTURE.md`, `ROUND2_SETUP.md`, `CLAUDE.md`.
+
+### How to demo it
+1. `powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1 -Preset round2 -GroqFirst -NoBrowser`
+2. Open http://localhost:3000/ask and tap "What is the fee for a new ration card?". The answer lists the fee per card category and the source chip opens the Collectorate page.
+3. Open a service's checklist (for example `/checklist/aadhaar-update`): the items and the link at the bottom come from the official page.
+4. `backend/.venv/Scripts/python -I backend/scripts/kb_probe.py` shows which page each test question retrieves, with and without (`--dense-only`) the keyword step.
+
+### Screenshots
+- `docs/screenshots/phase7/`: home at 390 and 1440 px, checklists, eligibility results and live answers in EN/HI/GU. What was checked is in `phase7_run.json`.
+
+### Test results (run 2026-12-11)
+| Check | Result |
+|---|---|
+| Backend `pytest -q` | 157 passed |
+| Frontend `npx tsc --noEmit` | no errors |
+| Frontend `npm run lint` | no warnings or errors |
+| Frontend `npm run build` | built (Next.js 15.5.29) |
+| Frontend rule tests (`node --test`) | 15 passed (eligibility 8, prefill 3, tracker 4) |
+| Layout audit (`verify_ui.py --quick`) | all 32 screens OK |
+| Browser check (round 2, online) | 4 live answers (Groq), all found, each source chip links to the right official page; 0 px horizontal overflow on every screen |
+
+Live AI calls in this phase: 4 (the screenshot answers). No paid service was used.
+
+### Open issues
+- Topics with no usable official page are left out: caste certificates for SEBC and unreserved classes, ration-card renewal and changes, and Gujarat state pension portals.
+- The Collectorate pages describe Ahmedabad district's procedure; other districts may differ.
+- The saved demo answers were removed because they cited the retired checklists. They are re-recorded in Phase 9.
+- Needs native review: the Hindi/Gujarati keywords and service labels in `blend.py`, the Hindi/Gujarati checklist text not copied from the official page, the new eligibility reasons, the new Ask-page suggestions and `checklist.source`.
