@@ -593,3 +593,70 @@ Real API calls in this phase: 16 Groq answers and 4 OCR requests to the running 
 - Gemini vision was not available during the OCR run (the free-tier quota problem noted in PLAN.md), so there is no Gemini OCR figure.
 - The OCR cards are clean computer images with added distortions, not phone photos; real-world accuracy will be lower.
 - Needs native review: the 66 Hindi/Gujarati evaluation questions, the Hindi/Gujarati card labels in `run_ocr_eval.py`, and the Impact page strings.
+
+## Phase 9 — Final checks, demo pack and README (2026-12-11)
+
+### What was built
+- **Saved demo answers re-recorded.** The 9 suggestion questions (3 per language) and the off-topic question were recorded again with Groq, this time against the 14 official pages, into `backend/data/demo_cache/` (10 files). The Hindi fee answer was recorded a second time because it used an odd word for the Antyodaya category; the second recording said the same, so it was kept as recorded and noted in the demo script. Saved answers are never edited by hand.
+- **`scripts/start-demo.ps1 -Record`** turns on recording for one run, so the recording no longer needs a settings change.
+- **Rehearsal repeated** with `backend/scripts/demo_rehearsal.py`. The script now ticks the checklist item `residence`, which comes from the official ration-card page.
+- **Demo script** (`docs/DEMO_SCRIPT.md`):
+  - the new rehearsal times;
+  - the measured evaluation figures as the answer to "How accurate is it?";
+  - a new 5-minute round 2 section that uses the real button labels (eligibility helper, practice PDF, tracker, Impact page, install).
+- **README rewritten from scratch.** It covers:
+  - what works in round 1 and in round 2;
+  - what is sandbox or mock;
+  - what is built but not yet tried with real accounts (full profile);
+  - what is not done;
+  - the dated evaluation results, the profile and preset table, how to run it, the checks, and data and safety.
+- **Tasks.md**: 5 of 9 items are ticked, each with the evidence in brackets. The other 4 are left open with the reason: migration not run on Supabase, no push, submission endpoint not used by the screens, no cloud deployment.
+- The layout audit (`verify_ui.py`) now also covers `/eligibility` and `/track`.
+
+### Rehearsals (run 2026-12-11)
+| Run | Machine time | Document read | Answers |
+|---|---|---|---|
+| Online (`-GroqFirst`) | 29.0 s | Tesseract (Gemini vision did not answer), name "Specimen Kumar Patel" | Gujarati, Hindi and English answered by Groq from the official ration-card page; the off-topic question was declined |
+| Offline (`-Offline`) | 20.0 s | Tesseract, name "Specimen Kumar Patel" | All replayed from saved answers and labelled as such |
+
+### Files changed
+- New: `backend/data/demo_cache/*.json` (10), `docs/demo/recording-2026-12-11.json`, `docs/demo/recording-2026-12-11-partial.json`, `docs/screenshots/phase9/` (both presets).
+- Changed: `README.md`, `Tasks.md`, `scripts/start-demo.ps1`, `backend/scripts/demo_rehearsal.py`, `backend/scripts/verify_ui.py`, `docs/DEMO_SCRIPT.md`, `docs/DECISIONS.md`, `docs/PLAN.md`, `docs/screenshots/demo/` (re-taken).
+
+### How to demo it
+1. Round 1: `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1` (add `-Offline` to call no AI provider). Follow `docs/DEMO_SCRIPT.md`, round 1.
+2. Round 2: `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Preset round2 -Restart` (the frontend is rebuilt for the other preset). Follow the round 2 section.
+
+### Screenshots
+- `docs/screenshots/phase9/round1/` and `docs/screenshots/phase9/round2/` contain:
+  - every route in EN/HI/GU at 390 and 1440 px (the landing page also at 360 and 768 px);
+  - the language picker;
+  - the landing page at A++ on a 360 px phone;
+  - `verify_ui_report.json`.
+- In round 1, `/impact`, `/eligibility` and `/track` show "Coming soon".
+- `docs/screenshots/demo/online/` and `offline/`: each step of the rehearsed story.
+
+### Test results (run 2026-12-11)
+| Check | Result |
+|---|---|
+| Backend `pytest -q` | 172 passed, 4 library warnings |
+| Frontend `npm run lint` | no warnings or errors |
+| Frontend `npx tsc --noEmit` | no errors |
+| Frontend `npm run build` | built for round 1, round 2 and round 1 again (Next.js 15.5.29) |
+| Frontend rule tests (`node --test`) | 15 passed |
+| Layout audit (`verify_ui.py`), round 1 | 84 screens, 0 problems |
+| Layout audit (`verify_ui.py`), round 2 | 84 screens, 0 problems |
+
+Real API calls in this phase:
+- 11 Groq answers while recording;
+- 4 Groq answers in the online rehearsal;
+- 2 Gemini vision attempts that did not answer.
+
+That is about 17 in total. No paid service was used.
+
+### Open issues
+- Native review of all Hindi and Gujarati text (interface, checklists, evaluation questions, card labels, Impact page).
+- The Gemini key did not answer during Phases 8 and 9 (free-tier quota), so the demo uses Groq first.
+- Tesseract has no Hindi/Gujarati language data on the laptop.
+- The full profile (Supabase, Sarvam, Supabase login) has only been tested with simulated calls; see `docs/ROUND2_SETUP.md`.
+- The branch has not been pushed to GitHub.

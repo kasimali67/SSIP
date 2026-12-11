@@ -6,8 +6,8 @@ Rehearsed on 2026-12-11 with `backend/scripts/demo_rehearsal.py`, after the save
 re-recorded from the official pages: every step below passed online and with the AI providers
 switched off. Machine time for the whole story was 29.0 s online and 20.0 s offline
 (`docs/screenshots/demo/online/rehearsal.json`, `.../offline/rehearsal.json`), so the 5 minutes
-are almost all talking. Step screenshots: `docs/screenshots/demo/online/`. In both runs Gemini
-vision did not answer and Tesseract read the SPECIMEN card correctly; the answers came from Groq
+are almost all talking. Step screenshots: `docs/screenshots/demo/online/`. Online, Gemini
+vision did not answer; in both runs Tesseract read the SPECIMEN card correctly; the answers came from Groq
 online and from the saved answers offline.
 
 ### The day before
