@@ -1,3 +1,4 @@
+import { CHECKLISTS } from "@/lib/checklists";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
 
 export type ServiceFieldSource = "ocr" | "manual";
@@ -17,11 +18,6 @@ export type ServiceIcon = "id-card" | "map-pin" | "wheat" | "vote";
 export interface Service {
   id: ServiceId;
   icon: ServiceIcon;
-  /**
-   * Documents a citizen needs, counted from the procedure checklists in
-   * backend/data/checklists/ (PAN 3, Aadhaar update 2, ration card 4, voter ID 3).
-   */
-  documentsNeeded: number;
   /** Shown only as "Fee (demo, not charged)". No money is ever charged. */
   demoFee: number;
   fields: ServiceField[];
@@ -39,7 +35,6 @@ export const SERVICES: Service[] = [
   {
     id: "pan-apply",
     icon: "id-card",
-    documentsNeeded: 3,
     demoFee: 50,
     fields: [
       { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
@@ -52,7 +47,6 @@ export const SERVICES: Service[] = [
   {
     id: "ration-card",
     icon: "wheat",
-    documentsNeeded: 4,
     demoFee: 50,
     fields: [
       { key: "fullName", labelKey: "field.headOfFamily", source: "ocr", required: true },
@@ -64,7 +58,6 @@ export const SERVICES: Service[] = [
   {
     id: "aadhaar-update",
     icon: "map-pin",
-    documentsNeeded: 2,
     demoFee: 50,
     fields: [
       { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
@@ -76,7 +69,6 @@ export const SERVICES: Service[] = [
   {
     id: "voter-id",
     icon: "vote",
-    documentsNeeded: 3,
     demoFee: 50,
     fields: [
       { key: "fullName", labelKey: "field.fullName", source: "ocr", required: true },
@@ -86,6 +78,14 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/**
+ * "N documents needed" on the service cards: the required items of the service's checklist,
+ * which comes from the official pages (lib/checklists.ts), so the count cannot drift.
+ */
+export function documentsNeeded(id: ServiceId): number {
+  return CHECKLISTS[id].required.length;
+}
 
 export function getService(id: string): Service | undefined {
   return SERVICES.find((service) => service.id === id);

@@ -3,7 +3,9 @@ import { ArrowLeft, BookOpenCheck, Check, FileText, FlaskConical, Languages, Lis
 /**
  * Static picture of the chat answer screen (Gujarati, specimen content) for the
  * desktop hero. Decorative: aria-hidden + inert; the caption below it says it is an example.
- * TODO native review: Gujarati strings copied from the approved mockup (docs/design/mockup.html).
+ * TODO native review: Gujarati UI strings copied from the approved mockup (docs/design/mockup.html).
+ * The example answer follows the official "new ration card" page (Ahmedabad Collectorate) in
+ * backend/data/kb/ration-card/, so the picture shows an answer the app can really give.
  */
 export function HeroPhone() {
   return (
@@ -37,19 +39,19 @@ export function HeroPhone() {
         <div className="relative flex-1 overflow-hidden">
           <div className="flex flex-col gap-4 px-4 pb-28 pt-6">
             <p className="ml-12 rounded-[20px_20px_6px_20px] bg-primary px-4 py-3 text-body text-white">
-              રેશન કાર્ડમાં બાળકનું નામ ઉમેરવા કયા દસ્તાવેજ જોઈએ?
+              નવું રેશન કાર્ડ મેળવવા કયા પુરાવા જોઈએ?
             </p>
             <div className="rounded-[6px_20px_20px_20px] border border-line bg-surface p-4 shadow-1">
               <p className="flex items-center gap-2 text-small font-bold text-primary">
                 <BookOpenCheck className="size-5" />
                 સત્તાવાર નિયમોમાંથી જવાબ
               </p>
-              <p className="mt-2">સામાન્ય રીતે આ દસ્તાવેજ જોઈએ:</p>
+              <p className="mt-2">આ પુરાવાઓની પ્રમાણિત નકલ જોઈએ:</p>
               <ul className="mt-2 grid gap-2">
                 {[
-                  ["બાળકનું જન્મ પ્રમાણપત્ર", "1"],
-                  ["હાલનું રેશન કાર્ડ", "1"],
-                  ["માતા કે પિતાનો ઓળખનો પુરાવો", "2"],
+                  ["રહેઠાણનો પુરાવો", "1"],
+                  ["રદ કરાવેલ રેશનકાર્ડ અથવા નામ કમી કર્યાનું પ્રમાણપત્ર", "1"],
+                  ["અગાઉ કાર્ડ ન હોય તો સોગંદનામું (નમુના ૮૨)", "1"],
                 ].map(([text, ref]) => (
                   <li key={text} className="flex items-start gap-2.5">
                     <Check className="mt-1 size-5 shrink-0 text-primary" />
@@ -62,7 +64,7 @@ export function HeroPhone() {
               </ul>
               <p className="mt-3 text-small text-muted">સ્ત્રોત</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                {["રેશન કાર્ડ: સભ્ય ઉમેરવો", "માન્ય ઓળખના પુરાવા"].map((label, index) => (
+                {["નવું રેશન કાર્ડ (કલેક્ટર કચેરી, અમદાવાદ)"].map((label, index) => (
                   <span key={label} className="inline-flex min-h-12 items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3.5 text-caption font-semibold text-primary">
                     <b className="font-extrabold">{index + 1}</b>
                     <FileText className="size-4" />

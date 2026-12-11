@@ -1,11 +1,16 @@
 /**
- * Document checklists per service, taken item by item from the procedure notes in
- * backend/data/checklists/*.md (the same files the assistant answers from). Nothing here is
- * invented: required items are the numbered lists, and the one optional item comes from
- * ration-card-renewal.md. These are still demo checklists; Phase 7 replaces them with
- * official public pages.
+ * Document checklists per service, taken item by item from the official public pages in
+ * backend/data/kb/ (the same text the assistant answers from; fetched 2026-12-10/11).
+ * Nothing here is invented: every item and every "accepts" example is in the cited page.
+ * - Ration card: Ahmedabad Collectorate, "new ration card" (Gujarati page; the Gujarati
+ *   wording below follows it).
+ * - PAN: Income Tax e-Filing help, Instant e-PAN (prerequisites).
+ * - Aadhaar update (address): UIDAI, update page + List IV of acceptable documents.
+ * - Voter ID: ECI Form 6 guidelines and electoral-roll FAQ (Q41). The list of age and
+ *   residence documents is printed in Form 6 itself, which is not in the knowledge base, so
+ *   no examples are listed for those two items.
  *
- * Hindi and Gujarati text: TODO native review.
+ * Hindi text, and Gujarati/English text not copied from the page: TODO native review.
  */
 import type { Lang } from "@/lib/i18n/dictionaries";
 import type { ServiceId } from "@/lib/services";
@@ -21,10 +26,15 @@ export interface ChecklistItem {
   fromIdentityPhoto?: boolean;
 }
 
+export interface ChecklistSource {
+  title: string;
+  url: string;
+}
+
 export interface Checklist {
   serviceId: ServiceId;
-  /** Source file in backend/data/checklists/. */
-  source: string;
+  /** Official pages the items come from (also in backend/data/kb/<service>/). */
+  sources: ChecklistSource[];
   required: ChecklistItem[];
   optional: ChecklistItem[];
 }
@@ -32,34 +42,33 @@ export interface Checklist {
 export const CHECKLISTS: Record<ServiceId, Checklist> = {
   "pan-apply": {
     serviceId: "pan-apply",
-    source: "checklists/pan-apply.md",
+    sources: [
+      {
+        title: "Instant e-PAN (Income Tax e-Filing help)",
+        url: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan",
+      },
+    ],
     required: [
       {
-        id: "identity",
-        title: { en: "Proof of identity", hi: "पहचान का प्रमाण", gu: "ઓળખનો પુરાવો" },
-        accepts: {
-          en: "Aadhaar card, Voter ID, Passport, Driving licence",
-          hi: "आधार कार्ड, मतदाता पहचान पत्र, पासपोर्ट, ड्राइविंग लाइसेंस",
-          gu: "આધાર કાર્ડ, મતદાર ઓળખપત્ર, પાસપોર્ટ, ડ્રાઇવિંગ લાઇસન્સ",
-        },
+        id: "aadhaar",
+        title: { en: "A valid Aadhaar number", hi: "मान्य आधार नंबर", gu: "માન્ય આધાર નંબર" },
+        // The app's identity check is the Aadhaar sandbox record (document_type "aadhaar").
         fromIdentityPhoto: true,
       },
       {
-        id: "address",
-        title: { en: "Proof of address", hi: "पते का प्रमाण", gu: "સરનામાનો પુરાવો" },
-        accepts: {
-          en: "Electricity bill, Water bill, Bank statement (last 3 months), Aadhaar card",
-          hi: "बिजली बिल, पानी बिल, बैंक स्टेटमेंट (पिछले 3 महीने), आधार कार्ड",
-          gu: "વીજળી બિલ, પાણી બિલ, બેંક સ્ટેટમેન્ટ (છેલ્લા 3 મહિના), આધાર કાર્ડ",
+        id: "mobile",
+        title: {
+          en: "A mobile number linked to that Aadhaar (for the OTP)",
+          hi: "उसी आधार से जुड़ा मोबाइल नंबर (OTP के लिए)",
+          gu: "એ જ આધાર સાથે જોડાયેલો મોબાઇલ નંબર (OTP માટે)",
         },
       },
       {
-        id: "dob",
-        title: { en: "Proof of date of birth", hi: "जन्म तिथि का प्रमाण", gu: "જન્મ તારીખનો પુરાવો" },
-        accepts: {
-          en: "Birth certificate, 10th marksheet, Aadhaar card",
-          hi: "जन्म प्रमाण पत्र, 10वीं की मार्कशीट, आधार कार्ड",
-          gu: "જન્મ પ્રમાણપત્ર, ધોરણ 10ની માર્કશીટ, આધાર કાર્ડ",
+        id: "digilocker",
+        title: {
+          en: "A DigiLocker account (it can be created during the e-PAN steps)",
+          hi: "डिजीलॉकर खाता (e-PAN के दौरान भी बनाया जा सकता है)",
+          gu: "ડિજીલોકર ખાતું (e-PAN દરમિયાન પણ બનાવી શકાય)",
         },
       },
     ],
@@ -67,102 +76,145 @@ export const CHECKLISTS: Record<ServiceId, Checklist> = {
   },
   "ration-card": {
     serviceId: "ration-card",
-    source: "checklists/ration-card.md",
+    sources: [{ title: "નવું રેશન કાર્ડ મેળવવા બાબત (Collectorate Ahmedabad)", url: "https://ahmedabad.gujarat.gov.in/new-ration-card" }],
     required: [
       {
-        id: "head-proof",
-        // Both are needed (the source lists them together), so they are not an "any one of" list.
+        id: "residence",
+        title: { en: "Proof of residence", hi: "निवास का प्रमाण", gu: "રહેઠાણનો પુરાવો" },
+      },
+      {
+        id: "old-card-or-affidavit",
         title: {
-          en: "Head of family: Aadhaar card and a passport-size photograph",
-          hi: "परिवार के मुखिया का आधार कार्ड और पासपोर्ट साइज़ फ़ोटो",
-          gu: "કુટુંબના વડાનું આધાર કાર્ડ અને પાસપોર્ટ સાઇઝ ફોટો",
+          en: "Cancelled ration card or name-deletion certificate; if you never had a ration card, an affidavit (form 82)",
+          hi: "रद्द कराया गया राशन कार्ड या नाम हटाने का प्रमाणपत्र; अगर पहले कभी राशन कार्ड नहीं था तो शपथपत्र (नमूना 82)",
+          gu: "રદ કરાવેલ રેશનકાર્ડ અથવા નામ કમી કર્યાનું પ્રમાણપત્ર; અગાઉ કોઈ રેશન કાર્ડ ન હોય તો સોગંદનામું (નમુના ૮૨)",
         },
-        fromIdentityPhoto: true,
-      },
-      {
-        id: "address",
-        title: { en: "Proof of address", hi: "पते का प्रमाण", gu: "સરનામાનો પુરાવો" },
-        accepts: {
-          en: "Electricity bill, Gas connection passbook, Tax receipt",
-          hi: "बिजली बिल, गैस कनेक्शन पासबुक, कर रसीद",
-          gu: "વીજળી બિલ, ગેસ કનેક્શન પાસબુક, વેરાની પાવતી",
-        },
-      },
-      {
-        id: "income",
-        title: { en: "Proof of income", hi: "आय का प्रमाण", gu: "આવકનો પુરાવો" },
-        accepts: {
-          en: "Income certificate issued by the Mamlatdar",
-          hi: "मामलतदार द्वारा जारी आय प्रमाण पत्र",
-          gu: "મામલતદાર દ્વારા આપેલ આવકનો દાખલો",
-        },
-      },
-      {
-        id: "members",
-        title: { en: "Aadhaar cards of all family members", hi: "परिवार के सभी सदस्यों के आधार कार्ड", gu: "કુટુંબના બધા સભ્યોના આધાર કાર્ડ" },
       },
     ],
     optional: [
       {
-        id: "existing-card",
+        id: "salary",
         title: {
-          en: "Your existing ration card (only when renewing)",
-          hi: "आपका मौजूदा राशन कार्ड (केवल नवीनीकरण के समय)",
-          gu: "તમારું હાલનું રેશન કાર્ડ (ફક્ત રિન્યુઅલ વખતે)",
+          en: "Salary certificate from your employer (if you have a job)",
+          hi: "नियोक्ता से वेतन प्रमाणपत्र (अगर आप नौकरी करते हैं)",
+          gu: "નોકરી કરતા હોય તો સંસ્થાના પગારની વિગત સહિતનું પ્રમાણપત્ર",
+        },
+      },
+      {
+        id: "pan",
+        title: { en: "PAN proof (if you pay income tax)", hi: "पैन का प्रमाण (अगर आप आयकर भरते हैं)", gu: "ઈન્કમટેક્ષ ભરતા હોય તો PAN નો પુરાવો" },
+      },
+      {
+        id: "sales-tax",
+        title: {
+          en: "Sales tax number proof (if you pay sales tax)",
+          hi: "बिक्री कर नंबर का प्रमाण (अगर आप बिक्री कर भरते हैं)",
+          gu: "સેલ્સટેક્ષ ભરતા હોય તો સેલ્સટેક્ષ નંબરનો પુરાવો",
+        },
+      },
+      {
+        id: "landless-labourer",
+        title: {
+          en: "Certificate of being a landless farm labourer (if it applies)",
+          hi: "भूमिहीन खेत मज़दूर होने का प्रमाणपत्र (अगर लागू हो)",
+          gu: "જમીન વિહોણા ખેત મજુર હોય તો તે અંગેનો દાખલો",
+        },
+      },
+      {
+        id: "gas",
+        title: {
+          en: "Gas agency receipt (if you have a gas connection)",
+          hi: "गैस एजेंसी की रसीद (अगर गैस कनेक्शन है)",
+          gu: "ગેસ જોડાણ ધરાવતા હોય તો ગેસ એજન્સીની પહોંચ",
+        },
+      },
+      {
+        id: "other-state",
+        title: {
+          en: "Details of your earlier residence (if you lived in another state before)",
+          hi: "पहले के निवास का विवरण (अगर आप पहले दूसरे राज्य में रहते थे)",
+          gu: "બહારના રાજ્યમાં અગાઉ રહેતા હોય તો ત્યાંના રહેઠાણની વિગત",
         },
       },
     ],
   },
   "aadhaar-update": {
     serviceId: "aadhaar-update",
-    source: "checklists/aadhaar-update.md",
+    sources: [
+      { title: "Updating Data on Aadhaar (UIDAI)", url: "https://uidai.gov.in/en/updating-data-on-aadhaar" },
+      {
+        title: "List of Acceptable Documents for Enrolment and Update (UIDAI)",
+        url: "https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf",
+      },
+    ],
     required: [
       {
         id: "address",
-        title: { en: "Proof of address", hi: "पते का प्रमाण", gu: "સરનામાનો પુરાવો" },
+        title: {
+          en: "Proof of address with your name and address",
+          hi: "पते का प्रमाण, जिसमें आपका नाम और पता हो",
+          gu: "સરનામાનો પુરાવો, જેમાં તમારું નામ અને સરનામું હોય",
+        },
         accepts: {
-          en: "Registered rent agreement, Utility bill (less than 3 months old), Bank passbook",
-          hi: "पंजीकृत किराया अनुबंध, उपयोगिता बिल (3 महीने से कम पुराना), बैंक पासबुक",
-          gu: "નોંધાયેલ ભાડા કરાર, યુટિલિટી બિલ (3 મહિનાથી ઓછું જૂનું), બેંક પાસબુક",
+          en: "Electricity, water, gas or phone bill (not older than 3 months), Property tax receipt (not older than 1 year), Rent or lease agreement, Indian passport, Ration card, Voter ID card, Bank or post office passbook",
+          hi: "बिजली, पानी, गैस या फ़ोन बिल (3 महीने से पुराना नहीं), संपत्ति कर रसीद (1 साल से पुरानी नहीं), किराया या लीज़ अनुबंध, भारतीय पासपोर्ट, राशन कार्ड, मतदाता पहचान पत्र, बैंक या डाकघर पासबुक",
+          gu: "વીજળી, પાણી, ગેસ કે ફોન બિલ (3 મહિનાથી જૂનું નહીં), મિલકત વેરાની પહોંચ (1 વર્ષથી જૂની નહીં), ભાડા કે લીઝ કરાર, ભારતીય પાસપોર્ટ, રેશન કાર્ડ, મતદાર ઓળખપત્ર, બેંક કે પોસ્ટ ઓફિસ પાસબુક",
         },
       },
+    ],
+    optional: [
       {
-        id: "identity",
-        title: { en: "Proof of identity", hi: "पहचान का प्रमाण", gu: "ઓળખનો પુરાવો" },
-        accepts: { en: "PAN card, Passport, Voter ID", hi: "पैन कार्ड, पासपोर्ट, मतदाता पहचान पत्र", gu: "પાન કાર્ડ, પાસપોર્ટ, મતદાર ઓળખપત્ર" },
-        fromIdentityPhoto: true,
+        id: "mobile",
+        title: {
+          en: "Mobile number registered with Aadhaar (only to update online)",
+          hi: "आधार में दर्ज मोबाइल नंबर (सिर्फ़ ऑनलाइन अपडेट के लिए)",
+          gu: "આધારમાં નોંધાયેલ મોબાઇલ નંબર (ફક્ત ઓનલાઇન અપડેટ માટે)",
+        },
       },
     ],
-    optional: [],
   },
   "voter-id": {
     serviceId: "voter-id",
-    source: "checklists/voter-id.md",
+    sources: [
+      { title: "Guidelines for filling Form 6 (ECI)", url: "https://voters.eci.gov.in/guidelines/Form-6_en.pdf" },
+      { title: "Electoral roll FAQ (ECI)", url: "https://www.eci.gov.in/Documents/Final-ER-FAQ.pdf" },
+    ],
     required: [
       {
+        id: "photo",
+        title: {
+          en: "A recent passport-size colour photograph (4.5 × 3.5 cm, white background)",
+          hi: "हाल की पासपोर्ट साइज़ रंगीन फ़ोटो (4.5 × 3.5 सेमी, सफ़ेद पृष्ठभूमि)",
+          gu: "તાજેતરનો પાસપોર્ટ સાઇઝ રંગીન ફોટો (4.5 × 3.5 સેમી, સફેદ પૃષ્ઠભૂમિ)",
+        },
+      },
+      {
         id: "age",
-        title: { en: "Proof of age (18 or older)", hi: "आयु का प्रमाण (18 वर्ष या अधिक)", gu: "ઉંમરનો પુરાવો (18 કે તેથી વધુ)" },
-        accepts: {
-          en: "Birth certificate, 10th marksheet, PAN card",
-          hi: "जन्म प्रमाण पत्र, 10वीं की मार्कशीट, पैन कार्ड",
-          gu: "જન્મ પ્રમાણપત્ર, ધોરણ 10ની માર્કશીટ, પાન કાર્ડ",
+        title: {
+          en: "Self-attested copy of an age proof listed in Form 6",
+          hi: "फ़ॉर्म 6 में दिए गए किसी आयु प्रमाण की स्व-सत्यापित प्रति",
+          gu: "ફોર્મ 6માં આપેલા કોઈ ઉંમરના પુરાવાની સ્વ-પ્રમાણિત નકલ",
         },
       },
       {
         id: "residence",
-        title: { en: "Proof of residence", hi: "निवास का प्रमाण", gu: "રહેઠાણનો પુરાવો" },
-        accepts: {
-          en: "Utility bill, Indian passport, Bank passbook",
-          hi: "उपयोगिता बिल, भारतीय पासपोर्ट, बैंक पासबुक",
-          gu: "યુટિલિટી બિલ, ભારતીય પાસપોર્ટ, બેંક પાસબુક",
+        title: {
+          en: "Self-attested copy of a proof of residence listed in Form 6 (in your, your parents' or spouse's name)",
+          hi: "फ़ॉर्म 6 में दिए गए किसी निवास प्रमाण की स्व-सत्यापित प्रति (आपके, माता-पिता या पति/पत्नी के नाम पर)",
+          gu: "ફોર્મ 6માં આપેલા કોઈ રહેઠાણના પુરાવાની સ્વ-પ્રમાણિત નકલ (તમારા, માતા-પિતા કે પતિ/પત્નીના નામે)",
         },
       },
+    ],
+    optional: [
       {
-        id: "photo",
-        title: { en: "A recent passport-size colour photograph", hi: "हाल की पासपोर्ट साइज़ रंगीन फ़ोटो", gu: "તાજેતરનો પાસપોર્ટ સાઇઝ રંગીન ફોટો" },
+        id: "aadhaar",
+        title: {
+          en: "Aadhaar number (asked for in Form 6; you can say you do not have one)",
+          hi: "आधार नंबर (फ़ॉर्म 6 में पूछा जाता है; न हो तो यह लिख सकते हैं)",
+          gu: "આધાર નંબર (ફોર્મ 6માં પૂછાય છે; ન હોય તો એમ લખી શકો)",
+        },
       },
     ],
-    optional: [],
   },
 };
 

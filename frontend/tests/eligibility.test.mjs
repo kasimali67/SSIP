@@ -7,10 +7,23 @@ import { EMPTY_ANSWERS, evaluateEligibility, isComplete } from "../lib/eligibili
 
 const ids = (list) => list.map((item) => `${item.serviceId}:${item.reason}`).sort();
 
-test("adult in Gujarat with no documents matches voter ID, PAN and a new ration card", () => {
+// Rules follow the official pages since Phase 7 (see lib/eligibility.ts): Instant e-PAN needs
+// Aadhaar and is not for minors; no official renewal page, so an existing ration card is "not now".
+test("adult in Gujarat with no documents matches voter ID and a new ration card; e-PAN needs Aadhaar first", () => {
   const result = evaluateEligibility({ age: "18to59", gujarat: "yes", has: [], moved: "no", foodGrain: "yes" });
-  assert.deepEqual(ids(result.matches), ["pan-apply:panMissing", "ration-card:rationNew", "voter-id:voterAdult"]);
-  assert.deepEqual(result.notNow, []);
+  assert.deepEqual(ids(result.matches), ["ration-card:rationNew", "voter-id:voterAdult"]);
+  assert.deepEqual(ids(result.notNow), ["pan-apply:panNeedsAadhaar"]);
+});
+
+test("adult with Aadhaar and no PAN matches Instant e-PAN", () => {
+  const result = evaluateEligibility({ age: "18to59", gujarat: "yes", has: ["aadhaar", "voter"], moved: "no", foodGrain: "no" });
+  assert.deepEqual(ids(result.matches), ["pan-apply:panMissing"]);
+});
+
+test("under 18 is not offered Instant e-PAN (minors are not eligible)", () => {
+  const result = evaluateEligibility({ age: "under18", gujarat: "yes", has: ["aadhaar"], moved: "no", foodGrain: "no" });
+  assert.ok(result.notNow.some((item) => item.serviceId === "pan-apply" && item.reason === "panMinor"));
+  assert.ok(!result.matches.some((item) => item.serviceId === "pan-apply"));
 });
 
 test("under 18 is told voter ID is not yet possible", () => {
@@ -25,9 +38,10 @@ test("Aadhaar holder who moved house gets the Aadhaar address update", () => {
   assert.deepEqual(ids(result.notNow), ["ration-card:rationNotNeeded"]);
 });
 
-test("existing ration card means renewal, not a new card", () => {
+test("existing ration card is never a new card; the household is told to ask the office", () => {
   const result = evaluateEligibility({ age: "18to59", gujarat: "yes", has: ["ration", "pan", "voter"], moved: "no", foodGrain: "yes" });
-  assert.deepEqual(result.matches, [{ serviceId: "ration-card", kind: "renew", reason: "rationRenew" }]);
+  assert.deepEqual(result.matches, []);
+  assert.deepEqual(ids(result.notNow), ["ration-card:rationHave"]);
 });
 
 test("outside Gujarat the ration card is not covered", () => {

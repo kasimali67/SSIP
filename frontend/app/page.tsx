@@ -27,7 +27,7 @@ import { Card } from "@/components/ui/card";
 import { useFeatures } from "@/lib/features";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
-import { SERVICES, serviceKeys } from "@/lib/services";
+import { SERVICES, documentsNeeded, serviceKeys } from "@/lib/services";
 
 // Faint Gujarati / Devanagari letters behind the desktop hero phone (5% opacity, CSS .hero-glyphs).
 const GLYPH_SET = "અકગજતપમરસહवकगजतपमरसहAE".split("");
@@ -193,7 +193,7 @@ export default function HomePage() {
                   <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
                     <span className="inline-flex items-center gap-2 text-small font-semibold text-ink">
                       <FileText aria-hidden className="size-5 text-primary" />
-                      {t("home.services.docs", { n: service.documentsNeeded })}
+                      {t(documentsNeeded(service.id) === 1 ? "home.services.docsOne" : "home.services.docs", { n: documentsNeeded(service.id) })}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-small font-bold text-primary">
                       {t("home.services.start")}

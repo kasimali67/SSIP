@@ -189,12 +189,26 @@ function ChecklistView({ serviceId }: { serviceId: ServiceId }) {
           </section>
         ) : null}
 
-        <p className="flex items-start gap-2 text-small text-muted">
+        <div className="flex items-start gap-2 text-small text-muted">
           <FileText aria-hidden className="mt-0.5 size-5 shrink-0" />
-          <span>
-            {t("checklist.source")} <span lang="en">({checklist.source})</span>
-          </span>
-        </p>
+          <div className="min-w-0">
+            <p>{t("checklist.source")}</p>
+            <ul className="mt-1 flex flex-col gap-1">
+              {checklist.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center break-words font-semibold text-primary underline underline-offset-2"
+                  >
+                    {source.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         <BottomActionBar>{actions}</BottomActionBar>
       </div>

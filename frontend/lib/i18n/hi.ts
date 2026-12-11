@@ -48,6 +48,7 @@ export const hi: Dictionary = {
   "home.how.3.body": "कुछ भी पूछें। हर जवाब के साथ वह नियम दिखता है जिससे जवाब आया।",
   "home.services.title": "सेवा चुनें",
   "home.services.docs": "{n} दस्तावेज़ चाहिए",
+  "home.services.docsOne": "{n} दस्तावेज़ चाहिए",
   "home.services.issuedBy": "जारी करने वाला: {authority}",
   "home.services.start": "शुरू करें",
   "home.phone.caption": "नमूना डेटा के साथ उदाहरण स्क्रीन",
@@ -204,8 +205,8 @@ export const hi: Dictionary = {
   "ask.suggestions": "यह भी पूछ सकते हैं",
   // Demo-story questions (Phase 4); answers are saved in backend/data/demo_cache. TODO native review
   "ask.suggest.1": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
-  "ask.suggest.2": "राशन कार्ड के नवीनीकरण में कितना समय लगता है?",
-  "ask.suggest.3": "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?",
+  "ask.suggest.2": "नया राशन कार्ड बनने में कितना समय लगता है?", // TODO native review
+  "ask.suggest.3": "नए राशन कार्ड की फ़ीस कितनी है?", // TODO native review
   "ask.thinking": "जवाब ढूँढ रहे हैं…",
   "ask.error": "सहायक अभी जवाब नहीं दे सका। इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
   "ask.rateLimited": "एक मिनट में बहुत अधिक प्रश्न। कृपया एक मिनट रुककर फिर से प्रयास करें।",
@@ -314,7 +315,7 @@ export const hi: Dictionary = {
   "checklist.needed": "चाहिए",
   "checklist.print": "प्रिंट / PDF के रूप में सहेजें",
   "checklist.share": "WhatsApp पर भेजें",
-  "checklist.source": "इस सेवा की प्रक्रिया के नोट्स से (डेमो सूची)। सूची हमेशा कार्यालय में पक्की करें।",
+  "checklist.source": "नीचे दिए गए आधिकारिक पेज से लिया गया। नियम बदल सकते हैं, इसलिए सूची कार्यालय में पक्की करें।", // TODO native review
   "checklist.share.heading": "{service}: तैयार रखने वाले दस्तावेज़",
   "checklist.share.footer": "EnigmaDoc से (डेमो)। यह सरकारी वेबसाइट नहीं है। सूची कार्यालय में पक्की करें।",
 
@@ -347,20 +348,21 @@ export const hi: Dictionary = {
   "elig.results.none": "इस डेमो की कोई सेवा आपके उत्तरों से मेल नहीं खाती।",
   "elig.kind.apply": "आप आवेदन कर सकते हैं",
   "elig.kind.update": "अपडेट ज़रूरी",
-  "elig.kind.renew": "समय पर नवीनीकरण करें",
   "elig.docs": "तैयार रखने वाले दस्तावेज़",
   "elig.notNow.title": "अभी आपके लिए नहीं",
   "elig.reason.voterAdult": "आपकी उम्र 18 या अधिक है और आपके पास अभी मतदाता पहचान पत्र नहीं है।",
   "elig.reason.voterUnder18": "मतदाता पहचान पत्र के लिए 18 वर्ष या अधिक उम्र का प्रमाण चाहिए।",
-  "elig.reason.panMissing": "आपके पास अभी पैन कार्ड नहीं है।",
+  "elig.reason.panMissing": "आपके पास अभी पैन कार्ड नहीं है, और आधार है।", // TODO native review
+  "elig.reason.panMinor": "इंस्टेंट ई-पैन 18 साल से कम उम्र वालों के लिए नहीं है।", // TODO native review
+  "elig.reason.panNeedsAadhaar": "इंस्टेंट ई-पैन के लिए मान्य आधार नंबर और उससे जुड़ा मोबाइल नंबर चाहिए।", // TODO native review
   "elig.reason.aadhaarMoved": "आपने पता बदला है, इसलिए आधार कार्ड पर पता अपडेट करना पड़ सकता है।",
   "elig.reason.rationNew": "गुजरात में आपके परिवार के पास राशन कार्ड नहीं है और राशन चाहिए।",
-  "elig.reason.rationRenew": "आपके पास राशन कार्ड है। समाप्त होने से पहले नवीनीकरण करें; 30 दिन पहले शुरू करें।",
+  "elig.reason.rationHave": "आपके पास पहले से राशन कार्ड है। बदलाव के लिए अपने मामलतदार कार्यालय से पूछें।", // TODO native review
   "elig.reason.rationOutsideGujarat": "यह डेमो केवल गुजरात का राशन कार्ड दिखाता है।",
   "elig.reason.rationNotNeeded": "आपके परिवार को अभी राशन नहीं चाहिए।",
   "elig.openChecklist": "दस्तावेज़ सूची",
   "elig.start": "शुरू करें",
-  "elig.sourceRule": "नियम प्रक्रिया नोट {file} से",
+  "elig.sourceRule": "नियम का स्रोत: {page}", // TODO native review
   "elig.sourceSite": "सरकारी वेबसाइट",
   "elig.restart": "फिर से शुरू करें",
   "elig.privacy": "आपके उत्तर इसी स्क्रीन पर रहते हैं। कुछ भी सहेजा या भेजा नहीं जाता।",

@@ -1,8 +1,8 @@
 /**
  * Eligibility helper rules (round 2, feature `eligibility`). Plain typed data and one pure
- * function: no LLM, no network. Every rule is written from the procedure notes the assistant
- * answers from (backend/data/checklists/*.md); `source` names that file and the official
- * site it cites. The result is a guide, never an official decision.
+ * function: no LLM, no network. Every rule is written from an official page in the knowledge
+ * base the assistant answers from (backend/data/kb/); `ELIGIBILITY_SOURCES` links that page.
+ * The result is a guide, never an official decision.
  *
  * This file has no runtime imports so `node --experimental-strip-types --test` can load it
  * (frontend/tests/eligibility.test.mjs).
@@ -33,31 +33,36 @@ export const YES_NO_OPTIONS: readonly YesNo[] = ["yes", "no"];
 export const EMPTY_ANSWERS: EligibilityAnswers = { age: null, gujarat: null, has: null, moved: null, foodGrain: null };
 
 /** What the person can do for a service. */
-export type MatchKind = "apply" | "update" | "renew";
+export type MatchKind = "apply" | "update";
 
 /** Reason keys; their text lives in the dictionaries under `elig.reason.<key>`. */
 export type ReasonKey =
   | "voterAdult"
   | "voterUnder18"
   | "panMissing"
+  | "panMinor"
+  | "panNeedsAadhaar"
   | "aadhaarMoved"
   | "rationNew"
-  | "rationRenew"
+  | "rationHave"
   | "rationOutsideGujarat"
   | "rationNotNeeded";
 
 export interface ServiceSource {
-  /** Procedure note in backend/data/checklists/. */
-  file: string;
-  /** Official site named in that note's front matter. */
+  /** Title of the official page the rule comes from. */
+  title: string;
+  /** The page itself (also in backend/data/kb/<service>/). */
   url: string;
 }
 
 export const ELIGIBILITY_SOURCES: Record<ServiceId, ServiceSource> = {
-  "voter-id": { file: "checklists/voter-id.md", url: "https://voters.eci.gov.in/" },
-  "pan-apply": { file: "checklists/pan-apply.md", url: "https://www.incometax.gov.in/" },
-  "aadhaar-update": { file: "checklists/aadhaar-update.md", url: "https://uidai.gov.in/" },
-  "ration-card": { file: "checklists/ration-card.md", url: "https://www.digitalgujarat.gov.in/" },
+  "voter-id": { title: "Electoral roll FAQ (ECI)", url: "https://www.eci.gov.in/Documents/Final-ER-FAQ.pdf" },
+  "pan-apply": {
+    title: "Instant e-PAN (Income Tax e-Filing help)",
+    url: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan",
+  },
+  "aadhaar-update": { title: "Updating Data on Aadhaar (UIDAI)", url: "https://uidai.gov.in/en/updating-data-on-aadhaar" },
+  "ration-card": { title: "નવું રેશન કાર્ડ મેળવવા બાબત (Collectorate Ahmedabad)", url: "https://ahmedabad.gujarat.gov.in/new-ration-card" },
 };
 
 export interface EligibilityMatch {
@@ -81,14 +86,16 @@ export function isComplete(answers: EligibilityAnswers): boolean {
 }
 
 /**
- * Rules (each line cites its source note):
- * - voter-id.md: proof of age "18+" is required, so under 18 is "not yet".
- * - pan-apply.md: anyone without a PAN card can apply (the note sets no age limit).
- * - aadhaar-update.md: the update needs a new proof of address, so it matches people who
- *   have Aadhaar and moved house.
- * - ration-card.md / ration-card-renewal.md (Gujarat, digitalgujarat.gov.in): a new card for
- *   households in Gujarat that want subsidised food grain and have no card; renewal for
- *   households that already have one.
+ * Rules (each line cites its official page):
+ * - ECI electoral-roll FAQ: a citizen who has completed 18 years on a qualifying date can be
+ *   enrolled, so under 18 is "not yet".
+ * - Instant e-PAN help: for an individual who has no PAN; a minor is not eligible; a valid
+ *   Aadhaar number with a linked mobile number is a prerequisite.
+ * - UIDAI "Updating Data on Aadhaar": the address can change after moving (migration), so the
+ *   update matches people who have Aadhaar and moved house.
+ * - Ahmedabad Collectorate "new ration card" (Gujarat): a new card for households in Gujarat
+ *   that want ration and have no card. No official renewal or change page is in the knowledge
+ *   base, so a household that already has a card is only told to ask the Mamlatdar office.
  */
 export function evaluateEligibility(answers: EligibilityAnswers): EligibilityResult {
   const has = new Set<HeldDocument>(answers.has ?? []);
@@ -102,7 +109,13 @@ export function evaluateEligibility(answers: EligibilityAnswers): EligibilityRes
   }
 
   if (answers.has !== null && !has.has("pan")) {
-    matches.push({ serviceId: "pan-apply", kind: "apply", reason: "panMissing" });
+    if (answers.age === "under18") {
+      notNow.push({ serviceId: "pan-apply", reason: "panMinor" });
+    } else if (!has.has("aadhaar")) {
+      notNow.push({ serviceId: "pan-apply", reason: "panNeedsAadhaar" });
+    } else if (answers.age !== null) {
+      matches.push({ serviceId: "pan-apply", kind: "apply", reason: "panMissing" });
+    }
   }
 
   if (has.has("aadhaar") && answers.moved === "yes") {
@@ -113,7 +126,7 @@ export function evaluateEligibility(answers: EligibilityAnswers): EligibilityRes
     notNow.push({ serviceId: "ration-card", reason: "rationOutsideGujarat" });
   } else if (answers.gujarat === "yes") {
     if (has.has("ration")) {
-      matches.push({ serviceId: "ration-card", kind: "renew", reason: "rationRenew" });
+      notNow.push({ serviceId: "ration-card", reason: "rationHave" });
     } else if (answers.foodGrain === "yes") {
       matches.push({ serviceId: "ration-card", kind: "apply", reason: "rationNew" });
     } else if (answers.foodGrain === "no") {

@@ -36,14 +36,14 @@ BACKEND_URL = os.environ.get("DEMO_BACKEND_URL", "http://127.0.0.1:8000")
 # (language, chip key or "refuse", question). Must match the UI chips character for character.
 DEMO_QUESTIONS: list[tuple[str, str, str]] = [
     ("en", "ask.suggest.1", "What documents do I need for a ration card?"),
-    ("en", "ask.suggest.2", "How long does a ration card renewal take?"),
-    ("en", "ask.suggest.3", "How do I add a family member to my ration card?"),
+    ("en", "ask.suggest.2", "How long does it take to get a new ration card?"),
+    ("en", "ask.suggest.3", "What is the fee for a new ration card?"),
     ("hi", "ask.suggest.1", "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?"),
-    ("hi", "ask.suggest.2", "राशन कार्ड के नवीनीकरण में कितना समय लगता है?"),
-    ("hi", "ask.suggest.3", "राशन कार्ड में परिवार के सदस्य का नाम कैसे जोड़ें?"),
+    ("hi", "ask.suggest.2", "नया राशन कार्ड बनने में कितना समय लगता है?"),
+    ("hi", "ask.suggest.3", "नए राशन कार्ड की फ़ीस कितनी है?"),
     ("gu", "ask.suggest.1", "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?"),
-    ("gu", "ask.suggest.2", "રેશન કાર્ડ રિન્યુ થવામાં કેટલો સમય લાગે?"),
-    ("gu", "ask.suggest.3", "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?"),
+    ("gu", "ask.suggest.2", "નવું રેશન કાર્ડ મળવામાં કેટલો સમય લાગે?"),
+    ("gu", "ask.suggest.3", "નવા રેશન કાર્ડની ફી કેટલી છે?"),
     ("en", "refuse", "Who won the cricket world cup in 2011?"),
 ]
 
@@ -53,12 +53,14 @@ async def check_retrieval() -> list[dict[str, object]]:
     from app.services.embeddings import get_embedding
     from app.services.rag_engine import select_relevant
     from app.services.retrieval import get_retriever
+    from app.services.retrieval.blend import CANDIDATE_POOL, blend
 
     settings = Settings(_env_file=None)  # type: ignore[call-arg]  # defaults only: no keys needed
     retriever = get_retriever(settings)
     rows: list[dict[str, object]] = []
     for lang, key, question in DEMO_QUESTIONS:
-        matches = await retriever.search(get_embedding(question), settings.rag_top_k)
+        pool = await retriever.search(get_embedding(question), max(settings.rag_top_k, CANDIDATE_POOL))
+        matches = blend(question, pool, settings.rag_top_k)  # same as the app (rag_engine._retrieve)
         kept = select_relevant(matches, settings.rag_max_distance, settings.rag_relative_margin)
         rows.append({
             "lang": lang,

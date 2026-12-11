@@ -48,6 +48,7 @@ export const gu: Dictionary = {
   "home.how.3.body": "કંઈ પણ પૂછો. દરેક જવાબ સાથે તે જે નિયમમાંથી આવ્યો તે દેખાય છે.",
   "home.services.title": "સેવા પસંદ કરો",
   "home.services.docs": "{n} દસ્તાવેજ જોઈએ",
+  "home.services.docsOne": "{n} દસ્તાવેજ જોઈએ",
   "home.services.issuedBy": "જારી કરનાર: {authority}",
   "home.services.start": "શરૂ કરો",
   "home.phone.caption": "નમૂના ડેટા સાથે ઉદાહરણ સ્ક્રીન",
@@ -204,8 +205,8 @@ export const gu: Dictionary = {
   "ask.suggestions": "આ પણ પૂછી શકો",
   // Demo-story questions (Phase 4); answers are saved in backend/data/demo_cache. TODO native review
   "ask.suggest.1": "રેશન કાર્ડ માટે કયા દસ્તાવેજ જોઈએ?",
-  "ask.suggest.2": "રેશન કાર્ડ રિન્યુ થવામાં કેટલો સમય લાગે?",
-  "ask.suggest.3": "રેશન કાર્ડમાં કુટુંબના સભ્યનું નામ કેવી રીતે ઉમેરવું?",
+  "ask.suggest.2": "નવું રેશન કાર્ડ મળવામાં કેટલો સમય લાગે?", // TODO native review
+  "ask.suggest.3": "નવા રેશન કાર્ડની ફી કેટલી છે?", // TODO native review
   "ask.thinking": "જવાબ શોધી રહ્યા છીએ…",
   "ask.error": "સહાયક હાલ જવાબ આપી શક્યો નહીં. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
   "ask.rateLimited": "એક મિનિટમાં ઘણા બધા પ્રશ્નો. કૃપા કરીને એક મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો.",
@@ -314,7 +315,7 @@ export const gu: Dictionary = {
   "checklist.needed": "જોઈએ છે",
   "checklist.print": "પ્રિન્ટ / PDF તરીકે સાચવો",
   "checklist.share": "WhatsApp પર મોકલો",
-  "checklist.source": "આ સેવાની પ્રક્રિયાની નોંધમાંથી (ડેમો યાદી). યાદી હંમેશાં કચેરીમાં ખાતરી કરો.",
+  "checklist.source": "નીચેના સત્તાવાર પેજ પરથી લીધેલું. નિયમો બદલાઈ શકે, તેથી યાદી કચેરીમાં ખાતરી કરો.", // TODO native review
   "checklist.share.heading": "{service}: તૈયાર રાખવાના દસ્તાવેજ",
   "checklist.share.footer": "EnigmaDoc તરફથી (ડેમો). આ સરકારી વેબસાઇટ નથી. યાદી કચેરીમાં ખાતરી કરો.",
 
@@ -347,20 +348,21 @@ export const gu: Dictionary = {
   "elig.results.none": "આ ડેમોની કોઈ સેવા તમારા જવાબો સાથે મેળ ખાતી નથી.",
   "elig.kind.apply": "તમે અરજી કરી શકો",
   "elig.kind.update": "સુધારો જરૂરી",
-  "elig.kind.renew": "સમયસર રિન્યુ કરો",
   "elig.docs": "તૈયાર રાખવાના દસ્તાવેજ",
   "elig.notNow.title": "હમણાં તમારા માટે નથી",
   "elig.reason.voterAdult": "તમારી ઉંમર 18 કે વધુ છે અને હજી મતદાર ઓળખપત્ર નથી.",
   "elig.reason.voterUnder18": "મતદાર ઓળખપત્ર માટે 18 કે વધુ ઉંમરનો પુરાવો જોઈએ.",
-  "elig.reason.panMissing": "તમારી પાસે હજી પાન કાર્ડ નથી.",
+  "elig.reason.panMissing": "તમારી પાસે હજી પાન કાર્ડ નથી, અને આધાર છે.", // TODO native review
+  "elig.reason.panMinor": "ઇન્સ્ટન્ટ ઇ-પાન 18 વર્ષથી નાની ઉંમરના લોકો માટે નથી.", // TODO native review
+  "elig.reason.panNeedsAadhaar": "ઇન્સ્ટન્ટ ઇ-પાન માટે માન્ય આધાર નંબર અને તેની સાથે જોડાયેલો મોબાઇલ નંબર જોઈએ.", // TODO native review
   "elig.reason.aadhaarMoved": "તમે સરનામું બદલ્યું છે, તેથી આધાર કાર્ડ પરનું સરનામું સુધારવું પડી શકે.",
   "elig.reason.rationNew": "ગુજરાતમાં તમારા કુટુંબ પાસે રેશન કાર્ડ નથી અને રેશન જોઈએ છે.",
-  "elig.reason.rationRenew": "તમારી પાસે રેશન કાર્ડ છે. મુદત પૂરી થાય તે પહેલાં રિન્યુ કરો; 30 દિવસ વહેલા શરૂ કરો.",
+  "elig.reason.rationHave": "તમારી પાસે રેશન કાર્ડ છે જ. ફેરફાર માટે તમારી મામલતદાર કચેરીમાં પૂછો.", // TODO native review
   "elig.reason.rationOutsideGujarat": "આ ડેમો ફક્ત ગુજરાતનું રેશન કાર્ડ બતાવે છે.",
   "elig.reason.rationNotNeeded": "તમારા કુટુંબને હમણાં રેશન નથી જોઈતું.",
   "elig.openChecklist": "દસ્તાવેજ યાદી",
   "elig.start": "શરૂ કરો",
-  "elig.sourceRule": "નિયમ પ્રક્રિયા નોંધ {file} માંથી",
+  "elig.sourceRule": "નિયમનો સ્ત્રોત: {page}", // TODO native review
   "elig.sourceSite": "સરકારી વેબસાઇટ",
   "elig.restart": "ફરી શરૂ કરો",
   "elig.privacy": "તમારા જવાબો આ સ્ક્રીન પર જ રહે છે. કંઈ સાચવાતું કે મોકલાતું નથી.",

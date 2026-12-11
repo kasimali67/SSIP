@@ -43,7 +43,6 @@ const QUESTION_KEYS: Record<QuestionId, TranslationKey> = {
 const KIND_KEYS: Record<EligibilityMatch["kind"], TranslationKey> = {
   apply: "elig.kind.apply",
   update: "elig.kind.update",
-  renew: "elig.kind.renew",
 };
 
 function OptionRow({
@@ -192,7 +191,7 @@ function MatchCard({ match, index }: { match: EligibilityMatch; index: number })
           ) : null}
         </div>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-caption text-muted">
-          <span>{t("elig.sourceRule", { file: source.file })}</span>
+          <span>{t("elig.sourceRule", { page: source.title })}</span>
           <a
             href={source.url}
             target="_blank"
