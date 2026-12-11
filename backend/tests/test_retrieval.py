@@ -159,11 +159,11 @@ def test_pgvector_retriever_database_error_is_retrieval_unavailable() -> None:
 
 @pytest.fixture(scope="module")
 def real_index(tmp_path_factory: pytest.TempPathFactory) -> LocalVectorIndex:
-    """The real multilingual model over the repo's checklists (model cached in data/models)."""
+    """The real multilingual model over the retired demo checklists, kept as test fixtures (model cached in data/models)."""
     from app.services.embeddings import get_embedder
 
     index = LocalVectorIndex(
-        source_dirs=[BACKEND / "data" / "checklists"],
+        source_dirs=[BACKEND / "tests" / "fixtures" / "checklists"],
         index_dir=tmp_path_factory.mktemp("index"),
         embedder=get_embedder(),
     )

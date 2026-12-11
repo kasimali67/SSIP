@@ -92,7 +92,7 @@ def test_chain_stream_falls_back_only_before_the_first_piece() -> None:
 
 @pytest.fixture
 def stream_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
-    shutil.copytree(BACKEND / "data" / "checklists", tmp_path / "checklists")
+    shutil.copytree(BACKEND / "tests" / "fixtures" / "checklists", tmp_path / "checklists")
     env = {
         "APP_PROFILE": "demo",
         "FEATURE_PRESET": "round2",

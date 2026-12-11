@@ -17,10 +17,11 @@ from app.services.embeddings import get_embedding
 from app.services.llm import LLMResult, build_llm_chain
 from app.services.llm_client import chat_text_result
 from app.services.retrieval import RetrievedChunk, get_retriever
+from app.services.retrieval.blend import CANDIDATE_POOL, blend
 
 DEFAULT_MATCH_COUNT = 5
 NO_INFO_MESSAGE = (
-    "No information is available in the indexed checklists to answer this question."
+    "No information is available in the indexed official pages to answer this question."
 )
 # The model replies with exactly this marker when the context does not answer the question;
 # the answer is then reported as not found (the UI shows its "could not find" card).
@@ -87,9 +88,11 @@ def _source_details(relevant: list[Any]) -> list[dict[str, str]]:
 
 
 async def _retrieve(question: str) -> tuple[list[Any], list[Any]]:
+    """Dense candidates, re-ranked with the service-name keyword signal (blend.py), then thresholds."""
     embedding = await run_in_threadpool(get_embedding, question)
     settings = get_settings()
-    matches = await similarity_search(embedding, settings.rag_top_k)
+    candidates = await similarity_search(embedding, max(settings.rag_top_k, CANDIDATE_POOL))
+    matches = blend(question, candidates, settings.rag_top_k)
     return matches, select_relevant(matches, max_cosine_distance(), settings.rag_relative_margin)
 
 

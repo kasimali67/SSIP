@@ -1,4 +1,4 @@
-"""Build the retrieval index from backend/data/kb and backend/data/checklists.
+"""Build the retrieval index from backend/data/kb (official pages) and the optional CHECKLISTS_DIR.
 
 Usage (from backend/):
   python -m scripts.ingest_documents --target local      # demo: rebuild data/index/

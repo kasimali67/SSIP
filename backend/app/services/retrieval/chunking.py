@@ -3,7 +3,9 @@
 Sources:
   backend/data/kb/**/*.md        official pages as markdown with front-matter
                                  (title, source_url, fetched_at, language, service)
-  backend/data/checklists/*.md   older demo checklists (no front-matter)
+  CHECKLISTS_DIR (optional)      extra notes; the old demo checklists were retired in
+                                 Phase 7 and are now test fixtures only
+  A document with `status: retired` in its front-matter is never indexed.
 
 Chunks are short (the multilingual embedding model was trained on ~128-token inputs)
 and each carries its document title, so a chunk still makes sense on its own.
@@ -15,7 +17,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-CHUNKER_VERSION = "2"
+from app.services.retrieval.blend import SERVICE_LABELS
+
+# 3: knowledge-base chunks carry a service label in English, Hindi and Gujarati (blend.py).
+CHUNKER_VERSION = "3"
 MAX_CHUNK_CHARS = 700
 OVERLAP_CHARS = 120
 
@@ -116,9 +121,11 @@ def chunk_document(document: SourceDocument) -> list[Chunk]:
     if current:
         chunks.append(current)
     meta = document.meta
+    label = SERVICE_LABELS.get(meta.get("service", ""), "")
+    header = f"{document.title}\n{label}" if label else document.title
     return [
         Chunk(
-            content=f"{document.title}\n{text}" if not text.startswith(f"# {document.title}") else text,
+            content=f"{header}\n{text}" if not text.startswith(f"# {document.title}") else (f"{label}\n{text}" if label else text),
             source=document.source,
             title=document.title,
             source_url=meta.get("source_url", ""),

@@ -58,7 +58,7 @@ def test_saved_demo_replays_are_never_cached(monkeypatch: pytest.MonkeyPatch) ->
 
 @pytest.fixture
 def cache_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    shutil.copytree(BACKEND / "data" / "checklists", tmp_path / "checklists")
+    shutil.copytree(BACKEND / "tests" / "fixtures" / "checklists", tmp_path / "checklists")
     env = {
         "APP_PROFILE": "demo",
         "FEATURE_PRESET": "round2",

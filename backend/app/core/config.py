@@ -150,6 +150,8 @@ class Settings(BaseSettings):
     # a large value such as 1 disables it).
     rag_relative_margin: float | None = 0.08
     kb_dir: str = "data/kb"
+    # Optional extra folder of notes to index. The old demo checklists were retired in Phase 7
+    # (now test fixtures in tests/fixtures/checklists); a missing folder is skipped.
     checklists_dir: str = "data/checklists"
     index_dir: str = "data/index"
 

@@ -25,7 +25,7 @@ FAKE_GEMINI_KEY = "fake-gemini-key-for-tests"
 
 @pytest.fixture
 def demo_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[dict[str, Path]]:
-    shutil.copytree(BACKEND / "data" / "checklists", tmp_path / "data" / "checklists")
+    shutil.copytree(BACKEND / "tests" / "fixtures" / "checklists", tmp_path / "data" / "checklists")
     paths = {
         "db": tmp_path / "data" / "demo.db",
         "index": tmp_path / "data" / "index",
