@@ -539,3 +539,57 @@ Live AI calls in this phase: 4 (the screenshot answers). No paid service was use
 - The Collectorate pages describe Ahmedabad district's procedure; other districts may differ.
 - The saved demo answers were removed because they cited the retired checklists. They are re-recorded in Phase 9.
 - Needs native review: the Hindi/Gujarati keywords and service labels in `blend.py`, the Hindi/Gujarati checklist text not copied from the official page, the new eligibility reasons, the new Ask-page suggestions and `checklist.source`.
+
+## Phase 8 — Evaluation and Impact page (2026-12-11)
+
+### What was built
+- An evaluation set of 103 questions in `backend/eval/questions.jsonl`: 37 English, 33 Hindi, 33 Gujarati. 88 have an answer in the official pages and 15 do not (14.6%). Each answerable question names the official page that holds the answer and the key fact the answer must contain. The Hindi and Gujarati questions are marked for native review.
+- `backend/eval/run_rag_eval.py` measures the search on all 103 questions without any API call (dense search alone and the blended search the app uses), and sends the 18 questions marked "live" to the running app to check the full answer. Results are saved with the date in `backend/eval/results/2026-12-11.json` and `.md`.
+- `backend/eval/run_ocr_eval.py` makes 50 clearly fake SPECIMEN identity cards (English, Hindi, Gujarati; 12 clear, 14 tilted, 12 blurred, 12 dark) and measures how often name, date of birth, gender and the last 4 ID digits are read correctly. Results: `backend/eval/results/2026-12-11-ocr.json` and `.md`.
+- The OCR evaluation found a real bug: the straightening step turned tilted photos the wrong way and doubled the tilt. It is fixed and covered by a new test. The run before the fix is kept (`2026-12-11-ocr-before-deskew-fix.*`).
+- A new Impact page (`/impact`, round 2 only) shows how the system works, how data is protected, the latest evaluation tables with date and size, the answer-rating counts and the current system status. Its data comes from a new `GET /api/impact` endpoint that reads only the dated result files, so the page cannot show a figure that no script produced.
+
+### Results (run 2026-12-11; every figure is from the files above)
+| Search (all 103 questions, no API calls) | Right page first | Right page in top 5 | MRR |
+|---|---|---|---|
+| Dense search only | 72.7% | 84.1% | 0.773 |
+| Blended search (used by the app) | 81.8% | 89.8% | 0.850 |
+| Blended, English / Hindi / Gujarati | 90.6% / 85.7% / 67.9% | 96.9% / 92.9% / 78.6% | 0.930 / 0.893 / 0.717 |
+
+- Search time: median 12-13 ms per question on the laptop.
+- Of the 15 questions the pages cannot answer, 4 (26.7%) were stopped before the AI because no page was close enough; the AI must decline the other 11.
+- Live answers (18 questions, 6 per language, Groq): 16 answers from the model and 2 stopped before it. The key fact was in the answer for 13 of 15 answerable questions (86.7%; English 5/5, Hindi 5/5, Gujarati 3/5). All 3 unanswerable questions got the "not in the official pages" reply. Median answer time 1,093 ms, 90th percentile 1,724 ms.
+- OCR (Tesseract, 50 cards, after the fix): all four fields right on 88% of cards (64% before the fix). Name 92%, date of birth 98%, gender 98%, ID last 4 98%. Clear and dark cards 100%, tilted 92.9%, blurred 58.3%. 4 values were read wrongly and all 4 were marked "please check".
+- 4 cards went through the running app's own reading chain. Gemini vision did not answer, so Tesseract read three and the labelled demo fixture answered for one.
+
+### Files changed
+- New: `backend/eval/questions.jsonl`, `backend/eval/run_rag_eval.py`, `backend/eval/run_ocr_eval.py`, `backend/eval/results/` (4 result files and 4 tables), `backend/app/schemas/impact.py`, `backend/app/services/impact.py`, `backend/app/routes/impact.py`, `frontend/app/impact/page.tsx`, `backend/scripts/deskew_probe.py`, `backend/scripts/phase8_screens.py`, tests `test_eval_metrics.py`, `test_ocr_deskew.py`, `test_impact.py`.
+- Changed: `backend/app/services/ocr_engine.py` (deskew fix), `backend/app/main.py`, `backend/scripts/verify_ui.py` (audits `/impact`), `frontend/lib/api.ts`, `frontend/app/page.tsx`, `frontend/components/shell/SiteFooter.tsx`, dictionaries, `docs/DECISIONS.md`.
+
+### How to demo it
+1. `powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1 -Preset round2 -GroqFirst -NoBrowser`
+2. Open http://localhost:3000/impact (or "How well it works" in the footer or the home page's "More help").
+3. Re-run the numbers: `backend/.venv/Scripts/python -I backend/eval/run_rag_eval.py` (no API calls; add `--live` for the 18 live answers) and `backend/.venv/Scripts/python -I backend/eval/run_ocr_eval.py --max-gemini 0`.
+
+### Screenshots
+- `docs/screenshots/phase8/`: the Impact page in EN/HI/GU at 390 and 1440 px, and the home "More help" links. Checks are in `phase8_run.json` (0 px overflow, both tables present, no console errors).
+
+### Test results (run 2026-12-11)
+| Check | Result |
+|---|---|
+| Backend `pytest -q` | 172 passed |
+| Frontend `npx tsc --noEmit` | no errors |
+| Frontend `npm run lint` | no warnings or errors |
+| Frontend `npm run build` | built (Next.js 15.5.29) |
+| Frontend rule tests (`node --test`) | 15 passed |
+| Layout audit (`verify_ui.py --quick`) | all 35 screens OK (now includes `/impact`) |
+
+Real API calls in this phase: 16 Groq answers and 4 OCR requests to the running app (20 in total). No paid service was used.
+
+### Open issues
+- Gujarati questions are the weakest (78.6% right page in top 5). 9 answerable questions missed their page; most went to the long electoral-roll FAQ or the scholarship FAQ. The search was deliberately not tuned on these test questions.
+- 11 of 15 unanswerable questions still reach the AI, which then has to decline. In the live sample it always did, but that sample is small.
+- Blurred photos are the hardest case for Tesseract (58.3% of cards fully right). Hindi and Gujarati language data for Tesseract is not installed on the laptop.
+- Gemini vision was not available during the OCR run (the free-tier quota problem noted in PLAN.md), so there is no Gemini OCR figure.
+- The OCR cards are clean computer images with added distortions, not phone photos; real-world accuracy will be lower.
+- Needs native review: the 66 Hindi/Gujarati evaluation questions, the Hindi/Gujarati card labels in `run_ocr_eval.py`, and the Impact page strings.
