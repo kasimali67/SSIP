@@ -1,0 +1,3349 @@
+{
+  "meta": {
+    "date": "2026-12-11",
+    "run_at": "2026-12-11T05:06:02+00:00",
+    "commit": "97830f0",
+    "n_cards": 50,
+    "seed": 2026,
+    "per_language": {
+      "en": 17,
+      "hi": 17,
+      "gu": 16
+    },
+    "per_condition": {
+      "clean": 12,
+      "rotated": 14,
+      "blurred": 12,
+      "dark": 12
+    },
+    "tesseract_installed_langs": [
+      "eng",
+      "osd"
+    ],
+    "rescored_at": "2026-12-11T05:06:11+00:00"
+  },
+  "runs": {
+    "tesseract (eng+hin+guj requested)": {
+      "n": 50,
+      "summary": {
+        "all": {
+          "cards": 50,
+          "read": 50,
+          "errors": 0,
+          "name": 0.92,
+          "dob": 0.98,
+          "gender": 0.98,
+          "id_last4": 0.98,
+          "all_fields": 0.88,
+          "wrong_values": 4,
+          "wrong_not_flagged": 0,
+          "ms_median": 215.89999999999998
+        },
+        "lang:en": {
+          "cards": 17,
+          "read": 17,
+          "errors": 0,
+          "name": 0.9411764705882353,
+          "dob": 0.9411764705882353,
+          "gender": 0.9411764705882353,
+          "id_last4": 1.0,
+          "all_fields": 0.8823529411764706,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 223.1
+        },
+        "lang:hi": {
+          "cards": 17,
+          "read": 17,
+          "errors": 0,
+          "name": 0.9411764705882353,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 0.9411764705882353,
+          "all_fields": 0.8823529411764706,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 208.3
+        },
+        "lang:gu": {
+          "cards": 16,
+          "read": 16,
+          "errors": 0,
+          "name": 0.875,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 0.875,
+          "wrong_values": 2,
+          "wrong_not_flagged": 0,
+          "ms_median": 214.75
+        },
+        "condition:clean": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 1.0,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 1.0,
+          "wrong_values": 0,
+          "wrong_not_flagged": 0,
+          "ms_median": 219.7
+        },
+        "condition:rotated": {
+          "cards": 14,
+          "read": 14,
+          "errors": 0,
+          "name": 0.9285714285714286,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 0.9285714285714286,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 215.39999999999998
+        },
+        "condition:blurred": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 0.75,
+          "dob": 0.9166666666666666,
+          "gender": 0.9166666666666666,
+          "id_last4": 0.9166666666666666,
+          "all_fields": 0.5833333333333334,
+          "wrong_values": 3,
+          "wrong_not_flagged": 0,
+          "ms_median": 216.35
+        },
+        "condition:dark": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 1.0,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 1.0,
+          "wrong_values": 0,
+          "wrong_not_flagged": 0,
+          "ms_median": 215.25
+        }
+      },
+      "rows": [
+        {
+          "card": "card-01",
+          "ms": 254.4,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-09-21",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "9380",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-02",
+          "ms": 205.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1998-10-15",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7367",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-03",
+          "ms": 208.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-06-07",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8414",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-04",
+          "ms": 217.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1996-06-03",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5062",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-05",
+          "ms": 204.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1973-08-14",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6970",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-06",
+          "ms": 229.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "2006-08-13",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8486",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-07",
+          "ms": 236.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1964-03-27",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7701",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-08",
+          "ms": 224.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "2006-04-28",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4112",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-09",
+          "ms": 222.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Trivedi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1992-05-18",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0151",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-10",
+          "ms": 228.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1991-10-15",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8376",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-11",
+          "ms": 208.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Trivedi",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1985-11-02",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4240",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-12",
+          "ms": 210.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-12-16",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6738",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-13",
+          "ms": 223.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1950-02-01",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4060",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-14",
+          "ms": 210.0,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1952-09-09",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2209",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-15",
+          "ms": 222.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1980-10-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5013",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-16",
+          "ms": 177.7,
+          "lines": 4,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Trivedi",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            },
+            "gender": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            },
+            "id_last4": {
+              "value": "0841",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-17",
+          "ms": 222.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1999-01-01",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8152",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-18",
+          "ms": 222.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1989-03-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8967",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-19",
+          "ms": 251.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1962-11-06",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7927",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-20",
+          "ms": 255.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Joseph Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1958-11-17",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3047",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-21",
+          "ms": 214.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-09-14",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8152",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-22",
+          "ms": 220.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1979-03-11",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1549",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-23",
+          "ms": 203.3,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Kiran Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1950-02-15",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0445",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-24",
+          "ms": 209.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1972-09-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3513",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-25",
+          "ms": 218.0,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1986-05-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1737",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-26",
+          "ms": 201.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1998-06-24",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1047",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-27",
+          "ms": 229.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Nelesh Parmar",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1960-05-09",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6791",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-28",
+          "ms": 269.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1956-04-01",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5160",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-29",
+          "ms": 207.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1990-11-23",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6981",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-30",
+          "ms": 210.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-06-28",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0387",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-31",
+          "ms": 224.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Nilesh Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1968-12-25",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8882",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-32",
+          "ms": 208.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1985-01-24",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5800",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-33",
+          "ms": 212.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1951-07-19",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3597",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-34",
+          "ms": 214.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Desa:",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1984-01-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4535",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-35",
+          "ms": 172.9,
+          "lines": 4,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1976-05-11",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            }
+          }
+        },
+        {
+          "card": "card-36",
+          "ms": 207.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specumen Farah Khan",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "2002-05-11",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7709",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-37",
+          "ms": 213.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-09-28",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3809",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-38",
+          "ms": 205.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1971-04-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5114",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-39",
+          "ms": 208.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Kiran Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1990-07-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6690",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-40",
+          "ms": 219.4,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1955-05-12",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8739",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-41",
+          "ms": 215.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "- Specimen Kiran Dsouza",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1969-10-02",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8335",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-42",
+          "ms": 215.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1959-12-13",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2657",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-43",
+          "ms": 213.2,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Nilesh Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1984-05-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "9927",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-44",
+          "ms": 234.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-06-26",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2685",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-45",
+          "ms": 222.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-11-23",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2526",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-46",
+          "ms": 247.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1965-03-04",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4301",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-47",
+          "ms": 233.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1991-02-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7470",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-48",
+          "ms": 216.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1955-02-25",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2758",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-49",
+          "ms": 226.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Trivedi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-09-11",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5139",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-50",
+          "ms": 210.1,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "2001-08-08",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6252",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        }
+      ]
+    },
+    "tesseract (eng only)": {
+      "n": 50,
+      "summary": {
+        "all": {
+          "cards": 50,
+          "read": 50,
+          "errors": 0,
+          "name": 0.92,
+          "dob": 0.98,
+          "gender": 0.98,
+          "id_last4": 0.98,
+          "all_fields": 0.88,
+          "wrong_values": 4,
+          "wrong_not_flagged": 0,
+          "ms_median": 208.95
+        },
+        "lang:en": {
+          "cards": 17,
+          "read": 17,
+          "errors": 0,
+          "name": 0.9411764705882353,
+          "dob": 0.9411764705882353,
+          "gender": 0.9411764705882353,
+          "id_last4": 1.0,
+          "all_fields": 0.8823529411764706,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 222.2
+        },
+        "lang:hi": {
+          "cards": 17,
+          "read": 17,
+          "errors": 0,
+          "name": 0.9411764705882353,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 0.9411764705882353,
+          "all_fields": 0.8823529411764706,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 204.0
+        },
+        "lang:gu": {
+          "cards": 16,
+          "read": 16,
+          "errors": 0,
+          "name": 0.875,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 0.875,
+          "wrong_values": 2,
+          "wrong_not_flagged": 0,
+          "ms_median": 209.89999999999998
+        },
+        "condition:clean": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 1.0,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 1.0,
+          "wrong_values": 0,
+          "wrong_not_flagged": 0,
+          "ms_median": 210.8
+        },
+        "condition:rotated": {
+          "cards": 14,
+          "read": 14,
+          "errors": 0,
+          "name": 0.9285714285714286,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 0.9285714285714286,
+          "wrong_values": 1,
+          "wrong_not_flagged": 0,
+          "ms_median": 216.65
+        },
+        "condition:blurred": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 0.75,
+          "dob": 0.9166666666666666,
+          "gender": 0.9166666666666666,
+          "id_last4": 0.9166666666666666,
+          "all_fields": 0.5833333333333334,
+          "wrong_values": 3,
+          "wrong_not_flagged": 0,
+          "ms_median": 203.85
+        },
+        "condition:dark": {
+          "cards": 12,
+          "read": 12,
+          "errors": 0,
+          "name": 1.0,
+          "dob": 1.0,
+          "gender": 1.0,
+          "id_last4": 1.0,
+          "all_fields": 1.0,
+          "wrong_values": 0,
+          "wrong_not_flagged": 0,
+          "ms_median": 206.2
+        }
+      },
+      "rows": [
+        {
+          "card": "card-01",
+          "ms": 211.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-09-21",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "9380",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-02",
+          "ms": 212.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1998-10-15",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7367",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-03",
+          "ms": 198.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-06-07",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8414",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-04",
+          "ms": 212.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1996-06-03",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5062",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-05",
+          "ms": 204.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1973-08-14",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6970",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-06",
+          "ms": 215.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "2006-08-13",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8486",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-07",
+          "ms": 234.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1964-03-27",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7701",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-08",
+          "ms": 204.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "2006-04-28",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4112",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-09",
+          "ms": 202.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Trivedi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1992-05-18",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0151",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-10",
+          "ms": 210.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1991-10-15",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8376",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-11",
+          "ms": 211.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Trivedi",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1985-11-02",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4240",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-12",
+          "ms": 201.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-12-16",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6738",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-13",
+          "ms": 225.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1950-02-01",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4060",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-14",
+          "ms": 204.9,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1952-09-09",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2209",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-15",
+          "ms": 216.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1980-10-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5013",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-16",
+          "ms": 173.1,
+          "lines": 4,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Trivedi",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            },
+            "gender": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            },
+            "id_last4": {
+              "value": "0841",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-17",
+          "ms": 205.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1999-01-01",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8152",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-18",
+          "ms": 214.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1989-03-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8967",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-19",
+          "ms": 223.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1962-11-06",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7927",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-20",
+          "ms": 203.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Joseph Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1958-11-17",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3047",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-21",
+          "ms": 204.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-09-14",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8152",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-22",
+          "ms": 232.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Arjun Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1979-03-11",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1549",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-23",
+          "ms": 203.0,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Kiran Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1950-02-15",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0445",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-24",
+          "ms": 219.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1972-09-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3513",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-25",
+          "ms": 205.6,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1986-05-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1737",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-26",
+          "ms": 200.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1998-06-24",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "1047",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-27",
+          "ms": 198.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Nelesh Parmar",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1960-05-09",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6791",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-28",
+          "ms": 225.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Patel",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1956-04-01",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5160",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-29",
+          "ms": 198.3,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Hetal Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1990-11-23",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6981",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-30",
+          "ms": 212.4,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-06-28",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "0387",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-31",
+          "ms": 216.4,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Nilesh Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1968-12-25",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8882",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-32",
+          "ms": 203.0,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1985-01-24",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5800",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-33",
+          "ms": 226.6,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1951-07-19",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3597",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-34",
+          "ms": 235.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Desa:",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1984-01-22",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4535",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-35",
+          "ms": 184.6,
+          "lines": 4,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1976-05-11",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": null,
+              "correct": false,
+              "flagged": true,
+              "missing": true
+            }
+          }
+        },
+        {
+          "card": "card-36",
+          "ms": 202.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specumen Farah Khan",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "2002-05-11",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7709",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-37",
+          "ms": 244.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1993-09-28",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "3809",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-38",
+          "ms": 204.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Vikram Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1971-04-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5114",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-39",
+          "ms": 203.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Kiran Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1990-07-05",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6690",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-40",
+          "ms": 222.2,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Desai",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1955-05-12",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8739",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-41",
+          "ms": 207.9,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "- Specimen Kiran Dsouza",
+              "correct": false,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1969-10-02",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "8335",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-42",
+          "ms": 212.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Ravi Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1959-12-13",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2657",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-43",
+          "ms": 202.6,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Nilesh Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1984-05-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "M",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "9927",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-44",
+          "ms": 212.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Farah Rana",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1977-06-26",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2685",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-45",
+          "ms": 220.8,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Asha Shah",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-11-23",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2526",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-46",
+          "ms": 216.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Dsouza",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "dob": {
+              "value": "1965-03-04",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "4301",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-47",
+          "ms": 200.1,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Joshi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1991-02-12",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "7470",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-48",
+          "ms": 207.7,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Sneha Parmar",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1955-02-25",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "2758",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-49",
+          "ms": 228.5,
+          "lines": 6,
+          "fields": {
+            "name": {
+              "value": "Specimen Pooja Trivedi",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "1982-09-11",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "5139",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        },
+        {
+          "card": "card-50",
+          "ms": 204.0,
+          "lines": 5,
+          "fields": {
+            "name": {
+              "value": "Specimen Meena Mehta",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            },
+            "dob": {
+              "value": "2001-08-08",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "gender": {
+              "value": "F",
+              "correct": true,
+              "flagged": true,
+              "missing": false
+            },
+            "id_last4": {
+              "value": "6252",
+              "correct": true,
+              "flagged": false,
+              "missing": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

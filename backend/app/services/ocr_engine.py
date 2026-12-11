@@ -17,13 +17,28 @@ def _clear_buffer(buffer: io.BytesIO) -> None:
         buffer.close()
 
 
+def skew_angle(gray: np.ndarray) -> float:
+    """Angle in degrees (-45..45] that cv2.getRotationMatrix2D needs to straighten the page.
+
+    minAreaRect wants (x, y) points; np.where gives (row, col), so the columns are swapped
+    first (feeding (row, col) mirrors the angle and doubled the skew instead of removing it).
+    OpenCV's angle convention changed across versions, so the result is folded into
+    (-45, 45] instead of relying on one convention.
+    """
+    rows, cols = np.where(gray < 200)
+    if rows.shape[0] < 10:
+        return 0.0
+    points = np.column_stack((cols, rows)).astype(np.float32)
+    angle = float(cv2.minAreaRect(points)[-1])
+    while angle > 45:
+        angle -= 90.0
+    while angle <= -45:
+        angle += 90.0
+    return angle
+
+
 def _deskew(gray: np.ndarray) -> np.ndarray:
-    dark_pixels = np.column_stack(np.where(gray < 200))
-    if dark_pixels.shape[0] < 10:
-        return gray
-    angle = cv2.minAreaRect(dark_pixels.astype(np.float32))[-1]
-    if angle < -45:
-        angle = 90.0 + angle
+    angle = skew_angle(gray)
     if abs(angle) < 0.1:
         return gray
     height, width = gray.shape[:2]
