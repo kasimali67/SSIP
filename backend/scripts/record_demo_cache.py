@@ -11,6 +11,7 @@ Usage, from the repo root:
     # 2. Live: start the backend with DEMO_CACHE_RECORD=true, then
     backend/.venv/Scripts/python backend/scripts/record_demo_cache.py --record
 
+Chips listed in NOT_SAVED (below) are skipped by --record unless named in --only.
 --record makes one real LLM call per question that matches official text (9 at most)
 and writes a summary (provider, fallback, found, sources, seconds) to
 docs/demo/recording-<date>.json. Answers themselves are written by the backend.
@@ -46,6 +47,16 @@ DEMO_QUESTIONS: list[tuple[str, str, str]] = [
     ("gu", "ask.suggest.3", "નવા રેશન કાર્ડની ફી કેટલી છે?"),
     ("en", "refuse", "Who won the cricket world cup in 2011?"),
 ]
+
+# Chips whose saved answer was removed and is not re-recorded by a plain --record run.
+# Saved answers are real model output and are never edited by hand, so a wrong answer is
+# deleted instead. Naming the chip in --only records it again on purpose.
+NOT_SAVED: dict[tuple[str, str], str] = {
+    ("hi", "ask.suggest.3"): (
+        "2026-12-17: two recordings (2026-12-11) called the Antyodaya category 'अत्यधिक' "
+        "(excessive) instead of 'अंत्योदय'; the answer was removed from the demo cache."
+    ),
+}
 
 
 async def check_retrieval() -> list[dict[str, object]]:
@@ -109,7 +120,7 @@ def main() -> int:
     parser.add_argument("--only", nargs="+", metavar="LANG:KEY", help="e.g. hi:ask.suggest.3")
     args = parser.parse_args()
 
-    questions = DEMO_QUESTIONS
+    questions = [q for q in DEMO_QUESTIONS if (q[0], q[1]) not in NOT_SAVED]
     if args.only:
         wanted = set(args.only)
         questions = [q for q in DEMO_QUESTIONS if f"{q[0]}:{q[1]}" in wanted]

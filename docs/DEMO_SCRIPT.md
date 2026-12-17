@@ -12,7 +12,7 @@ online and from the saved answers offline.
 
 ### The day before
 1. Run `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Rebuild` once **with internet**. The first start downloads the language model (240 MB on disk) into `backend/data/models/`. After that the demo also works offline.
-2. Check the printed report: `Saved answers : 10`, `Knowledge chunks : 387`.
+2. Check the printed report: `Saved answers : 9`, `Knowledge chunks : 387`.
 3. Open http://localhost:3000, go through the story once, then press **Reset demo** at the bottom of any page.
 4. Stop with `scripts\stop-demo.ps1`.
 
@@ -41,7 +41,7 @@ online and from the saved answers offline.
 
 Note: since Phase 7 (2026-12-11) the answers come from 14 official public pages. The ration-card page is the Ahmedabad Collectorate's procedure (apply to the taluka Mamlatdar); other districts may differ. Say so if asked.
 
-Known wording slip in the saved answers (recorded 2026-12-11, not edited by hand): the Hindi answer to the fee chip (**नए राशन कार्ड की फ़ीस कितनी है?**) calls the Antyodaya category "अत्यधिक". The official page itself spells it "અત્યોદય", and a second recording gave the same word. The story uses the Hindi *time* chip, so this answer only appears if someone taps the Hindi fee chip; if it does, say that the model mistranslated the category name and that the figures (₹5 / free / ₹10 / ₹20) match the page.
+Do not tap the Hindi fee chip (**नए राशन कार्ड की फ़ीस कितनी है?**). Its recorded answer called the Antyodaya category by a wrong Hindi word (it means "excessive", not "अंत्योदय"), so that saved answer was removed on 2026-12-17 rather than edited by hand. Offline, this chip now shows the "could not answer" card. Online, the model may make the same mistake again. The story uses the Hindi *time* chip and the English fee chip, so it does not need this one. If someone asks about the fee in Hindi, show the English fee answer: the figures (₹5 / free / ₹10 / ₹20) match the official page.
 
 ### If something fails
 
@@ -51,7 +51,7 @@ Known wording slip in the saved answers (recorded 2026-12-11, not edited by hand
 | Answers take more than about 10 s, or most answers use the backup | After the talk, restart with `-GroqFirst` (Groq first, Gemini second). | — |
 | A card "The assistant could not answer right now…" with **Retry** | Press Retry once. If it repeats: `scripts\start-demo.ps1 -Offline -Restart` (about 20 s), then continue. | "The internet here is unreliable, so I am switching to the saved answers. The app labels each one as a saved demo result." |
 | Answers show **"Saved demo result"** | Nothing; this is expected with `-Offline` or when every provider is down. | "This answer was recorded live earlier and is replayed because the AI service is unreachable. The app never hides that." |
-| Offline: a typed question returns an error | Use the chips. Only the 9 chip questions have saved answers; the cricket question works without any AI. | — |
+| Offline: a typed question returns an error | Use the chips. Only 8 of the 9 chip questions have saved answers (not the Hindi fee chip); the cricket question works without any AI. | — |
 | The document read gives a wrong or empty field | Correct it in the field (it is editable), then Confirm. | "This is why every field shows its confidence and the citizen confirms it." |
 | The document read shows "Specimen details (demo): your photo could not be read right now." | Carry on: every reader failed and the built-in demo result was used. | "All readers failed, so the app shows the built-in demo result, and says so." |
 | Anything looks stuck | Reload the page, or press **Reset demo** in the footer. | — |
