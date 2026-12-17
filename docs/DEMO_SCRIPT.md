@@ -74,7 +74,7 @@ Do not tap the Hindi fee chip (**नए राशन कार्ड की फ�
    - Read details stay in the browser tab (session storage) and disappear when it closes.
    - When online, the photo is sent to Google's Gemini service to be read. A production version would need a data-processing agreement, or an on-device or India-hosted reader.
    - No real person's data was used.
-4. **How is the grant money used?** *[Fill in from the sanction letter before the review; no figures are stored in this repository.]* Honest current state: round 1 runs entirely on free tiers and on the laptop. Nothing has been spent on APIs so far.
+4. **How is the grant money used?** A Proof of Concept grant under Gujarat's SSIP 2.0 at KPGU; details on request.
 5. **What comes in round 2?**
    - Eligibility helper, answer feedback, PDF pre-fill of a specimen form, an application tracker, an installable app that works offline, streaming answers, Sarvam voice in Indian languages, Supabase login and database, and an Impact page with measured results.
    - More official sources (other districts, state portals) and a native-speaker review of all Hindi and Gujarati text.
