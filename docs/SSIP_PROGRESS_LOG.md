@@ -644,8 +644,8 @@ Real API calls in this phase: 16 Groq answers and 4 OCR requests to the running 
 | Frontend `npx tsc --noEmit` | no errors |
 | Frontend `npm run build` | built for round 1, round 2 and round 1 again (Next.js 15.5.29) |
 | Frontend rule tests (`node --test`) | 15 passed |
-| Layout audit (`verify_ui.py`), round 1 | 84 screens, 0 problems |
-| Layout audit (`verify_ui.py`), round 2 | 84 screens, 0 problems |
+| Layout audit (`verify_ui.py`), round 1 | 83 screens, 0 problems (corrected 2026-12-17 from "84"; the report file has 83 entries) |
+| Layout audit (`verify_ui.py`), round 2 | 83 screens, 0 problems (corrected 2026-12-17 from "84"; the report file has 83 entries) |
 
 Real API calls in this phase:
 - 11 Groq answers while recording;
