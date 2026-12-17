@@ -2,13 +2,14 @@
 
 ## Round 1 (5 minutes)
 
-Rehearsed on 2026-12-11 with `backend/scripts/demo_rehearsal.py`, after the saved answers were
-re-recorded from the official pages: every step below passed online and with the AI providers
-switched off. Machine time for the whole story was 29.0 s online and 20.0 s offline
+Rehearsed again on 2026-12-17 with `backend/scripts/demo_rehearsal.py`, after the saved Hindi fee
+answer was removed: every step below passed online (Groq first) and with the AI providers
+switched off. Machine time for the whole story was 50.9 s online and 23.6 s offline
 (`docs/screenshots/demo/online/rehearsal.json`, `.../offline/rehearsal.json`), so the 5 minutes
 are almost all talking. Step screenshots: `docs/screenshots/demo/online/`. Online, Gemini
-vision did not answer; in both runs Tesseract read the SPECIMEN card correctly; the answers came from Groq
-online and from the saved answers offline.
+vision did not answer, so the document read took 27.6 s before Tesseract read the SPECIMEN card
+correctly (2.6 s offline); the answers came from Groq online and from the saved answers offline.
+If Gemini vision is slow on the day, the sample document read is the step to talk over.
 
 ### The day before
 1. Run `powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Rebuild` once **with internet**. The first start downloads the language model (240 MB on disk) into `backend/data/models/`. After that the demo also works offline.
