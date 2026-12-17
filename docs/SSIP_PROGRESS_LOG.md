@@ -660,3 +660,38 @@ That is about 17 in total. No paid service was used.
 - Tesseract has no Hindi/Gujarati language data on the laptop.
 - The full profile (Supabase, Sarvam, Supabase login) has only been tested with simulated calls; see `docs/ROUND2_SETUP.md`.
 - The branch has not been pushed to GitHub.
+
+## 2026-12-17 · Resume after the pause: review fixes before a push
+
+### What was done
+- **Wrong Hindi word removed.** The saved Hindi answer to the ration-card fee question called the Antyodaya category "अत्यधिक" ("excessive") instead of "अंत्योदय". The saved answer was deleted rather than edited by hand. The recording script no longer saves that question by default. Two new tests check that the saved answers match the demo story and that none uses the wrong word. No interface text, checklist, knowledge-base page or test question used the word.
+- **Demo script, question 4 (grant).** Now reads: "A Proof of Concept grant under Gujarat's SSIP 2.0 at KPGU; details on request."
+- **README honesty pass.** The README now says that speech uses the browser's own features (no speech model of our own), that the test sets were built by the team, and that the app has not yet been tried with real users or on real low-end phones. Two counts were corrected: the layout audit covers 83 screens per preset (not 84) and there are 174 backend tests.
+- **Review pack.** `docs/REVIEW_PACK.md` collects the README, the commit list, the changed files, the test results and a check of what a push would make public.
+- **Dependency audit.** Patch-level fixes only (next 15.5.31, semver 6.3.2, virtualenv 21.14.13 in the local environment). Advisories that need major upgrades are recorded in `docs/DECISIONS.md`.
+- **Server helpers.** `backend/scripts/serve_backend.py`, `build_frontend.py`, `wait_servers.py` and `ports.py` start, build and check the demo without opening new windows.
+
+### Files changed
+`backend/data/demo_cache/` (one file removed), `backend/scripts/record_demo_cache.py`, `backend/tests/test_demo_story.py`, `backend/scripts/{serve_backend,build_frontend,wait_servers,ports}.py`, `README.md`, `docs/DEMO_SCRIPT.md`, `docs/DECISIONS.md`, `docs/REVIEW_PACK.md`, `docs/PLAN.md`, `CLAUDE.md`, `frontend/package-lock.json`, `docs/screenshots/demo/online/` and `offline/`.
+
+### How to demo it
+Same story as in `docs/DEMO_SCRIPT.md`. Do not tap the Hindi fee chip: offline it now shows the "could not answer" card.
+
+### Test results (run 2026-12-17)
+| Check | Result |
+|---|---|
+| Backend `pytest -q` | 174 passed, 4 library warnings |
+| Frontend `npm run lint` | no warnings or errors |
+| Frontend `npx tsc --noEmit` | no errors |
+| Frontend build | round 2 and round 1 both built (Next.js 15.5.31) |
+| Frontend rule tests (`node --test`) | 15 passed |
+| Demo rehearsal, offline | all steps passed, 23.6 s machine time, 9 saved answers |
+| Demo rehearsal, online (Groq first) | all steps passed, 50.9 s; Groq answered all 4 questions; Gemini vision did not answer, so Tesseract read the card |
+
+Screenshots: `docs/screenshots/demo/online/` and `docs/screenshots/demo/offline/`. Real API calls: 4 Groq answers and 1 Gemini vision attempt (no answer). No paid service was used.
+
+### Open issues
+- Advisories that need major upgrades: postcss inside next (next 16), glob under eslint 8 (eslint 9), pillow 13, filelock 4.
+- The Hindi fee question can still be mistranslated in a live answer.
+- Native review of all Hindi and Gujarati text is still pending.
+- The branch has not been pushed to GitHub.
