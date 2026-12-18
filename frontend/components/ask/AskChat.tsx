@@ -11,16 +11,14 @@ import { ErrorState } from "@/components/common/States";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, askQuestion } from "@/lib/api";
+import { ASK_SUGGESTIONS } from "@/lib/askSuggestions";
 import { useFeature } from "@/lib/features";
-import type { TranslationKey } from "@/lib/i18n/dictionaries";
 import { useLanguage } from "@/lib/LanguageContext";
 import { fadeUp } from "@/lib/motion";
 import { useVoiceInput } from "@/lib/useVoiceInput";
 import { cn } from "@/lib/utils";
 
 type Message = { id: string; role: "user"; text: string } | { id: string; role: "answer"; answer: AnswerData };
-
-const SUGGESTIONS: TranslationKey[] = ["ask.suggest.1", "ask.suggest.2", "ask.suggest.3"];
 
 /**
  * Ask a question in the chosen UI language, so Hindi and Gujarati questions go through the
@@ -130,7 +128,7 @@ export function AskChat() {
           <div className="mb-3 flex flex-col gap-2">
             <p className="text-caption font-medium text-muted">{t("ask.suggestions")}</p>
             <div className="scroll-row -mr-4 pr-6 md:mr-0">
-              {SUGGESTIONS.map((key) => (
+              {ASK_SUGGESTIONS[lang].map((key) => (
                 <Chip key={key} tone="plain" onClick={() => void ask(t(key))}>
                   {t(key)}
                 </Chip>

@@ -20,7 +20,7 @@ EnigmaDoc is designed to help a citizen in Gujarat prepare a government applicat
   - The AI chain is Gemini, then Groq, then saved real answers. Each answer says which provider produced it, and the UI shows a tag when a backup provider or a saved answer was used.
 - **Voice.** Voice input and "Read aloud" use the browser's built-in speech features (Web Speech API), set to the chosen language. EnigmaDoc has no speech-recognition model of its own. Voice input works only in browsers that offer speech recognition, and "Read aloud" only when the device has a voice for that language.
 - **Document checklists** for the four services in the app (PAN, ration card, Aadhaar update, voter ID). They are taken item by item from the official pages and can be printed or shared on WhatsApp through a prefilled link; nothing is sent automatically.
-- **Offline rehearsal mode.** Saved answers to the demo questions (8 of the 9 question chips; the Hindi fee answer was removed because it mistranslated a category name) and local document reading let the demo run without any AI provider.
+- **Offline rehearsal mode.** Saved answers to the 8 demo question chips (3 in English, 2 in Hindi, 3 in Gujarati) and local document reading let the demo run without any AI provider.
 
 ### Works (round 2 preset)
 - An eligibility helper that asks five questions. It uses typed rules that cite the official page, with no AI.
@@ -123,7 +123,7 @@ Then open http://localhost:3000.
 
 Stop both servers with `scripts\stop-demo.ps1`.
 
-Without API keys, the app still runs. Answers to the demo questions (except the Hindi fee question) come from the saved answers, and document reading falls back to Tesseract (if installed) or the labelled sample. The UI shows which one was used.
+Without API keys, the app still runs. Answers to the demo question chips come from the saved answers, and document reading falls back to Tesseract (if installed) or the labelled sample. The UI shows which one was used.
 
 To run the servers by hand instead, use `backend\.venv\Scripts\python -m uvicorn app.main:app --port 8000` from `backend/` and `npm run dev` from `frontend/`.
 

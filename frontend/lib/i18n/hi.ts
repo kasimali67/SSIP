@@ -206,7 +206,7 @@ export const hi: Dictionary = {
   // Demo-story questions (Phase 4); answers are saved in backend/data/demo_cache. TODO native review
   "ask.suggest.1": "राशन कार्ड के लिए कौन से दस्तावेज़ चाहिए?",
   "ask.suggest.2": "नया राशन कार्ड बनने में कितना समय लगता है?", // TODO native review
-  "ask.suggest.3": "नए राशन कार्ड की फ़ीस कितनी है?", // TODO native review
+  "ask.suggest.3": "नए राशन कार्ड की फ़ीस कितनी है?", // TODO native review. Not shown as a chip in Hindi (lib/askSuggestions.ts).
   "ask.thinking": "जवाब ढूँढ रहे हैं…",
   "ask.error": "सहायक अभी जवाब नहीं दे सका। इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
   "ask.rateLimited": "एक मिनट में बहुत अधिक प्रश्न। कृपया एक मिनट रुककर फिर से प्रयास करें।",

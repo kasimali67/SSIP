@@ -42,7 +42,7 @@ If Gemini vision is slow on the day, the sample document read is the step to tal
 
 Note: since Phase 7 (2026-12-11) the answers come from 14 official public pages. The ration-card page is the Ahmedabad Collectorate's procedure (apply to the taluka Mamlatdar); other districts may differ. Say so if asked.
 
-Do not tap the Hindi fee chip (**नए राशन कार्ड की फ़ीस कितनी है?**). Its recorded answer called the Antyodaya category by a wrong Hindi word (it means "excessive", not "अंत्योदय"), so that saved answer was removed on 2026-12-17 rather than edited by hand. Offline, this chip now shows the "could not answer" card. Online, the model may make the same mistake again. The story uses the Hindi *time* chip and the English fee chip, so it does not need this one. If someone asks about the fee in Hindi, show the English fee answer: the figures (₹5 / free / ₹10 / ₹20) match the official page.
+Hindi shows two chips, not three. The Hindi fee chip was hidden on 2026-12-17: its recorded answer called the Antyodaya category by a wrong Hindi word (it means "excessive", not "अंत्योदय"), so that saved answer was removed rather than edited by hand. The story uses the Hindi *time* chip and the English fee chip. If someone types the fee question in Hindi, the model may make the same mistake again; show the English fee answer instead, whose figures (₹5 / free / ₹10 / ₹20) match the official page.
 
 ### If something fails
 
@@ -52,7 +52,7 @@ Do not tap the Hindi fee chip (**नए राशन कार्ड की फ�
 | Answers take more than about 10 s, or most answers use the backup | After the talk, restart with `-GroqFirst` (Groq first, Gemini second). | — |
 | A card "The assistant could not answer right now…" with **Retry** | Press Retry once. If it repeats: `scripts\start-demo.ps1 -Offline -Restart` (about 20 s), then continue. | "The internet here is unreliable, so I am switching to the saved answers. The app labels each one as a saved demo result." |
 | Answers show **"Saved demo result"** | Nothing; this is expected with `-Offline` or when every provider is down. | "This answer was recorded live earlier and is replayed because the AI service is unreachable. The app never hides that." |
-| Offline: a typed question returns an error | Use the chips. Only 8 of the 9 chip questions have saved answers (not the Hindi fee chip); the cricket question works without any AI. | — |
+| Offline: a typed question returns an error | Use the chips. All 8 chip questions have saved answers; the cricket question works without any AI. | — |
 | The document read gives a wrong or empty field | Correct it in the field (it is editable), then Confirm. | "This is why every field shows its confidence and the citizen confirms it." |
 | The document read shows "Specimen details (demo): your photo could not be read right now." | Carry on: every reader failed and the built-in demo result was used. | "All readers failed, so the app shows the built-in demo result, and says so." |
 | Anything looks stuck | Reload the page, or press **Reset demo** in the footer. | — |
