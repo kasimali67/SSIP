@@ -38,8 +38,15 @@ tsconfig.tsbuildinfo
 # Private design reference material (never commit)
 design-refs/
 
-# Claude Code: personal overrides stay local (project settings.json is committed)
-.claude/settings.local.json
+# Personal working notes and local tool settings: kept on disk, not published
+CLAUDE.md
+docs/RUN_PROMPT.md
+docs/PLAN.md
+docs/REVIEW_PACK.md
+docs/ROUND1_FROZEN.md
+docs/private/
+.kilo/
+.claude/
 
 # Local scratch space inside the repo (reads outside the repo are blocked)
 .tmp/
