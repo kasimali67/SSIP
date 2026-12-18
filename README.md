@@ -105,7 +105,7 @@ backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
 copy backend\.env.example backend\.env      # add a GEMINI_API_KEY and/or GROQ_API_KEY if you have one
 
 # Frontend
-npm --prefix frontend install
+cd frontend; npm install; cd ..
 copy frontend\.env.local.example frontend\.env.local
 
 # Start both servers (builds the frontend the first time)

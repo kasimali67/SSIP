@@ -81,7 +81,7 @@ function Wait-Url([string]$Url, [int]$Seconds) {
 }
 
 if (-not (Test-Path $Python)) { throw "Backend virtual environment not found at $Python. See README (backend set-up)." }
-if (-not (Test-Path (Join-Path $Frontend "node_modules"))) { throw "frontend/node_modules missing: run 'npm --prefix frontend install' once." }
+if (-not (Test-Path (Join-Path $Frontend "node_modules"))) { throw "frontend/node_modules missing: run 'cd frontend; npm install; cd ..' once." }
 New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
 
 foreach ($port in 8000, 3000) {
