@@ -1,6 +1,6 @@
 # SSIP GovTech Milestone Tracker
 
-Ticked only where the repository shows it is true (checked 2026-12-11). The detailed plan is in docs/PLAN.md and the history in docs/SSIP_PROGRESS_LOG.md.
+Ticked only where the repository shows it is true (checked 2026-12-11). The history is in docs/SSIP_PROGRESS_LOG.md.
 
 ## Phase 1: PoC with Civic UI & Adapters (Local Sandbox)
 - [x] Task 1.1: Copy backend and frontend files from Claude's unzipped folder

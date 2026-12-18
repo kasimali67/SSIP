@@ -175,4 +175,4 @@ docs/         architecture, round 2 setup, demo script, decisions log, progress 
 - The app does not automate real government portals and does not bypass any CAPTCHA.
 
 ## Project documents
-[Architecture](docs/ARCHITECTURE.md) · [Round 2 setup](docs/ROUND2_SETUP.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Decisions](docs/DECISIONS.md) · [Progress log](docs/SSIP_PROGRESS_LOG.md) · [Plan](docs/PLAN.md)
+[Architecture](docs/ARCHITECTURE.md) · [Round 2 setup](docs/ROUND2_SETUP.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Decisions](docs/DECISIONS.md) · [Progress log](docs/SSIP_PROGRESS_LOG.md)
