@@ -1,6 +1,6 @@
 """Fetch the official public pages for the knowledge base (Phase 7), politely.
 
-Rules enforced here (docs/RUN_PROMPT.md, Phase 7):
+Rules enforced here (Phase 7 knowledge-base fetch):
 - only official government hosts (*.gov.in, *.nic.in);
 - robots.txt is read first with the same user agent; a page it disallows is skipped,
   and a robots.txt that cannot be read (other than 404) counts as "not allowed";

@@ -23,7 +23,7 @@ class AppEnv(str, Enum):
 
 
 class AppProfile(str, Enum):
-    """Which implementation set the factories pick (see CLAUDE.md, Architecture profiles)."""
+    """Which implementation set the factories pick (see docs/ARCHITECTURE.md, Profiles side by side)."""
 
     DEMO = "demo"  # round 1: SQLite, local vector index, no database server needed
     FULL = "full"  # round 2: Supabase Postgres + pgvector, Sarvam, Supabase Auth
@@ -245,7 +245,7 @@ class Settings(BaseSettings):
 
     @property
     def effective_ocr_chain(self) -> list[str]:
-        """Explicit OCR_PROVIDER_CHAIN wins; otherwise the profile default from CLAUDE.md."""
+        """Explicit OCR_PROVIDER_CHAIN wins; otherwise the profile default (docs/ARCHITECTURE.md)."""
         if self.ocr_provider_chain is not None:
             return list(self.ocr_provider_chain)
         chain = ["gemini_vision", "tesseract"]

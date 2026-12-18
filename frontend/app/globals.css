@@ -4,7 +4,7 @@
 
 /* ─────────────────────────────────────────────────────────────────────────────
    EnigmaDoc "premium civic" design tokens (approved 2026-12-09, direction A).
-   Source of truth: docs/design/mockup.html and CLAUDE.md "Approved design tokens".
+   Source of truth: docs/design/mockup.html (the approved mockup).
    Components use these through tailwind.config.ts; never hard-code the hex values.
    ───────────────────────────────────────────────────────────────────────────── */
 
