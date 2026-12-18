@@ -132,7 +132,7 @@ The demo talk track, with what to do if something fails, is in [docs/DEMO_SCRIPT
 ## Checks
 
 ```powershell
-backend\.venv\Scripts\python -m pytest -q backend\tests            # 174 tests
+backend\.venv\Scripts\python -m pytest -q backend\tests            # 175 tests
 npm --prefix frontend run lint
 npx --prefix frontend tsc --noEmit -p frontend
 npm --prefix frontend run build

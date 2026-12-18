@@ -9,7 +9,7 @@ Each entry records what was built, how to demo it, and what is still open. Numbe
 ## 2026-12-09 — Phase 0: safety net, audit and baseline
 
 ### What was done
-- Created the working branch `premium-redesign` from `main`. All uncommitted work that was sitting on `main` was committed there as one snapshot commit (`6e666c3`). `main` itself was not changed.
+- Created the working branch `premium-redesign` from `main`. All uncommitted work that was sitting on `main` was committed there as one snapshot commit. `main` itself was not changed.
 - Added `CLAUDE.md` (the project brief and working rules) to the repository root.
 - Added `design-refs/` to `.gitignore` for private reference material. The folder does not exist yet.
 - Stopped tracking `frontend/tsconfig.tsbuildinfo`. It was already listed in `.gitignore` but had been committed earlier, so every build changed it.
